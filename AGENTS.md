@@ -79,8 +79,8 @@ exact command or artifact was actually exercised.
 
 ## Harness Index
 
-Shared skill root: `.agent/skills/`.
-Shared agent root: `.agent/agents/`.
+Shared skill root: `.agents/skills/`.
+Shared agent root: `.agents/agents/`.
 
 Harness bridges:
 
@@ -157,10 +157,10 @@ while preserving existing files.
 The resolve command derives `.gradient/harness/resolution.json` from
 `gradient.yaml`; validation fails if the resolution is stale.
 Gradient's repo-specific initialized harness is shared project infrastructure:
-`.agent/`, `.agents/`, `.claude/`, `.codex/`, `.pi/`, `harness/`,
-`gradient.yaml`, and `.gradient/harness/` should be committed when they are
-generated or changed. Only private bindings, demos, local traces, and
-deployment-specific sources belong in ignored local files.
+`.agents/`, `.claude/`, `.codex/`, `.pi/`, `harness/`, `gradient.yaml`, and
+`.gradient/harness/` should be committed when they are generated or changed.
+Only private bindings, demos, local traces, and deployment-specific sources
+belong in ignored local files.
 After global install, use `gradient resolve`, `gradient validate`,
 `gradient capture`, `gradient eval`, and `gradient close` inside any initialized
 repo. `gradient init`, `gradient install-global`, and `gradient config` are

@@ -10,7 +10,7 @@ acceptance:
 - Map persistent guidance, SDLC workflow skills, and subagent definitions to Gradient
   HARNESS artifacts.
 - Give Gradient a native default harness manifest that does not depend on Spellbook.
-- Add native shared agent definitions under .agent/agents.
+- Add native shared agent definitions under .agents/agents.
 - Validate that resolved skills, resolved agents, skill bridges, and agent bridges
   exist.
 - Preserve initialized workspace upgrade behavior for the native default harness.
@@ -23,7 +23,7 @@ evidence_required:
 refs:
 - docs/harness-engineering.md
 - harness/default/manifest.json
-- .agent/agents
+- .agents/agents
 - scripts/eval-gradient.sh
 - scripts/validate.sh
 ---

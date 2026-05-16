@@ -59,7 +59,7 @@ harness:
     name: gradient-default
     type: bundled
     version: 0.1.0
-    path: .agent/skills
+    path: .agents/skills
 ```
 
 External overrides use:
@@ -93,7 +93,7 @@ not the native contract.
 ### Ideal: First-Class `harness/default/` Artifact Store
 
 Move skills, agents, bridge snippets, and manifests under a dedicated
-`harness/default/` tree and generate `.agent/.claude/.codex/.pi` material from
+`harness/default/` tree and generate `.agents/.claude/.codex/.pi` material from
 that source.
 
 Failure mode: broad migration touches every managed workspace and skill path

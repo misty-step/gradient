@@ -15,7 +15,7 @@ printf "# Fixture\n" > "$TMP_ROOT/target/README.md"
 
 "$ROOT/scripts/gradient.sh" init --profile solo-frontier "$TMP_ROOT/target" >/dev/null
 
-test -f "$TMP_ROOT/target/.agent/agents/planner.md"
+test -f "$TMP_ROOT/target/.agents/agents/planner.md"
 test -f "$TMP_ROOT/target/.claude/agents/planner.md"
 test -f "$TMP_ROOT/target/.gradient/harness/resolution.json"
 

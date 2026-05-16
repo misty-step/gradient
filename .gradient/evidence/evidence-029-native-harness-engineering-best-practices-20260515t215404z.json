@@ -49,7 +49,7 @@
       "notes": "Mapped to Gradient validation and configured repository gate output."
     },
     {
-      "criterion": "Add native shared agent definitions under .agent/agents.",
+      "criterion": "Add native shared agent definitions under .agents/agents.",
       "status": "pass",
       "artifact_refs": [
         "validation-output",

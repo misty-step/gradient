@@ -3,7 +3,7 @@
   "agent_bridges": [
     ".claude/agents"
   ],
-  "agent_root": ".agent/agents",
+  "agent_root": ".agents/agents",
   "agents": [
     "planner",
     "builder",
@@ -27,7 +27,7 @@
     "openai",
     "anthropic"
   ],
-  "shared_skill_root": ".agent/skills",
+  "shared_skill_root": ".agents/skills",
   "skills": [
     "gradient",
     "research",

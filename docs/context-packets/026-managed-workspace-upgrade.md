@@ -59,7 +59,7 @@ workspace.
 - `scripts/`
 - `evals/`
 - `standards/`
-- `.agent/skills/`
+- `.agents/skills/`
 
 ## Alternatives
 

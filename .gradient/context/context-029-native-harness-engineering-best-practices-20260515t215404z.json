@@ -7,7 +7,7 @@
     {
       "id": "context-029-native-harness-engineering-best-practices-20260515t215404z-work",
       "type": "requirement",
-      "body": "Document current public harness engineering best practices with official source links.; Map persistent guidance, SDLC workflow skills, and subagent definitions to Gradient HARNESS artifacts.; Give Gradient a native default harness manifest that does not depend on Spellbook.; Add native shared agent definitions under .agent/agents.; Validate that resolved skills, resolved agents, skill bridges, and agent bridges exist.; Preserve initialized workspace upgrade behavior for the native default harness.",
+      "body": "Document current public harness engineering best practices with official source links.; Map persistent guidance, SDLC workflow skills, and subagent definitions to Gradient HARNESS artifacts.; Give Gradient a native default harness manifest that does not depend on Spellbook.; Add native shared agent definitions under .agents/agents.; Validate that resolved skills, resolved agents, skill bridges, and agent bridges exist.; Preserve initialized workspace upgrade behavior for the native default harness.",
       "source_uri": "backlog.d/_done/029-native-harness-engineering-best-practices.md",
       "source_version": "git-worktree",
       "freshness": "current-worktree",

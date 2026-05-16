@@ -1,5 +1,5 @@
 {
   "skills": [
-    ".agent/skills/*"
+    ".agents/skills/*"
   ]
 }

@@ -4,4 +4,4 @@
 # sandbox_mode in the user Codex config.
 
 [skills]
-roots = [".agent/skills"]
+roots = [".agents/skills"]

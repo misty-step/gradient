@@ -125,7 +125,7 @@ primitive_library:
   name: gradient-default
   type: bundled
   version: 0.1.0
-  path: .agent/skills
+  path: .agents/skills
 ```
 
 Spellbook, team libraries, and org libraries are optional external libraries.

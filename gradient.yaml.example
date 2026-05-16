@@ -8,7 +8,7 @@ harness:
     name: gradient-default
     type: bundled
     version: 0.1.0
-    path: .agent/skills
+    path: .agents/skills
   providers:
     - openai
     - anthropic
@@ -24,7 +24,7 @@ harness:
     - planner
     - builder
     - critic
-  agent_root: .agent/agents
+  agent_root: .agents/agents
   agent_bridges:
     - .claude/agents
 

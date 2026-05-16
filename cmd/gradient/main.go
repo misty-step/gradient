@@ -302,11 +302,11 @@ func cmdResolve() error {
 		shared = asString(obj(h["primitive_library"])["path"])
 	}
 	if shared == "" {
-		shared = ".agent/skills"
+		shared = ".agents/skills"
 	}
 	agentRoot := asString(h["agent_root"])
 	if agentRoot == "" {
-		agentRoot = ".agent/agents"
+		agentRoot = ".agents/agents"
 	}
 	res := anymap{
 		"$schema":           "../../schemas/harness-resolution.schema.json",
@@ -472,7 +472,7 @@ func validateHarness() error {
 	}
 	agentRoot := asString(res["agent_root"])
 	if agentRoot == "" {
-		agentRoot = ".agent/agents"
+		agentRoot = ".agents/agents"
 	}
 	for _, agent := range stringSlice(res["agents"]) {
 		name := agent + ".md"
@@ -498,7 +498,7 @@ func validatePublicSafe() error {
 		regexp.MustCompile(`BEGIN (RSA |OPENSSH )?PRIVATE KEY`),
 		regexp.MustCompile(`(?i)aws_secret_access_key\s*=`),
 	}
-	for _, dir := range []string{"backlog.d", ".gradient", ".agent", ".agents", ".claude", ".codex", ".pi", "harness", "examples", "schemas", "docs", "profiles", ".github"} {
+	for _, dir := range []string{"backlog.d", ".gradient", ".agents", ".claude", ".codex", ".pi", "harness", "examples", "schemas", "docs", "profiles", ".github"} {
 		filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
 			if err != nil || d.IsDir() || strings.Contains(path, ".gradient/private") {
 				return nil
@@ -1229,7 +1229,7 @@ func cmdInit(args []string) error {
 	for _, d := range dirs {
 		_ = os.MkdirAll(filepath.Join(targetRoot, d), 0o755)
 	}
-	for _, d := range []string{"schemas", "profiles", "standards", "evals", ".agent/skills", ".agent/agents", ".claude/agents", ".claude/skills", ".codex/skills", ".pi/skills", "harness", "cmd"} {
+	for _, d := range []string{"schemas", "profiles", "standards", "evals", ".agents/skills", ".agents/agents", ".claude/agents", ".claude/skills", ".codex/skills", ".pi/skills", "harness", "cmd"} {
 		if exists(d) {
 			if err := copyDirNew(d, filepath.Join(targetRoot, d)); err != nil {
 				return err
@@ -1400,7 +1400,7 @@ func cmdUpgrade(args []string) error {
 
 func managedFiles() []string {
 	files := []string{"go.mod", "go.sum", "gradient.yaml.example", "bin/gradient"}
-	for _, rootDir := range []string{"schemas", "profiles", "standards", "evals", "scripts", "cmd", ".agent/skills", ".agent/agents", ".claude/agents", "harness"} {
+	for _, rootDir := range []string{"schemas", "profiles", "standards", "evals", "scripts", "cmd", ".agents/skills", ".agents/agents", ".claude/agents", "harness"} {
 		filepath.WalkDir(rootDir, func(path string, d os.DirEntry, err error) error {
 			if err == nil && !d.IsDir() {
 				files = append(files, path)

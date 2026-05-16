@@ -18,7 +18,7 @@ environment.
 - **Work Graph:** backlog adoption converts existing Markdown tickets into
   Gradient work without losing human-authored content.
 - **Harness:** init extends the repo's existing harness topology instead of
-  imposing `.agent/skills`.
+  imposing `.agents/skills`.
 - **Policy/Eval:** dependency bootstrap and regression fixtures make the gates
   trustworthy outside the author's machine.
 - **Feedback:** feedback reports route to backlog, eval, docs, standards, or
@@ -171,7 +171,8 @@ The deep module here is **Workspace Adoption**: given a repo path, Gradient
 discovers Git identity, harness topology, work source shape, and policy gate
 readiness, then installs only the missing control-plane pieces. That interface
 hides repo-specific mess and keeps callers from learning whether a repo uses a
-normal clone, linked worktree, `.agent`, `.agents`, or plain Markdown tickets.
+normal clone, linked worktree, `.agents`, custom skill roots, or plain Markdown
+tickets.
 
 `Feedback Intake` is the second deep module: it turns friction into routed,
 schema-checked records. It should be independent of init, but this dogfood

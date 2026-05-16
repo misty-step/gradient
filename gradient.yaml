@@ -9,9 +9,9 @@ harness:
     name: gradient-default
     type: bundled
     version: 0.1.0
-    path: .agent/skills
+    path: .agents/skills
     role: bundled Gradient native primitive library for skills, agents, and harness defaults
-  shared_skill_root: .agent/skills
+  shared_skill_root: .agents/skills
   bridges:
     - .claude/skills
     - .codex/skills
@@ -47,7 +47,7 @@ harness:
     - beck
     - cooper
     - grug
-  agent_root: .agent/agents
+  agent_root: .agents/agents
   agent_bridges:
     - .claude/agents
   providers:

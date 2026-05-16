@@ -14,8 +14,8 @@ cross-harness, public-safe, and honest about the absence of app CI.
 
 ## Layout
 
-- Shared skill root: `.agent/skills/`
-- Shared agent root: `.agent/agents/`
+- Shared skill root: `.agents/skills/`
+- Shared agent root: `.agents/agents/`
 - Claude bridge: `.claude/skills/`
 - Codex bridge: `.codex/skills/`
 - Pi bridge: `.pi/skills/`

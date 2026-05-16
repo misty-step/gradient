@@ -115,7 +115,7 @@ gradient feedback report \
 
 The native HARNESS makes this skill available everywhere Gradient initializes:
 
-- canonical skill root: `.agent/skills/gradient`;
+- canonical skill root: `.agents/skills/gradient`;
 - Claude bridge: `.claude/skills/gradient`;
 - Codex bridge: `.codex/skills/gradient`;
 - Pi bridge: `.pi/skills/gradient`.

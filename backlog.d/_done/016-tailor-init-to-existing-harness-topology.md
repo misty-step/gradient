@@ -6,7 +6,7 @@ lifecycle_stage: Intent
 owner: gradient-core
 acceptance:
 - gradient init detects an existing shared skill root such as .agents/skills before
-  creating .agent/skills.
+  creating .agents/skills.
 - gradient.yaml uses the detected shared_skill_root and bridge directories.
 - Init adds only missing Gradient-required skills instead of copying a parallel full
   harness tree.
@@ -38,7 +38,7 @@ a dogfood workspace already had a tailored cross-harness layout:
 .pi/skills/<skill> -> ../../.agents/skills/<skill>
 ```
 
-The Gradient template uses `.agent/skills` as its shared root. A literal copy of the template would have introduced a second, competing skill tree into a repo that already had one. That would make the harness harder to reason about and would violate the cross-harness-first principle the target repo already follows.
+The Gradient template uses `.agents/skills` as its shared root. A literal copy of the template would have introduced a second, competing skill tree into a repo that already had one. That would make the harness harder to reason about and would violate the cross-harness-first principle the target repo already follows.
 
 I manually adapted `gradient.yaml` to:
 
@@ -71,7 +71,7 @@ add bridge: .codex/skills/gradient-contracts -> ../../.agents/skills/gradient-co
 1. Prefer a repo-local `gradient.yaml` if it already exists.
 2. Else inspect common shared skill roots in this order:
    - `.agents/skills`
-   - `.agent/skills`
+   - a configured alternate shared skill root
    - `.claude/skills` when it contains real directories rather than only symlinks
 3. Detect bridges by checking `.claude/skills`, `.codex/skills`, and `.pi/skills` for symlinks pointing at the shared root.
 4. Preserve any existing bridge directories and add missing Gradient skill links only.

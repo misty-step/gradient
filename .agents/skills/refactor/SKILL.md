@@ -18,7 +18,7 @@ real duplication. Do not polish adjacent prose for taste.
 - `docs/architecture.md`: source for lifecycle and module boundaries.
 - `schemas/gradient.schema.json`: source for profile shape.
 - `profiles/*.yaml`: public-safe examples of deployment differences.
-- Harness files under `.agent/skills/` once installed.
+- Harness files under `.agents/skills/` once installed.
 
 ## Rules
 

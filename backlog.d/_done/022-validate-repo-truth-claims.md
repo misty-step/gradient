@@ -21,7 +21,7 @@ refs:
 - gradient.yaml
 - AGENTS.md
 - .spellbook/repo-brief.md
-- .agent/skills/agent-readiness/SKILL.md
+- .agents/skills/agent-readiness/SKILL.md
 ---
 
 # Validate repo truth claims across harness artifacts
@@ -54,7 +54,7 @@ Gradient should surface these contradictions before an agent starts work or capt
 - `schemas/gradient.schema.json`
 - `docs/module-contracts.md`
 - `docs/onboarding-playbook.md`
-- `.agent/skills/agent-readiness/SKILL.md`
+- `.agents/skills/agent-readiness/SKILL.md`
 - `evals/gradient-contracts.md`
 
 ## Evidence

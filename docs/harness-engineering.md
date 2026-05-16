@@ -11,7 +11,7 @@ coding tools:
 2. **Skills for repeatable procedures.** Claude Code skills are loaded only
    when relevant, and Anthropic recommends moving repeated checklists or
    multi-step procedures out of the always-loaded context file and into
-   `SKILL.md`. Gradient workflow procedures live under `.agent/skills/` and are
+   `SKILL.md`. Gradient workflow procedures live under `.agents/skills/` and are
    projected into harness-specific skill directories.
 3. **Subagents for isolated judgment contexts.** Claude Code subagents run in
    separate context windows with focused prompts and tool permissions. Gradient
@@ -35,18 +35,17 @@ Sources:
 | Harness Layer | Gradient Default | Belongs Here | Does Not Belong Here |
 |---|---|---|---|
 | Persistent guidance | `AGENTS.md`, `docs/gradient-machine-brief.md` | Public-safe boundaries, module vocabulary, source-of-truth order, gate commands, cold-start commands | Long procedures, role prompts, private deployment details |
-| Skills | `.agent/skills/*/SKILL.md` | Repeatable SDLC workflows, checks, receipts, scripts, examples | Facts that must be read every session; agent personalities |
-| Agents | `.agent/agents/*.md` | Planner, builder, critic, and philosophy-bench roles with focused tool boundaries | One-off tasks, mechanical transformations, broad repo policy |
+| Skills | `.agents/skills/*/SKILL.md` | Repeatable SDLC workflows, checks, receipts, scripts, examples | Facts that must be read every session; agent personalities |
+| Agents | `.agents/agents/*.md` | Planner, builder, critic, and philosophy-bench roles with focused tool boundaries | One-off tasks, mechanical transformations, broad repo policy |
 | Projections | `.claude/*`, `.codex/skills`, `.pi/skills` | Harness-specific views generated from the native shared layer | Source-of-truth edits |
 | Resolution | `.gradient/harness/resolution.json` | The materialized contract for the current repo/profile | Private local paths or missing external libraries |
 
 Initialized harness artifacts are repo-owned by default. When Gradient tailors a
-repository, the committed contract should include `gradient.yaml`, `.agent/`,
-`.claude/`, `.codex/`, `.pi/`, `harness/`, `.gradient/harness/`, and any
-intentionally installed repo-local skill roots such as `.agents/`. Contributors
-should clone the same agent contract instead of regenerating private variants.
-Only deployment-private bindings, local demos, raw traces, and machine-specific
-source configuration belong in ignored files.
+repository, the committed contract should include `gradient.yaml`, `.agents/`,
+`.claude/`, `.codex/`, `.pi/`, `harness/`, and `.gradient/harness/`.
+Contributors should clone the same agent contract instead of regenerating
+private variants. Only deployment-private bindings, local demos, raw traces, and
+machine-specific source configuration belong in ignored files.
 
 ## Default HARNESS Shape
 
@@ -54,8 +53,8 @@ The native bundled library is `gradient-default`.
 
 Source roots:
 
-- skills: `.agent/skills/`
-- agents: `.agent/agents/`
+- skills: `.agents/skills/`
+- agents: `.agents/agents/`
 - harness manifest: `harness/default/manifest.json`
 
 Projections:
@@ -108,7 +107,7 @@ conversation smaller.
 - External primitive libraries may override the default only by satisfying the
   same `primitive_library` and harness resolution contract.
 - Every profile-resolved skill must have `SKILL.md`.
-- Every profile-resolved agent must have a native `.agent/agents/<name>.md`
+- Every profile-resolved agent must have a native `.agents/agents/<name>.md`
   source file.
 - Harness-specific directories are generated projections or compatibility
   bridges.

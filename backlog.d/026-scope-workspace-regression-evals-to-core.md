@@ -5,11 +5,13 @@ status: ready
 lifecycle_stage: Policy/Eval
 owner: gradient-core
 acceptance:
-- gradient eval passes in an initialized target workspace that uses .agents/skills instead of .agent/skills.
+- gradient eval passes in an initialized target workspace that uses a
+  non-default shared skill root.
 - Core-only workspace adoption and upgrade regression tests run from the Gradient core checkout or an explicit source root, not from arbitrary target repos.
 - Target workspaces still run public-safe, evidence completeness, context provenance, trace, and policy evals.
 - The eval runner prints which suites were run and which core-only suites were skipped with a reason.
-- Add a regression fixture for a target repo whose shared_skill_root is .agents/skills.
+- Add a regression fixture for a target repo whose `shared_skill_root` differs
+  from Gradient core's default.
 evidence_required:
 - failing a dogfood workspace eval reproduction
 - fixed eval output in Gradient core
@@ -33,10 +35,12 @@ After syncing the upgraded Gradient runtime into a dogfood workspace, `gradient 
 "$ROOT/scripts/gradient.sh" init "$TMP_ROOT/target"
 ```
 
-In a dogfood workspace, `ROOT` is the initialized target workspace, not Gradient core. a dogfood workspace uses `.agents/skills`, while the core init regression assumes a source tree with `.agent/skills/research`. The result was:
+In a dogfood workspace, `ROOT` is the initialized target workspace, not Gradient
+core. The workspace can use its own configured `shared_skill_root`, while the
+core init regression assumed a Gradient core source tree. The result was:
 
 ```text
-FileNotFoundError: ... <dogfood-workspace>/.agent/skills/research
+FileNotFoundError: ... <dogfood-workspace>/<default-shared-skill-root>/research
 FAIL evidence truth regression failed
 ```
 
@@ -53,7 +57,7 @@ The normal target-workspace eval should still check the target workspace's publi
 ## Non-Goals
 
 - Do not remove the core regression tests.
-- Do not require every initialized workspace to carry Gradient core's `.agent` source tree.
+- Do not require every initialized workspace to carry Gradient core's `.agents` source tree.
 - Do not hide failures in target-workspace evidence or policy checks.
 
 ## Oracle

@@ -14,7 +14,7 @@ evidence_required:
 - eval seed
 - validation output
 refs:
-- .agent/skills/refactor/SKILL.md
+- .agents/skills/refactor/SKILL.md
 ---
 
 # Add zero-tech-debt skill to the harness primitive library

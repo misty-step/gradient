@@ -39,12 +39,12 @@ and Feedback.
 
 Gradient is configured to work on itself through the committed
 `gradient.yaml` and committed repo-local harness. This repository is the
-dogfood example: Gradient's initialized `.agent`, `.agents`, `.claude`,
-`.codex`, `.pi`, `harness`, and `.gradient/harness` artifacts are shared
-project infrastructure, not user-local scratch state. The self-profile uses the
-Gradient-native harness layer, `backlog.d` Work adapter, local supervised Fleet
-records, repo-doc Context bundles, structural evals, and `.gradient`
-evidence/policy/feedback artifacts.
+dogfood example: Gradient's initialized `.agents`, `.claude`, `.codex`, `.pi`,
+`harness`, and `.gradient/harness` artifacts are shared project infrastructure,
+not user-local scratch state. The self-profile uses the Gradient-native harness
+layer, `backlog.d` Work adapter, local supervised Fleet records, repo-doc
+Context bundles, structural evals, and `.gradient` evidence/policy/feedback
+artifacts.
 
 Resolve the harness from the self-profile with:
 

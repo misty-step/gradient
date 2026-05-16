@@ -22,7 +22,7 @@ refs:
 - AGENTS.md
 - gradient.yaml
 - scripts/validate.sh
-- .agent/skills/agent-readiness/SKILL.md
+- .agents/skills/agent-readiness/SKILL.md
 ---
 
 # Detect drift between harness brief and active repo guidance
