@@ -106,7 +106,7 @@ Triggered as `/reflect cycle` (aliases: `/reflect --cycle <cycle-id>`).
 The caller — normally `/ship` — passes this input packet:
 
 - `branch`: name of the just-shipped feature branch (pre-merge).
-- `merged_sha`: squash commit SHA now on main.
+- `merged_sha`: squash commit SHA now on master.
 - `closed_backlog_ids`: list of IDs closed in this cycle (the closing set
   from `/ship`'s trailer scan).
 - `referenced_backlog_ids` (optional): `Refs-backlog` IDs noted but not
@@ -126,7 +126,7 @@ so the caller can apply them under different policies.
    - body: full file content for `create`, unified diff for `edit`, new
      priority for `reprioritize`, justification for `delete`
    - evidence: cycle ref justifying the mutation
-   These are **proposals**. The caller (`/ship`) applies them to main
+   These are **proposals**. The caller (`/ship`) applies them to master
    via a follow-up commit and owns commit hygiene. Reflect does not stage,
    commit, or push these files itself.
 
@@ -135,7 +135,7 @@ so the caller can apply them under different policies.
      `AGENTS.md`, `CLAUDE.md`, or a hook script
    - body: unified diff or full new-file content
    - evidence: cycle ref and codification-hierarchy justification
-   Reflect **must not** write these to main. The caller routes them to
+   Reflect **must not** write these to master. The caller routes them to
    a harness branch (`/ship` uses `harness/reflect-outputs`). A `cycle`
    run that mutates harness files on the current branch is a bug.
 
@@ -147,7 +147,7 @@ so the caller can apply them under different policies.
 
 ### Invariants
 
-- **Harness mutations never land on main directly.** Reflect emits;
+- **Harness mutations never land on master directly.** Reflect emits;
   the caller routes to a harness branch. This is a hard cross-skill
   invariant also asserted in `ship/SKILL.md`.
 - **Backlog mutations are proposals, not auto-applied.** Reflect does

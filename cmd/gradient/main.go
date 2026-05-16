@@ -498,7 +498,7 @@ func validatePublicSafe() error {
 		regexp.MustCompile(`BEGIN (RSA |OPENSSH )?PRIVATE KEY`),
 		regexp.MustCompile(`(?i)aws_secret_access_key\s*=`),
 	}
-	for _, dir := range []string{"backlog.d", ".gradient", "examples", "schemas", "docs", "profiles", ".github"} {
+	for _, dir := range []string{"backlog.d", ".gradient", ".agent", ".agents", ".claude", ".codex", ".pi", "harness", "examples", "schemas", "docs", "profiles", ".github"} {
 		filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
 			if err != nil || d.IsDir() || strings.Contains(path, ".gradient/private") {
 				return nil

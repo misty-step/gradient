@@ -24,7 +24,7 @@ inference from the title.
 
 ## No-Commit-to-Default Invariant
 
-`/deliver` **never** commits to `main`/`master`. Phase skills that would
+`/deliver` **never** commits to `master`/`main`. Phase skills that would
 commit run only after branch creation. If a phase skill's receipt
 indicates it committed while HEAD was on default, that is a bug in the
 phase skill — `/deliver` surfaces it as exit 10.
@@ -56,5 +56,5 @@ invocations on the **same item** produce the double-invoke behavior
 State-dir persists until `--abandon`.
 
 When invoked by `/flywheel` outer, the outer loop returns to a clean
-base (`git switch main && git pull`) before the next cycle. That cleanup
+base (`git switch master && git pull`) before the next cycle. That cleanup
 is the outer loop's contract, not `/deliver`'s.

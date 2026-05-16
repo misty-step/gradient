@@ -40,6 +40,14 @@ Sources:
 | Projections | `.claude/*`, `.codex/skills`, `.pi/skills` | Harness-specific views generated from the native shared layer | Source-of-truth edits |
 | Resolution | `.gradient/harness/resolution.json` | The materialized contract for the current repo/profile | Private local paths or missing external libraries |
 
+Initialized harness artifacts are repo-owned by default. When Gradient tailors a
+repository, the committed contract should include `gradient.yaml`, `.agent/`,
+`.claude/`, `.codex/`, `.pi/`, `harness/`, `.gradient/harness/`, and any
+intentionally installed repo-local skill roots such as `.agents/`. Contributors
+should clone the same agent contract instead of regenerating private variants.
+Only deployment-private bindings, local demos, raw traces, and machine-specific
+source configuration belong in ignored files.
+
 ## Default HARNESS Shape
 
 The native bundled library is `gradient-default`.

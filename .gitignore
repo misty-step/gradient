@@ -10,7 +10,6 @@ tmp/
 *.log
 feedback.ndjson
 .gradient/demo/
-.agents/
 .spellbook/
 coverage.out
 bin/gradient-*

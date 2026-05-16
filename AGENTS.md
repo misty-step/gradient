@@ -65,7 +65,7 @@ exact command or artifact was actually exercised.
 
 ## Invariants
 
-- Base branch is `main`.
+- Base branch is `master`.
 - Keep the repo public-safe unless an explicit decision changes that.
 - Deployments vary by profiles, adapters, and policy packs; do not fork module
   semantics per customer.
@@ -109,7 +109,7 @@ Native manifest: `harness/default/manifest.json`.
 | `/monitor` | Watches for contract drift, public-safe regressions, profile/schema mismatch, and validation debt. |
 | `/deliver` | Takes one shaped Gradient task to merge-ready evidence, then stops. |
 | `/settle` | Polishes a branch through review, gate, QA, and simplification; does not merge. |
-| `/ship` | Final-mile merge workflow for `main`; preserves work references and invokes reflection. |
+| `/ship` | Final-mile merge workflow for `master`; preserves work references and invokes reflection. |
 | `/yeet` | Groups local changes into coherent public-safe commits. |
 | `/flywheel` | Runs repeated Gradient improvement cycles while `/ship` owns closure and reflection. |
 | `/harness` | Maintains repo-local skills, agents, settings, markers, and gate alignment. |
@@ -156,6 +156,11 @@ The init command seeds another git repository with a profile-selected solo loop
 while preserving existing files.
 The resolve command derives `.gradient/harness/resolution.json` from
 `gradient.yaml`; validation fails if the resolution is stale.
+Gradient's repo-specific initialized harness is shared project infrastructure:
+`.agent/`, `.agents/`, `.claude/`, `.codex/`, `.pi/`, `harness/`,
+`gradient.yaml`, and `.gradient/harness/` should be committed when they are
+generated or changed. Only private bindings, demos, local traces, and
+deployment-specific sources belong in ignored local files.
 After global install, use `gradient resolve`, `gradient validate`,
 `gradient capture`, `gradient eval`, and `gradient close` inside any initialized
 repo. `gradient init`, `gradient install-global`, and `gradient config` are

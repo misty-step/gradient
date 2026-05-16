@@ -2,7 +2,7 @@
 name: ship
 description: |
   Final mile for a merge-ready Gradient branch: verify gate evidence, preserve
-  work references, merge to main when authorized, and reflect. Trigger: /ship.
+  work references, merge to master when authorized, and reflect. Trigger: /ship.
 argument-hint: "[branch-or-pr]"
 ---
 
@@ -19,7 +19,7 @@ work references manually and mark closure mechanics unverified.
 
 ## Final Checks
 
-1. Confirm base branch is `main`.
+1. Confirm base branch is `master`.
 2. Confirm no public-safe violation remains.
 3. Confirm lifecycle consistency evidence exists.
 4. Confirm schema validation ran when a schema exists, or mark it unverified.

@@ -20,10 +20,10 @@ before responding to comments.
 fetch origin
   │
   ├─ Few commits, linear history matters, no downstream consumers → rebase
-  │    git rebase origin/main
+  │    git rebase origin/master
   │
   └─ Many commits, shared branch, complex conflicts → merge
-       git merge origin/main
+       git merge origin/master
 ```
 
 **Always:**
@@ -55,14 +55,14 @@ Read the actual logs. Don't guess from the check name.
 **GitHub mode:**
 1. `gh run view RUN-ID --log-failed` — read the actual failure
 2. Identify which test/step failed and the error message
-3. Check: does this test pass on the base branch? (`git stash && git checkout main && run test`)
+3. Check: does this test pass on the base branch? (`git stash && git checkout master && run test`)
 4. If flaky: re-run once via `gh run rerun RUN-ID --failed`
 5. If real: find the breaking commit, fix the root cause, push
 
 **Git-native mode:**
 1. `dagger call check` — read the actual failure output
 2. Identify which gate failed and the error message
-3. Check: does this pass on the base branch? (`git stash && git checkout main && dagger call check`)
+3. Check: does this pass on the base branch? (`git stash && git checkout master && dagger call check`)
 4. If flaky: re-run `dagger call check` once
 5. If real: find the breaking commit, fix the root cause, commit
 

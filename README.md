@@ -38,9 +38,13 @@ and Feedback.
 ## Solo MVP Loop
 
 Gradient is configured to work on itself through the committed
-`gradient.yaml`. The self-profile uses the Gradient-native harness layer,
-`backlog.d` Work adapter, local supervised Fleet records, repo-doc Context
-bundles, structural evals, and `.gradient` evidence/policy/feedback artifacts.
+`gradient.yaml` and committed repo-local harness. This repository is the
+dogfood example: Gradient's initialized `.agent`, `.agents`, `.claude`,
+`.codex`, `.pi`, `harness`, and `.gradient/harness` artifacts are shared
+project infrastructure, not user-local scratch state. The self-profile uses the
+Gradient-native harness layer, `backlog.d` Work adapter, local supervised Fleet
+records, repo-doc Context bundles, structural evals, and `.gradient`
+evidence/policy/feedback artifacts.
 
 Resolve the harness from the self-profile with:
 
@@ -85,8 +89,11 @@ To seed another git repository with the solo loop:
 The initializer preserves existing files, adds the Gradient schemas/scripts and
 native harness bridges when absent, tailors `gradient.yaml` to the target repo
 name/profile, and creates a starter `backlog.d` item for the first local
-capture. Spellbook is optional: teams can select it or another primitive library
-explicitly when it satisfies the Gradient HARNESS contract.
+capture. Generated harness and profile files are meant to be committed so every
+contributor's agent sees the same contract. Local-only bindings stay limited to
+private source config, demo output, and other ignored deployment-specific
+artifacts. Spellbook is optional: teams can select it or another primitive
+library explicitly when it satisfies the Gradient HARNESS contract.
 
 To update an already initialized repository from the current Gradient checkout:
 
@@ -163,7 +170,7 @@ profiles/
 backlog.d/
   001-gradient-tracer-bullet.md # first Work fixture
 .gradient/
-  harness/              # Gradient-native Harness resolution fixture
+  harness/              # committed repo-specific Harness resolution
   context/              # Context bundle fixture
   runs/                 # local supervised Fleet run fixture
   evidence/             # Evidence packet fixture

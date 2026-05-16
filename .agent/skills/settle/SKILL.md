@@ -14,7 +14,7 @@ It does not merge or archive work; `/ship` owns the final mile.
 
 ## Loop
 
-1. Inspect diff against `main`.
+1. Inspect diff against `master`.
 2. Run `/code-review`.
 3. Run `/ci` against the current manual gate.
 4. Run `/qa` on changed artifacts.

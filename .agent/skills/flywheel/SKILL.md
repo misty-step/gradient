@@ -30,7 +30,7 @@ does not archive tickets or invoke `/reflect` directly.
 - Shape a context packet with public-safe boundaries.
 - Implement docs/YAML/JSON Schema/harness changes.
 - Settle through the manual gate.
-- Ship to `main` only after evidence is recorded.
+- Ship to `master` only after evidence is recorded.
 - Monitor drift in docs, schemas, profiles, harness, and validation debt.
 
 ## Known Gap
