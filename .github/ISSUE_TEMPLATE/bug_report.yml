@@ -1,0 +1,53 @@
+name: Bug Report
+description: Report a public-safe Gradient bug.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Harness
+        - Work
+        - Fleet
+        - Policy
+        - Context
+        - Evidence
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Public-safe commands and fixture data only.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public-Safe Boundary
+      options:
+        - label: This report contains no secrets, customer data, private repo names, raw traces, or private deployment config.
+          required: true

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "checks": [
+    {
+      "name": "gradient validate",
+      "status": "pass",
+      "summary": "Go-backed validation gate."
+    }
+  ],
+  "created_at": "2026-05-16T13:29:49Z",
+  "evidence_packet_id": "evidence-028-evaluate-native-gradient-core-20260516t132948z",
+  "evidence_verdict": "sufficient",
+  "id": "policy-028-evaluate-native-gradient-core-20260516t132948z",
+  "reviewer": "gradient-go",
+  "risks": [],
+  "verdict": "pass",
+  "work_item_id": "028-evaluate-native-gradient-core"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "id": "policy-010-demo-real-workflow-report-20260515t193138z",
+  "work_item_id": "010-demo-real-workflow-report",
+  "fleet_run_id": "run-010-demo-real-workflow-report-20260515t193138z",
+  "verdict": "pass",
+  "reasons": [
+    "Evidence was generated from a real backlog.d work item and local git state.",
+    "./scripts/validate.sh passed during capture."
+  ],
+  "eval_results": [
+    {
+      "id": "eval-local-validation-gate",
+      "status": "pass",
+      "summary": "Local validation gate result captured as policy input."
+    }
+  ]
+}

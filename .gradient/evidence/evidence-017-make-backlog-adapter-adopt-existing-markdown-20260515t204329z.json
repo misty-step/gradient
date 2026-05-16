@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z",
+  "work_item_id": "017-make-backlog-adapter-adopt-existing-markdown",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z",
+  "context_bundle_id": "context-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z",
+  "policy_outcome_id": "policy-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z",
+  "workflow_class": "supervised-local-code-change",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "policy-outcome",
+    "feedback-item"
+  ],
+  "trace_refs": [],
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/017-make-backlog-adapter-adopt-existing-markdown.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-017-make-backlog-adapter-adopt-existing-markdown-20260515t204329z.json",
+      "summary": "Generated feedback route."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}

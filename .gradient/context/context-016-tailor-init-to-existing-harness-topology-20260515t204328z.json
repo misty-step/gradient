@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-016-tailor-init-to-existing-harness-topology-20260515t204328z",
+  "mode": "assist",
+  "query": "What context is needed to complete 016-tailor-init-to-existing-harness-topology: Tailor gradient init to existing harness topology?",
+  "items": [
+    {
+      "id": "context-016-tailor-init-to-existing-harness-topology-20260515t204328z-work",
+      "type": "requirement",
+      "body": "gradient init detects an existing shared skill root such as .agents/skills before creating .agent/skills.; gradient.yaml uses the detected shared_skill_root and bridge directories.; Init adds only missing Gradient-required skills instead of copying a parallel full harness tree.; Existing Claude, Codex, and Pi skill bridges are preserved and extended without breaking symlinks.; Validation passes after init in a repo that already has repo-local harness skills.",
+      "source_uri": "backlog.d/_done/016-tailor-init-to-existing-harness-topology.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/016-tailor-init-to-existing-harness-topology.md"
+    },
+    {
+      "id": "context-016-tailor-init-to-existing-harness-topology-20260515t204328z-architecture",
+      "type": "requirement",
+      "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-016-tailor-init-to-existing-harness-topology-20260515t204328z-module-contracts",
+      "type": "procedure",
+      "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    }
+  ]
+}

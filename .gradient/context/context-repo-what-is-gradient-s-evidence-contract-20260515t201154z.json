@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-repo-what-is-gradient-s-evidence-contract-20260515t201154z",
+  "mode": "assist",
+  "query": "What is Gradient's evidence contract?",
+  "items": [
+    {
+      "id": "context-repo-what-is-gradient-s-evidence-contract-20260515t201154z-architecture",
+      "type": "procedure",
+      "body": "Gradient follows one lifecycle: Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-repo-what-is-gradient-s-evidence-contract-20260515t201154z-module-contracts",
+      "type": "requirement",
+      "body": "Evidence packets link Work, Harness, Fleet, Context, verification artifacts, trace references, unverified claims, reviewer risks, and Policy outcomes.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#evidence-traces-policy-and-evals"
+    },
+    {
+      "id": "context-repo-what-is-gradient-s-evidence-contract-20260515t201154z-context-engine",
+      "type": "procedure",
+      "body": "Context source adapters normalize deployment-specific systems before retrieval returns cited context bundles.",
+      "source_uri": "docs/context-engine.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/context-engine.md#pipeline"
+    }
+  ]
+}

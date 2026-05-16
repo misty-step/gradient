@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-private-smoke-how-would-a-private-personal-vault-source-look-20260515t201154z",
+  "mode": "assist",
+  "query": "How would a private personal vault source look?",
+  "items": [
+    {
+      "id": "context-private-smoke-how-would-a-private-personal-vault-source-look-20260515t201154z-private-adapter",
+      "type": "procedure",
+      "body": "Synthetic private-source item proving the adapter shape. Real private source content must stay outside committed Gradient artifacts.",
+      "source_uri": "local-private-source://synthetic",
+      "source_version": "20260515t201154z",
+      "freshness": "20260515t201154z",
+      "permission_label": "private/example",
+      "citation": "examples/sources.local.example.yaml"
+    },
+    {
+      "id": "context-private-smoke-how-would-a-private-personal-vault-source-look-20260515t201154z-qmd-pattern",
+      "type": "requirement",
+      "body": "A personal knowledge vault adapter should query bounded snippets through a local search service and return citations, not raw vault pages.",
+      "source_uri": "docs/private-context.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "private/example",
+      "citation": "docs/private-context.md#personal-context-v0"
+    }
+  ]
+}

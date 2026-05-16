@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-005-symphony-work-fleet-experiment-20260515t201706z",
+  "work_item_id": "005-symphony-work-fleet-experiment",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-005-symphony-work-fleet-experiment-20260515t201706z",
+  "context_bundle_id": "context-005-symphony-work-fleet-experiment-20260515t201706z",
+  "policy_outcome_id": "policy-005-symphony-work-fleet-experiment-20260515t201706z",
+  "workflow_class": "supervised-local-code-change",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "policy-outcome",
+    "feedback-item",
+    "worker-slot-run",
+    "workflow-prompt",
+    "pr-evidence-placeholder"
+  ],
+  "trace_refs": [],
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/005-symphony-work-fleet-experiment.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-005-symphony-work-fleet-experiment-20260515t201706z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-005-symphony-work-fleet-experiment-20260515t201706z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-005-symphony-work-fleet-experiment-20260515t201706z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-005-symphony-work-fleet-experiment-20260515t201706z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-005-symphony-work-fleet-experiment-20260515t201706z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-005-symphony-work-fleet-experiment-20260515t201706z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-005-symphony-work-fleet-experiment-20260515t201706z.json",
+      "summary": "Generated feedback route."
+    },
+    {
+      "kind": "worker-slot-run",
+      "path": ".gradient/runs/run-005-symphony-work-fleet-experiment-20260515t201644z/run.json",
+      "summary": "Worker slot run run-005-symphony-work-fleet-experiment-20260515t201644z (ready_for_review)."
+    },
+    {
+      "kind": "workflow-prompt",
+      "path": ".gradient/runs/run-005-symphony-work-fleet-experiment-20260515t201644z/artifacts/workflow-prompt.md",
+      "summary": "Workflow prompt version symphony-shaped-local-v0."
+    },
+    {
+      "kind": "handoff",
+      "path": ".gradient/runs/run-005-symphony-work-fleet-experiment-20260515t201644z/artifacts/handoff.md",
+      "summary": "Local operator handoff for slot local-demo-1."
+    },
+    {
+      "kind": "pr-evidence-placeholder",
+      "path": ".gradient/runs/run-005-symphony-work-fleet-experiment-20260515t201644z/artifacts/pr-placeholder.md",
+      "summary": "Placeholder for PR or review evidence produced by the local worker slot."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}

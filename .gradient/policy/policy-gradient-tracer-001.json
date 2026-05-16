@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "id": "policy-gradient-tracer-001",
+  "work_item_id": "001-gradient-tracer-bullet",
+  "fleet_run_id": "run-gradient-tracer-001",
+  "verdict": "pass",
+  "reasons": [
+    "The tracer bullet is public-safe and synthetic.",
+    "The evidence packet links Work, Harness, Fleet, Context, Policy, and Feedback artifacts.",
+    "The validation command is the promotion gate for this fixture."
+  ],
+  "eval_results": [
+    {
+      "id": "eval-public-safe-fixture",
+      "status": "pass",
+      "summary": "No secret-like or customer-specific values are present in the golden workflow fixture."
+    },
+    {
+      "id": "eval-evidence-completeness",
+      "status": "pass",
+      "summary": "Evidence references the work item, harness resolution, fleet run, context bundle, policy outcome, and feedback item."
+    }
+  ]
+}

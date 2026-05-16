@@ -1,0 +1,16 @@
+.DS_Store
+.gradient/sources.local.yaml
+.gradient/private/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+tmp/
+*.log
+feedback.ndjson
+.gradient/demo/
+.agents/
+.spellbook/
+coverage.out
+bin/gradient-*

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-014-raindrop-trace-adapter-20260515t202323z",
+  "mode": "assist",
+  "query": "What context is needed to complete 014-raindrop-trace-adapter: Add Raindrop Workshop as a local trace backend adapter?",
+  "items": [
+    {
+      "id": "context-014-raindrop-trace-adapter-20260515t202323z-work",
+      "type": "requirement",
+      "body": "Detect whether the raindrop CLI is installed and whether Workshop is running.; Add a local trace reference command that can attach a Raindrop trace to a Gradient evidence packet.; Keep raw trace payloads outside committed files unless explicitly exported and redacted.; Add an eval case for required trace missing versus trace present.; Document the operator install and setup path without running a remote installer automatically.",
+      "source_uri": "backlog.d/_done/014-raindrop-trace-adapter.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/014-raindrop-trace-adapter.md"
+    },
+    {
+      "id": "context-014-raindrop-trace-adapter-20260515t202323z-architecture",
+      "type": "requirement",
+      "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-014-raindrop-trace-adapter-20260515t202323z-module-contracts",
+      "type": "procedure",
+      "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-026-managed-workspace-upgrade-20260515t210404z",
+  "mode": "assist",
+  "query": "What context is needed to complete 026-managed-workspace-upgrade: Add managed upgrade path for initialized workspaces?",
+  "items": [
+    {
+      "id": "context-026-managed-workspace-upgrade-20260515t210404z-work",
+      "type": "requirement",
+      "body": "gradient upgrade --dry-run <repo> reports add, update, preserve, and conflict actions without mutating the repo.; gradient upgrade --apply <repo> updates non-conflicting managed Gradient assets and writes .gradient/managed-manifest.json.; gradient init writes the initial managed manifest for newly initialized repos.; Upgrade preserves repo-local gradient.yaml values, harness topology, backlog items, private context config, and non-managed files.; Upgrade refuses to overwrite locally modified managed files and reports conflicts clearly.; A synthetic initialized repo can be upgraded and then pass gradient resolve, gradient validate, and gradient eval.",
+      "source_uri": "backlog.d/_done/026-managed-workspace-upgrade.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/026-managed-workspace-upgrade.md"
+    },
+    {
+      "id": "context-026-managed-workspace-upgrade-20260515t210404z-agent-guidance",
+      "type": "procedure",
+      "body": "Active repository agent guidance.",
+      "source_uri": "AGENTS.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "AGENTS.md"
+    },
+    {
+      "id": "context-026-managed-workspace-upgrade-20260515t210404z-architecture",
+      "type": "requirement",
+      "body": "Repository architecture or overview context.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md"
+    },
+    {
+      "id": "context-026-managed-workspace-upgrade-20260515t210404z-module-contracts",
+      "type": "procedure",
+      "body": "Repository module, context, or operating contract.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md"
+    },
+    {
+      "id": "context-026-managed-workspace-upgrade-20260515t210404z-harness-resolution",
+      "type": "evidence",
+      "body": "Resolved harness contract for this run.",
+      "source_uri": ".gradient/harness/resolution.json",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": ".gradient/harness/resolution.json"
+    }
+  ]
+}

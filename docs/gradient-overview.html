@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradient Evidence Sandbox</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #5f6b7a;
+      --line: #d8dee8;
+      --paper: #f6f7f9;
+      --card: #ffffff;
+      --good: #087f5b;
+      --warn: #b35c00;
+      --bad: #b42318;
+      --blue: #2454ff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.45;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 12px;
+      font-size: clamp(42px, 7vw, 80px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    p { color: var(--muted); }
+
+    a { color: var(--blue); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.75fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .lede {
+      max-width: 760px;
+      margin-bottom: 18px;
+      color: #2f3a48;
+      font-size: clamp(20px, 2.5vw, 29px);
+      line-height: 1.18;
+    }
+
+    .definition {
+      display: grid;
+      gap: 10px;
+    }
+
+    .definition strong {
+      color: var(--ink);
+    }
+
+    .status {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      min-height: 100%;
+      color: white;
+      background: #121923;
+      border-color: #121923;
+    }
+
+    .verdict {
+      width: fit-content;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: white;
+      background: var(--warn);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .verdict.good { background: var(--good); }
+    .verdict.bad { background: var(--bad); }
+
+    .status p { color: rgba(255, 255, 255, 0.72); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .checks {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 9px;
+      align-items: start;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+      cursor: pointer;
+    }
+
+    label:hover { border-color: #aeb8c6; }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--blue);
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 750;
+    }
+
+    .check-note {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .output {
+      display: grid;
+      gap: 12px;
+    }
+
+    pre {
+      min-height: 320px;
+      margin: 0;
+      padding: 14px;
+      overflow: auto;
+      color: #d7e8ff;
+      background: #0d141d;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .fact {
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .fact span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .fact p {
+      margin-bottom: 0;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    details {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .detail {
+      padding: 0 16px 16px;
+      color: var(--muted);
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tool {
+      padding: 12px;
+      background: #fbfcfd;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .tool p {
+      margin-bottom: 0;
+      font-size: 13px;
+    }
+
+    .commands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    code {
+      padding: 2px 4px;
+      border-radius: 4px;
+      background: #eef1f5;
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+
+    .commands code {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid,
+      .facts,
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="panel">
+        <h1>Gradient Evidence Sandbox</h1>
+        <p class="lede">Evidence is the proof packet that lets a human, policy gate, or future agent reconstruct what happened and decide what can happen next.</p>
+        <div class="definition">
+          <p><strong>Not just PRs.</strong> A PR is one useful artifact. Evidence can also include tests, traces, tool calls, logs, screenshots, context citations, approvals, eval scores, and known risks.</p>
+          <p><strong>Not policy.</strong> Policy is the judge. Evidence is the case file. Fleet creates much of it, Context explains what the agent knew, Work says what was requested, and Policy reads the packet.</p>
+        </div>
+      </div>
+
+      <aside class="panel status">
+        <span id="verdict" class="verdict">Needs review</span>
+        <h2 id="statusTitle">Some proof is missing.</h2>
+        <p id="statusText">Toggle the evidence artifacts below. The JSON packet and policy interpretation update live.</p>
+      </aside>
+    </section>
+
+    <section class="facts" aria-label="Evidence principles">
+      <div class="fact">
+        <span>Evidence answers</span>
+        <p>What happened?</p>
+      </div>
+      <div class="fact">
+        <span>Policy answers</span>
+        <p>Was it allowed?</p>
+      </div>
+      <div class="fact">
+        <span>Evals answer</span>
+        <p>Was it good?</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Build a packet</h2>
+        <p>Start with the minimum viable proof for a small supervised code change.</p>
+        <div class="checks">
+          <label>
+            <input type="checkbox" data-kind="work-item" checked>
+            <span><span class="check-title">Work item</span><span class="check-note">The request, acceptance criteria, and scope.</span></span>
+          </label>
+          <label>
+            <input type="checkbox" data-kind="context-bundle" checked>
+            <span><span class="check-title">Context bundle</span><span class="check-note">The docs, decisions, and files the agent relied on.</span></span>
+          </label>
+          <label>
+            <input type="checkbox" data-kind="fleet-run" checked>
+            <span><span class="check-title">Fleet run</span><span class="check-note">Who/what ran, when, with which harness profile.</span></span>
+          </label>
+          <label>
+            <input type="checkbox" data-kind="git-diff">
+            <span><span class="check-title">Diff or PR</span><span class="check-note">The code/docs change that should be reviewed.</span></span>
+          </label>
+          <label>
+            <input type="checkbox" data-kind="validation-output">
+            <span><span class="check-title">Validation output</span><span class="check-note">Exact commands run and pass/fail results.</span></span>
+          </label>
+          <label>
+            <input type="checkbox" data-kind="agent-trace">
+            <span><span class="check-title">Agent trace</span><span class="check-note">Prompt/tool/model timeline, errors, retries, and cost.</span></span>
+          </label>
+          <label>
+            <input type="checkbox" data-kind="review-notes">
+            <span><span class="check-title">Review notes</span><span class="check-note">Human findings, approval, or requested changes.</span></span>
+          </label>
+          <label>
+            <input type="checkbox" data-kind="unverified-claims">
+            <span><span class="check-title">Known unknowns</span><span class="check-note">Claims the agent could not actually verify.</span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="output">
+        <div class="panel">
+          <h2>Generated packet</h2>
+          <pre id="packet"></pre>
+        </div>
+      </div>
+    </section>
+
+    <details open>
+      <summary>How do we know we logged enough?</summary>
+      <div class="detail">
+        <p>Gradient should require a packet contract per workflow. For a small supervised code change, the required minimum is: work item, context bundle, fleet run, diff/PR, validation output, policy outcome, and explicit unverified claims. For agent behavior debugging, add traces. For UI work, add screenshots. For production changes, add deployment and rollback evidence.</p>
+        <p>The rule should be boring: if a reviewer, auditor, or future agent would need it to reconstruct the run, it belongs in the evidence packet or in a linked trace store.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Where do Raindrop, Langfuse, Helicone, and local files fit?</summary>
+      <div class="detail">
+        <p>Gradient should not try to become a tracing vendor. It should define the evidence contract and link to the trace backend selected by the profile.</p>
+        <div class="tool-grid">
+          <div class="tool">
+            <h3>Raindrop Workshop</h3>
+            <p>Best first experiment for local agent debugging: live local traces, replay, and eval loops.</p>
+          </div>
+          <div class="tool">
+            <h3>Langfuse</h3>
+            <p>Strong fit for hosted/self-hosted LLM observability, sessions, prompt versions, scores, and evals.</p>
+          </div>
+          <div class="tool">
+            <h3>Helicone</h3>
+            <p>Useful when the gateway/request layer is the easiest place to group model, tool, and session activity.</p>
+          </div>
+          <div class="tool">
+            <h3>Local files</h3>
+            <p>Still the right default for Gradient's public-safe MVP: simple, inspectable, git-friendly enough.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>What should Gradient build next?</summary>
+      <div class="detail">
+        <p>Keep Evidence as a first-class lifecycle record, not a giant module. Then add a trace adapter slot: <code>evidence.trace_backend = local | raindrop | langfuse | helicone | otlp</code>. Start with Raindrop Workshop because it is local, open-source, and aimed directly at coding-agent debugging.</p>
+        <div class="commands">
+          <code>gradient capture backlog.d/work.md</code>
+          <code>gradient report --latest</code>
+          <code>gradient trace inspect --latest</code>
+          <code>gradient eval --from-trace TRACE_ID</code>
+        </div>
+      </div>
+    </details>
+
+    <footer>
+      This page is intentionally small. It is a toy model for building intuition, not the final Gradient product surface.
+    </footer>
+  </main>
+
+  <script>
+    const required = new Set(["work-item", "context-bundle", "fleet-run", "git-diff", "validation-output"]);
+    const checks = Array.from(document.querySelectorAll("input[type='checkbox']"));
+    const packet = document.querySelector("#packet");
+    const verdict = document.querySelector("#verdict");
+    const statusTitle = document.querySelector("#statusTitle");
+    const statusText = document.querySelector("#statusText");
+
+    function artifact(kind) {
+      const summaries = {
+        "work-item": "Request, acceptance criteria, and scope.",
+        "context-bundle": "Cited files, docs, and decisions used by the agent.",
+        "fleet-run": "Run identity, harness profile, timing, and actor.",
+        "git-diff": "Patch, branch, PR, or diff stat under review.",
+        "validation-output": "Commands executed with pass/fail output.",
+        "agent-trace": "Prompt, model, tool, token, retry, and timing timeline.",
+        "review-notes": "Human review findings or approval.",
+        "unverified-claims": "Claims that still need proof."
+      };
+
+      return {
+        kind,
+        path: `.gradient/example/${kind}.json`,
+        summary: summaries[kind]
+      };
+    }
+
+    function render() {
+      const selected = checks.filter((check) => check.checked).map((check) => check.dataset.kind);
+      const missing = Array.from(required).filter((kind) => !selected.includes(kind));
+      const hasTrace = selected.includes("agent-trace");
+      const hasUnknowns = selected.includes("unverified-claims");
+
+      let state = "needs_review";
+      let title = "Some proof is missing.";
+      let text = "The packet is useful, but a reviewer still has to ask for missing required artifacts.";
+
+      if (missing.length === 0) {
+        state = "pass";
+        title = "Minimum proof exists.";
+        text = hasTrace
+          ? "This is strong enough for a supervised local change and includes trace-level debugging evidence."
+          : "This is enough for a supervised local change. Add a trace when agent behavior itself matters.";
+      }
+
+      if (hasUnknowns) {
+        state = "needs_review";
+        title = "Known unknowns need review.";
+        text = "The packet can still move, but Policy should not treat it as clean until the unknowns are accepted or resolved.";
+      }
+
+      verdict.textContent = state === "pass" ? "Pass" : "Needs review";
+      verdict.className = `verdict ${state === "pass" ? "good" : ""}`;
+      statusTitle.textContent = title;
+      statusText.textContent = text;
+
+      packet.textContent = JSON.stringify({
+        id: "evidence-example",
+        work_item_id: "backlog.d/example.md",
+        fleet_run_id: selected.includes("fleet-run") ? "run-example" : null,
+        context_bundle_id: selected.includes("context-bundle") ? "context-example" : null,
+        artifacts: selected.map(artifact),
+        required_missing: missing,
+        policy_interpretation: state,
+        reviewer_risks: hasTrace
+          ? ["Trace may contain sensitive prompt/tool payloads; apply retention and redaction."]
+          : ["No agent trace attached; root-cause debugging may require replay or manual reconstruction."]
+      }, null, 2);
+    }
+
+    checks.forEach((check) => check.addEventListener("change", render));
+    render();
+  </script>
+</body>
+</html>

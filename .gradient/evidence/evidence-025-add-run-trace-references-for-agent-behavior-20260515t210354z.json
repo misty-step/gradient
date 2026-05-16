@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-025-add-run-trace-references-for-agent-behavior-20260515t210354z",
+  "work_item_id": "025-add-run-trace-references-for-agent-behavior",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-025-add-run-trace-references-for-agent-behavior-20260515t210354z",
+  "context_bundle_id": "context-025-add-run-trace-references-for-agent-behavior-20260515t210354z",
+  "policy_outcome_id": "policy-025-add-run-trace-references-for-agent-behavior-20260515t210354z",
+  "workflow_class": "supervised-local-code-change",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "repo-gate-output",
+    "policy-outcome",
+    "feedback-item",
+    "agent-trace"
+  ],
+  "trace_refs": [
+    {
+      "backend": "local",
+      "trace_id": "run-025-add-run-trace-references-for-agent-behavior-20260515t210354z-trace",
+      "artifact_path": ".gradient/runs/run-025-add-run-trace-references-for-agent-behavior-20260515t210354z/artifacts/trace-summary.txt",
+      "redaction": "synthetic",
+      "summary": "Synthetic public-safe local trace summary for agent behavior review."
+    }
+  ],
+  "acceptance_evidence": [
+    {
+      "criterion": "Fleet runs can link to redacted trace or transcript references when agent behavior is under review.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Evidence packets distinguish product artifacts from agent-behavior trace artifacts.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Trace references record backend, trace id, redaction level, summary, and public-safe status.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Validation rejects raw local trace stores and private transcript paths in public-safe evidence.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Reports show trace references without exposing raw private content.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/025-add-run-trace-references-for-agent-behavior.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-025-add-run-trace-references-for-agent-behavior-20260515t210354z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-025-add-run-trace-references-for-agent-behavior-20260515t210354z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-025-add-run-trace-references-for-agent-behavior-20260515t210354z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "repo-gate-output",
+      "path": ".gradient/runs/run-025-add-run-trace-references-for-agent-behavior-20260515t210354z/artifacts/repo-gate.txt",
+      "summary": "Captured configured repository gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-025-add-run-trace-references-for-agent-behavior-20260515t210354z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-025-add-run-trace-references-for-agent-behavior-20260515t210354z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-025-add-run-trace-references-for-agent-behavior-20260515t210354z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-025-add-run-trace-references-for-agent-behavior-20260515t210354z.json",
+      "summary": "Generated feedback route."
+    },
+    {
+      "kind": "agent-trace",
+      "path": ".gradient/runs/run-025-add-run-trace-references-for-agent-behavior-20260515t210354z/artifacts/trace-summary.txt",
+      "summary": "Public-safe synthetic trace summary."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    },
+    {
+      "command": "./scripts/gradient.sh validate && ./scripts/gradient.sh eval",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Configured repository gate captured separately from Gradient validation."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}

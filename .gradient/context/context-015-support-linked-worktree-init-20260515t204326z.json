@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-015-support-linked-worktree-init-20260515t204326z",
+  "mode": "assist",
+  "query": "What context is needed to complete 015-support-linked-worktree-init: Support gradient init in linked git worktrees?",
+  "items": [
+    {
+      "id": "context-015-support-linked-worktree-init-20260515t204326z-work",
+      "type": "requirement",
+      "body": "gradient init accepts a valid Git worktree whose .git entry is a file.; Repository root detection uses git rev-parse instead of requiring .git to be a directory.; Initialization still rejects non-Git directories with a clear error.; Add a regression test or fixture for a linked worktree created by git worktree add.; gradient init, gradient resolve, and gradient validate pass from the linked worktree path.",
+      "source_uri": "backlog.d/_done/015-support-linked-worktree-init.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/015-support-linked-worktree-init.md"
+    },
+    {
+      "id": "context-015-support-linked-worktree-init-20260515t204326z-architecture",
+      "type": "requirement",
+      "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-015-support-linked-worktree-init-20260515t204326z-module-contracts",
+      "type": "procedure",
+      "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    }
+  ]
+}

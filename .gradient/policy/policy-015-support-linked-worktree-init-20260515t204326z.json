@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "id": "policy-015-support-linked-worktree-init-20260515t204326z",
+  "work_item_id": "015-support-linked-worktree-init",
+  "fleet_run_id": "run-015-support-linked-worktree-init-20260515t204326z",
+  "verdict": "pass",
+  "evidence_verdict": "sufficient_with_risks",
+  "required_evidence": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "policy-outcome",
+    "feedback-item"
+  ],
+  "missing_evidence": [],
+  "reasons": [
+    "Evidence was generated from a real backlog.d work item and local git state.",
+    "./scripts/validate.sh passed during capture."
+  ],
+  "eval_results": [
+    {
+      "id": "eval-local-validation-gate",
+      "status": "pass",
+      "summary": "Local validation gate result captured as policy input."
+    }
+  ]
+}

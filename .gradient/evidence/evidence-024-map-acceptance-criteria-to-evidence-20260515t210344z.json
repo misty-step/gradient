@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-024-map-acceptance-criteria-to-evidence-20260515t210344z",
+  "work_item_id": "024-map-acceptance-criteria-to-evidence",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-024-map-acceptance-criteria-to-evidence-20260515t210344z",
+  "context_bundle_id": "context-024-map-acceptance-criteria-to-evidence-20260515t210344z",
+  "policy_outcome_id": "policy-024-map-acceptance-criteria-to-evidence-20260515t210344z",
+  "workflow_class": "supervised-local-code-change",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "repo-gate-output",
+    "policy-outcome",
+    "feedback-item"
+  ],
+  "trace_refs": [],
+  "acceptance_evidence": [
+    {
+      "criterion": "Evidence packets include a per-acceptance criterion status map.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Each acceptance item is marked pass, fail, or unverified with linked artifact references.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Policy fails or needs review when required acceptance criteria have no evidence.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Reports show acceptance coverage in human-readable form.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Add fixtures for fully proven, partially unverified, and failed acceptance criteria.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/024-map-acceptance-criteria-to-evidence.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-024-map-acceptance-criteria-to-evidence-20260515t210344z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-024-map-acceptance-criteria-to-evidence-20260515t210344z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-024-map-acceptance-criteria-to-evidence-20260515t210344z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "repo-gate-output",
+      "path": ".gradient/runs/run-024-map-acceptance-criteria-to-evidence-20260515t210344z/artifacts/repo-gate.txt",
+      "summary": "Captured configured repository gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-024-map-acceptance-criteria-to-evidence-20260515t210344z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-024-map-acceptance-criteria-to-evidence-20260515t210344z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-024-map-acceptance-criteria-to-evidence-20260515t210344z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-024-map-acceptance-criteria-to-evidence-20260515t210344z.json",
+      "summary": "Generated feedback route."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    },
+    {
+      "command": "./scripts/gradient.sh validate && ./scripts/gradient.sh eval",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Configured repository gate captured separately from Gradient validation."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "backend": "raindrop",
+  "cli_installed": false,
+  "cli_path": null,
+  "workshop_running": false,
+  "workshop_status": "raindrop CLI is not installed",
+  "raw_trace_policy": "Gradient records trace references only; raw Workshop databases and unredacted trace exports stay outside committed artifacts."
+}

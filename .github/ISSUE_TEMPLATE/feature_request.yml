@@ -1,0 +1,37 @@
+name: Feature Request
+description: Propose a Gradient capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: User Outcome
+      description: What should an operator, team, or organization be able to do?
+    validations:
+      required: true
+  - type: dropdown
+    id: lifecycle
+    attributes:
+      label: Lifecycle Stage
+      options:
+        - Intent
+        - Work Graph
+        - Fleet Run
+        - Evidence
+        - Policy/Eval
+        - Feedback
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What other approaches should be considered?
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public-Safe Boundary
+      options:
+        - label: This request contains no secrets, customer data, private repo names, raw traces, or private deployment config.
+          required: true

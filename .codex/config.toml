@@ -1,0 +1,7 @@
+# Repo-local Codex config intentionally does not declare command allowlists.
+# Codex per-repo [permissions] is filesystem-scoped, not a command array;
+# command authorization is controlled by top-level approval_policy and
+# sandbox_mode in the user Codex config.
+
+[skills]
+roots = [".agent/skills"]

@@ -1,0 +1,121 @@
+# Evals And Benchmarks
+
+Gradient must make harness, model, skill, policy, and workflow changes
+measurable. Otherwise the system becomes a pile of anecdotes.
+
+## What To Measure
+
+Measure both delivery and quality:
+
+- time from task assignment to review-ready output;
+- time from review-ready output to merge;
+- senior review minutes;
+- number of review rounds;
+- post-merge defects;
+- test failures caught before review;
+- missing-context incidents;
+- policy exceptions;
+- user confidence;
+- reviewer confidence.
+
+## Benchmark Types
+
+### Golden Workflows
+
+Small, repeatable tasks that represent the desired operating path:
+
+- new engineer makes first safe PR;
+- bugfix with tests;
+- small feature with acceptance criteria;
+- refactor with no behavior change;
+- documentation update requiring source verification.
+
+Each golden workflow should specify:
+
+- starting state;
+- allowed tools;
+- expected artifacts;
+- required evidence;
+- success criteria;
+- failure classifications.
+
+### Harness Regression Suite
+
+Run before and after changes to:
+
+- skills;
+- prompts;
+- model defaults;
+- tool permissions;
+- context retrieval;
+- policy thresholds.
+
+The suite should answer: did this change improve the workflow, degrade it, or
+only move cost/risk elsewhere?
+
+### Context Retrieval Benchmarks
+
+Use known questions with known supporting sources.
+
+Evaluate:
+
+- did retrieval find the right source;
+- did it cite the source;
+- did it avoid stale or unauthorized context;
+- did it fit within context budget;
+- did the worker use the context correctly.
+
+### Policy Benchmarks
+
+Use synthetic and replayed cases to check:
+
+- actions that should be allowed;
+- actions that should require approval;
+- actions that should be blocked;
+- evidence that should be mandatory;
+- rollout changes that should be rejected.
+
+## Evidence Packet
+
+Every evaluated run should produce an evidence packet. The packet is the case
+file; eval results are measured inputs inside that case file, not the packet
+itself.
+
+Each packet should identify:
+
+- profile ID;
+- harness version;
+- model/provider;
+- work item;
+- context bundle ID;
+- run artifacts;
+- test/CI output;
+- review notes;
+- eval results;
+- feedback items;
+- policy outcome.
+
+Policy reads the packet and assigns an evidence verdict:
+
+- `sufficient` — required proof exists and no material risk remains open;
+- `sufficient_with_risks` — required proof exists, but reviewer risks or
+  accepted exceptions remain;
+- `insufficient` — required proof is missing or failed.
+
+Raw agent traces can feed evals and evidence packets, but Gradient should treat
+trace stores as adapters. Local files, Raindrop Workshop, Langfuse, Helicone,
+and OTLP can all satisfy the trace contract if they provide stable references,
+redaction status, and enough summary to reconstruct agent behavior.
+
+## Change Gate
+
+No meaningful harness/profile change should be promoted without:
+
+- baseline result;
+- changed result;
+- eval delta;
+- owner;
+- rollback trigger;
+- rollout ring.
+
+Small solo-profile experiments can move faster, but they still need a trace.

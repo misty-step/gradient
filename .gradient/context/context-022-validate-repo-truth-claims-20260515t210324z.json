@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-022-validate-repo-truth-claims-20260515t210324z",
+  "mode": "assist",
+  "query": "What context is needed to complete 022-validate-repo-truth-claims: Validate repo truth claims across harness artifacts?",
+  "items": [
+    {
+      "id": "context-022-validate-repo-truth-claims-20260515t210324z-work",
+      "type": "requirement",
+      "body": "Add a validation pass that extracts and compares load-bearing repo claims across gradient.yaml, AGENTS.md, repo briefs, and skills.; The pass covers at least work tracker, base branch, package manager, gate command, closure rule, and public/private evidence boundary.; Conflicts produce actionable diagnostics naming the conflicting files and values.; Validation distinguishes blocking conflicts from warning-level stale notes.; Add fixtures for matching claims, tracker drift, gate drift, and base-branch drift.",
+      "source_uri": "backlog.d/_done/022-validate-repo-truth-claims.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/022-validate-repo-truth-claims.md"
+    },
+    {
+      "id": "context-022-validate-repo-truth-claims-20260515t210324z-agent-guidance",
+      "type": "procedure",
+      "body": "Active repository agent guidance.",
+      "source_uri": "AGENTS.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "AGENTS.md"
+    },
+    {
+      "id": "context-022-validate-repo-truth-claims-20260515t210324z-architecture",
+      "type": "requirement",
+      "body": "Repository architecture or overview context.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md"
+    },
+    {
+      "id": "context-022-validate-repo-truth-claims-20260515t210324z-module-contracts",
+      "type": "procedure",
+      "body": "Repository module, context, or operating contract.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md"
+    },
+    {
+      "id": "context-022-validate-repo-truth-claims-20260515t210324z-harness-resolution",
+      "type": "evidence",
+      "body": "Resolved harness contract for this run.",
+      "source_uri": ".gradient/harness/resolution.json",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": ".gradient/harness/resolution.json"
+    }
+  ]
+}

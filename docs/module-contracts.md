@@ -1,0 +1,314 @@
+# Module Contracts
+
+Gradient modules hide messy implementation details behind stable contracts.
+These contracts are intentionally small; adapters can be complicated, callers
+should not be.
+
+## Shared Principles
+
+- The lifecycle is always:
+
+```text
+Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback
+```
+
+- Profiles select adapters and defaults.
+- Adapters translate external systems into Gradient records.
+- Evidence is first-class and travels with the work.
+- Every module emits events that Policy can inspect.
+- Every user-facing action can be traced to work, context, fleet, and policy
+  state.
+- Profiles may select versioned standards manifests. A standards manifest is a
+  public-safe declaration of baseline standards, policy packs, harness packs,
+  evidence contracts, and exception fields. It is not an orchestration engine.
+
+## Evidence, Traces, Policy, And Evals
+
+Gradient separates proof from judgment:
+
+- **Raw trace:** a chronological record of agent/model/tool activity. It may
+  include prompts, tool calls, retries, errors, token/cost data, timings, and
+  replay handles. Trace backends are profile-selected sources such as local
+  files, Raindrop Workshop, Langfuse, Helicone, or OTLP.
+- **Evidence packet:** the curated case file for a work item and run. It links
+  Work, Harness, Fleet, Context, verification artifacts, trace references,
+  unverified claims, reviewer risks, and the Policy outcome.
+- **Eval result:** a measured quality or safety finding used by Policy. Evals
+  are not the evidence packet; they are artifacts and inputs inside it.
+- **Policy outcome:** the governance judgment over the packet: whether evidence
+  is sufficient, what is missing, whether risks are accepted, and whether the
+  work may proceed.
+
+For a supervised local code change, the minimum evidence packet should include:
+
+- work item;
+- harness resolution;
+- fleet run;
+- context bundle;
+- git status or diff artifact;
+- validation output;
+- policy outcome;
+- feedback route;
+- explicit unverified claims;
+- reviewer risks.
+
+Trace references are required only when agent behavior, replay, debugging,
+cost, retry behavior, or model/tool choice is under review. Otherwise they are
+optional linked artifacts.
+
+Gradient validation also checks repo truth claims, because well-formed evidence
+is not useful if the harness lies about the repo. The authority order is:
+
+1. `gradient.yaml`
+2. active `AGENTS.md` / `AGENTS.gradient.md` guidance
+3. `.spellbook/repo-brief.md`
+4. installed skill instructions
+
+The first check is intentionally heuristic and narrow. It extracts only
+load-bearing claims: work tracker, base branch, package manager, gate command,
+closure rule, and public/private evidence boundary. Work tracker, closure rule,
+and evidence-boundary drift are blocking because they can make capture and close
+write the wrong proof. Base-branch, package-manager, and gate-command drift are
+warning-level until a repository marks them as required evidence.
+
+Repository ship gates are recorded separately from Gradient structural
+validation. `./scripts/validate.sh` proves that Gradient artifacts are coherent;
+the configured repo gate proves that the target product's own checks ran. Policy
+keeps those verdicts distinct through `repo_gate_verdict` and
+`acceptance_verdict`.
+
+## Harness
+
+Harness answers: "What AI work environment is this run allowed to use?"
+
+Owns:
+
+- model/provider defaults;
+- harness runtime choices;
+- skill and prompt bundles;
+- tool access;
+- budgets;
+- compatibility and validation rules.
+
+Does not own:
+
+- task source truth;
+- long-running execution state;
+- approval policy;
+- memory storage.
+
+Minimum contract:
+
+```ts
+type HarnessContract = {
+  id: string
+  runtime: string
+  models: ModelPolicy[]
+  skills: SkillRef[]
+  tools: ToolPolicy[]
+  budgets: BudgetPolicy
+  constraints: Constraint[]
+}
+```
+
+Gradient distinguishes a **Harness Library** from a **Harness Resolution**:
+
+- Harness Library: the source of primitives, such as skills, agents, bridge
+  snippets, model defaults, and runtime guidance.
+- Harness Resolution: the repo-local operating contract generated from a profile
+  and used by agents during work.
+
+The default library is Gradient native:
+
+```yaml
+primitive_library:
+  name: gradient-default
+  type: bundled
+  version: 0.1.0
+  path: .agent/skills
+```
+
+Spellbook, team libraries, and org libraries are optional external libraries.
+They satisfy the same Harness contract through `primitive_library.type:
+local-path` or a future registry/git type. A missing external library is a
+validation failure; a missing Spellbook checkout is not a failure when the
+profile selects the bundled default.
+
+## Work
+
+Work answers: "What needs to happen, in what order, with what acceptance
+criteria?"
+
+First-pass source: Orbital, including environments where the source repo is
+still named `work-adapter-prototype`. This is not exclusive; local `backlog.d/` and
+GitHub Issues should be early adapters.
+
+Owns:
+
+- normalized issue/task/backlog records;
+- dependencies;
+- leases;
+- status transitions;
+- acceptance criteria;
+- links back to source systems.
+
+Does not own:
+
+- how agents execute tasks;
+- which memories are retrieved;
+- policy decisions beyond work-state validity.
+
+Minimum contract:
+
+```ts
+type WorkItem = {
+  id: string
+  source: SourceRef
+  title: string
+  body: string
+  acceptance: AcceptanceCriterion[]
+  dependencies: string[]
+  status: "ready" | "leased" | "blocked" | "done" | "failed"
+}
+```
+
+## Fleet
+
+Fleet answers: "Where is the work running, and what happened?"
+
+Owns:
+
+- run creation;
+- agent dispatch;
+- local/headless/cloud execution;
+- run logs;
+- retries and aborts;
+- artifacts;
+- status and health.
+
+Does not own:
+
+- deciding whether an action is allowed;
+- task semantics;
+- long-term memory extraction.
+
+Minimum contract:
+
+```ts
+type FleetRun = {
+  id: string
+  workGraphId: string
+  harnessId: string
+  contextBundleId: string
+  status: "queued" | "running" | "waiting" | "succeeded" | "failed" | "aborted"
+  artifacts: ArtifactRef[]
+  events: EventRef[]
+}
+```
+
+## Policy
+
+Policy answers: "Was this allowed, was it good, what changed, and what should
+happen next?"
+
+Owns:
+
+- approval rules;
+- autonomy levels;
+- evidence requirements;
+- eval suites;
+- telemetry;
+- audit records;
+- feedback intake;
+- rollout and rollback gates.
+
+Does not own:
+
+- provider implementation details;
+- task tracker implementation details;
+- memory extraction internals.
+
+Minimum contract:
+
+```ts
+type PolicyOutcome = {
+  runId: string
+  allowed: boolean
+  requiredEvidence: EvidenceRequirement[]
+  evalResults: EvalResult[]
+  feedbackRefs: FeedbackRef[]
+  rolloutDecision?: RolloutDecision
+}
+```
+
+## Context
+
+Context answers: "What does the worker need to know, and why should it trust
+that?"
+
+Owns:
+
+- source adapters;
+- normalized records;
+- typed memories;
+- retrieval;
+- citations;
+- freshness and permissions;
+- retention.
+
+Does not own:
+
+- model prompts beyond context packaging;
+- task state;
+- execution state.
+
+Minimum contract:
+
+```ts
+type ContextBundle = {
+  id: string
+  scope: string
+  query: string
+  budget: ContextBudget
+  items: ContextItem[]
+}
+
+type ContextItem = {
+  id: string
+  type: "semantic" | "episodic" | "procedural" | "evidence"
+  body: string
+  provenance: Provenance
+  freshness: Freshness
+  permissions: PermissionLabel[]
+  citations: Citation[]
+}
+```
+
+## Config Versus Code
+
+Put something in profile config when it changes by deployment:
+
+- providers;
+- model defaults;
+- task systems;
+- approval thresholds;
+- autonomy rings;
+- memory sources;
+- telemetry sinks.
+
+Put something in core code when it defines Gradient semantics:
+
+- lifecycle records;
+- module interfaces;
+- event envelope;
+- evidence model;
+- feedback taxonomy;
+- profile validation.
+
+Put something in an adapter when it is system-specific:
+
+- Linear/Jira/GitHub translation;
+- Codex/Olympus/Jules execution;
+- Slack/email notification;
+- vector database operations;
+- customer system-of-record ingestion.

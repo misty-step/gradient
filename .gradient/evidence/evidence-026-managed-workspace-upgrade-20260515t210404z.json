@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-026-managed-workspace-upgrade-20260515t210404z",
+  "work_item_id": "026-managed-workspace-upgrade",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-026-managed-workspace-upgrade-20260515t210404z",
+  "context_bundle_id": "context-026-managed-workspace-upgrade-20260515t210404z",
+  "policy_outcome_id": "policy-026-managed-workspace-upgrade-20260515t210404z",
+  "workflow_class": "supervised-local-code-change",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "repo-gate-output",
+    "policy-outcome",
+    "feedback-item"
+  ],
+  "trace_refs": [],
+  "acceptance_evidence": [
+    {
+      "criterion": "gradient upgrade --dry-run <repo> reports add, update, preserve, and conflict actions without mutating the repo.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "gradient upgrade --apply <repo> updates non-conflicting managed Gradient assets and writes .gradient/managed-manifest.json.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "gradient init writes the initial managed manifest for newly initialized repos.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Upgrade preserves repo-local gradient.yaml values, harness topology, backlog items, private context config, and non-managed files.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Upgrade refuses to overwrite locally modified managed files and reports conflicts clearly.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "A synthetic initialized repo can be upgraded and then pass gradient resolve, gradient validate, and gradient eval.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/026-managed-workspace-upgrade.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-026-managed-workspace-upgrade-20260515t210404z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-026-managed-workspace-upgrade-20260515t210404z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-026-managed-workspace-upgrade-20260515t210404z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "repo-gate-output",
+      "path": ".gradient/runs/run-026-managed-workspace-upgrade-20260515t210404z/artifacts/repo-gate.txt",
+      "summary": "Captured configured repository gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-026-managed-workspace-upgrade-20260515t210404z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-026-managed-workspace-upgrade-20260515t210404z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-026-managed-workspace-upgrade-20260515t210404z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-026-managed-workspace-upgrade-20260515t210404z.json",
+      "summary": "Generated feedback route."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    },
+    {
+      "command": "./scripts/gradient.sh validate && ./scripts/gradient.sh eval",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Configured repository gate captured separately from Gradient validation."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}

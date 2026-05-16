@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-009-gradient-global-discovery-20260515t182153z",
+  "work_item_id": "009-gradient-global-discovery",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-009-gradient-global-discovery-20260515t182153z",
+  "context_bundle_id": "context-009-gradient-global-discovery-20260515t182153z",
+  "policy_outcome_id": "policy-009-gradient-global-discovery-20260515t182153z",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/009-gradient-global-discovery.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-009-gradient-global-discovery-20260515t182153z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-009-gradient-global-discovery-20260515t182153z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-009-gradient-global-discovery-20260515t182153z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-009-gradient-global-discovery-20260515t182153z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-009-gradient-global-discovery-20260515t182153z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-009-gradient-global-discovery-20260515t182153z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-009-gradient-global-discovery-20260515t182153z.json",
+      "summary": "Generated feedback route."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "id": "policy-005-symphony-work-fleet-experiment-20260515t201706z",
+  "work_item_id": "005-symphony-work-fleet-experiment",
+  "fleet_run_id": "run-005-symphony-work-fleet-experiment-20260515t201706z",
+  "verdict": "pass",
+  "evidence_verdict": "sufficient_with_risks",
+  "required_evidence": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "policy-outcome",
+    "feedback-item",
+    "worker-slot-run",
+    "workflow-prompt",
+    "pr-evidence-placeholder"
+  ],
+  "missing_evidence": [],
+  "reasons": [
+    "Evidence was generated from a real backlog.d work item and local git state.",
+    "./scripts/validate.sh passed during capture."
+  ],
+  "eval_results": [
+    {
+      "id": "eval-local-validation-gate",
+      "status": "pass",
+      "summary": "Local validation gate result captured as policy input."
+    }
+  ]
+}

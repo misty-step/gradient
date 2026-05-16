@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-003-global-gradient-cli-20260515t180225z",
+  "mode": "assist",
+  "query": "What context is needed to complete 003-global-gradient-cli: Install Gradient as a global CLI with user config?",
+  "items": [
+    {
+      "id": "context-003-global-gradient-cli-20260515t180225z-work",
+      "type": "requirement",
+      "body": "bin/gradient dispatches to the repo implementation.; scripts/install-global.sh installs gradient on PATH and creates ~/.gradient/config.yaml when absent.; gradient config prints the user config.; gradient init can seed another git repo.",
+      "source_uri": "backlog.d/_done/003-global-gradient-cli.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/003-global-gradient-cli.md"
+    },
+    {
+      "id": "context-003-global-gradient-cli-20260515t180225z-architecture",
+      "type": "requirement",
+      "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-003-global-gradient-cli-20260515t180225z-module-contracts",
+      "type": "procedure",
+      "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    }
+  ]
+}

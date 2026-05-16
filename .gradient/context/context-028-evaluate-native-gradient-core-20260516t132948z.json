@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-028-evaluate-native-gradient-core-20260516t132948z",
+  "items": [
+    {
+      "body": "Compare Go, Rust, Zig, and the prior interpreted command layer against Gradient's CLI, schema, distribution, and embedding needs.; Move Gradient command behavior into a native Go CLI while preserving initialized workspace compatibility and managed upgrade behavior.; Keep scripts as thin compatibility shims only.; Remove the old runtime dependency surface from active implementation and onboarding docs.",
+      "citation": "backlog.d/_done/028-evaluate-native-gradient-core.md",
+      "freshness": "current-worktree",
+      "id": "context-028-evaluate-native-gradient-core-20260516t132948z-work",
+      "permission_label": "public-safe",
+      "source_uri": "backlog.d/_done/028-evaluate-native-gradient-core.md",
+      "source_version": "git-worktree",
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citation": "docs/architecture.md",
+      "freshness": "current-worktree",
+      "id": "context-028-evaluate-native-gradient-core-20260516t132948z-architecture",
+      "permission_label": "public-safe",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 028-evaluate-native-gradient-core"
+}

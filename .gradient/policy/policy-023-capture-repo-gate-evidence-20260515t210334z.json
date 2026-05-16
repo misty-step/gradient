@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "id": "policy-023-capture-repo-gate-evidence-20260515t210334z",
+  "work_item_id": "023-capture-repo-gate-evidence",
+  "fleet_run_id": "run-023-capture-repo-gate-evidence-20260515t210334z",
+  "verdict": "pass",
+  "evidence_verdict": "sufficient",
+  "acceptance_verdict": "proven",
+  "repo_gate_verdict": "pass",
+  "required_evidence": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "repo-gate-output",
+    "policy-outcome",
+    "feedback-item"
+  ],
+  "missing_evidence": [],
+  "reasons": [
+    "Evidence was generated from a real backlog.d work item and local git state.",
+    "./scripts/validate.sh passed during capture."
+  ],
+  "eval_results": [
+    {
+      "id": "eval-local-validation-gate",
+      "status": "pass",
+      "summary": "Local validation gate result captured as policy input."
+    },
+    {
+      "id": "eval-repo-gate",
+      "status": "pass",
+      "summary": "Configured repository gate result captured separately from Gradient validation."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-004-org-standards-policy-packs-20260515t202515z",
+  "mode": "assist",
+  "query": "What context is needed to complete 004-org-standards-policy-packs: Add org standards manifests and policy packs?",
+  "items": [
+    {
+      "id": "context-004-org-standards-policy-packs-20260515t202515z-work",
+      "type": "requirement",
+      "body": "Profiles can declare baseline standards, policy packs, harness packs, and exception policy.; A public-safe org-engineering standard exists.; Validation reports selected standards and conformance.",
+      "source_uri": "backlog.d/_done/004-org-standards-policy-packs.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/004-org-standards-policy-packs.md"
+    },
+    {
+      "id": "context-004-org-standards-policy-packs-20260515t202515z-architecture",
+      "type": "requirement",
+      "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-004-org-standards-policy-packs-20260515t202515z-module-contracts",
+      "type": "procedure",
+      "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    }
+  ]
+}

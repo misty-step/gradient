@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-027-gradient-native-default-harness-20260515t214051z",
+  "work_item_id": "027-gradient-native-default-harness",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-027-gradient-native-default-harness-20260515t214051z",
+  "context_bundle_id": "context-027-gradient-native-default-harness-20260515t214051z",
+  "policy_outcome_id": "policy-027-gradient-native-default-harness-20260515t214051z",
+  "workflow_class": "supervised-local-code-change",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "repo-gate-output",
+    "policy-outcome",
+    "feedback-item"
+  ],
+  "trace_refs": [],
+  "acceptance_evidence": [
+    {
+      "criterion": "Default profiles identify the harness implementation as gradient-native, not spellbook.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "primitive_library supports bundled and local-path libraries.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "gradient install-global writes a config without a hard-coded Spellbook path.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "gradient init on a clean fixture repo succeeds without Spellbook.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "gradient validate accepts the bundled default library and rejects a missing external local-path library with a clear diagnostic.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "gradient upgrade continues to manage the bundled default skills.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/027-gradient-native-default-harness.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-027-gradient-native-default-harness-20260515t214051z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-027-gradient-native-default-harness-20260515t214051z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-027-gradient-native-default-harness-20260515t214051z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "repo-gate-output",
+      "path": ".gradient/runs/run-027-gradient-native-default-harness-20260515t214051z/artifacts/repo-gate.txt",
+      "summary": "Captured configured repository gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-027-gradient-native-default-harness-20260515t214051z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-027-gradient-native-default-harness-20260515t214051z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-027-gradient-native-default-harness-20260515t214051z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-027-gradient-native-default-harness-20260515t214051z.json",
+      "summary": "Generated feedback route."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    },
+    {
+      "command": "./scripts/gradient.sh validate && ./scripts/gradient.sh eval",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Configured repository gate captured separately from Gradient validation."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}

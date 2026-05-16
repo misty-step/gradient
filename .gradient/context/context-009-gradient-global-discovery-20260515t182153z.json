@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-009-gradient-global-discovery-20260515t182153z",
+  "mode": "assist",
+  "query": "What context is needed to complete 009-gradient-global-discovery: Make Gradient discoverable from every local agent harness?",
+  "items": [
+    {
+      "id": "context-009-gradient-global-discovery-20260515t182153z-work",
+      "type": "requirement",
+      "body": "gradient install-global writes a canonical machine brief under ~/.gradient.; gradient install-global updates Claude, Codex, OpenCode, and Pi global harness guidance with a managed Gradient block.; gradient status reports command, config, machine brief, workspace profile, and harness snippet state.; gradient validate and gradient eval pass after installation.",
+      "source_uri": "backlog.d/_done/009-gradient-global-discovery.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/009-gradient-global-discovery.md"
+    },
+    {
+      "id": "context-009-gradient-global-discovery-20260515t182153z-architecture",
+      "type": "requirement",
+      "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-009-gradient-global-discovery-20260515t182153z-module-contracts",
+      "type": "procedure",
+      "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    }
+  ]
+}

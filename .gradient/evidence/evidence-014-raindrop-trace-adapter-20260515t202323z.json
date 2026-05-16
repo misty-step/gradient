@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-014-raindrop-trace-adapter-20260515t202323z",
+  "work_item_id": "014-raindrop-trace-adapter",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-014-raindrop-trace-adapter-20260515t202323z",
+  "context_bundle_id": "context-014-raindrop-trace-adapter-20260515t202323z",
+  "policy_outcome_id": "policy-014-raindrop-trace-adapter-20260515t202323z",
+  "workflow_class": "supervised-local-code-change",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "policy-outcome",
+    "feedback-item"
+  ],
+  "trace_refs": [
+    {
+      "backend": "raindrop",
+      "trace_id": "synthetic-raindrop-trace-001",
+      "redaction": "synthetic",
+      "summary": "Synthetic Workshop trace reference; no raw payload committed.",
+      "uri": "http://localhost:5899/traces/synthetic-raindrop-trace-001"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/014-raindrop-trace-adapter.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-014-raindrop-trace-adapter-20260515t202323z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-014-raindrop-trace-adapter-20260515t202323z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-014-raindrop-trace-adapter-20260515t202323z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-014-raindrop-trace-adapter-20260515t202323z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-014-raindrop-trace-adapter-20260515t202323z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-014-raindrop-trace-adapter-20260515t202323z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-014-raindrop-trace-adapter-20260515t202323z.json",
+      "summary": "Generated feedback route."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-002-gradient-solo-mvp-20260515t153329z",
+  "mode": "assist",
+  "query": "What context is needed to complete 002-gradient-solo-mvp: Make Gradient usable for solo repo-local work?",
+  "items": [
+    {
+      "id": "context-002-gradient-solo-mvp-20260515t153329z-work",
+      "type": "requirement",
+      "body": "A command captures Fleet, Context, Evidence, Policy, and Feedback artifacts from this work item.; A command runs structural evals for public-safe, evidence completeness, and context provenance.; A command closes the work item only after linked evidence and policy pass.; The validation gate proves generated artifacts are schema-valid and linked.",
+      "source_uri": "backlog.d/_done/002-gradient-solo-mvp.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/002-gradient-solo-mvp.md"
+    },
+    {
+      "id": "context-002-gradient-solo-mvp-20260515t153329z-architecture",
+      "type": "requirement",
+      "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-002-gradient-solo-mvp-20260515t153329z-module-contracts",
+      "type": "procedure",
+      "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    }
+  ]
+}

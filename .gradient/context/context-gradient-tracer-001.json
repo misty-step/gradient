@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-gradient-tracer-001",
+  "mode": "authoritative",
+  "query": "What must the first Gradient tracer bullet prove?",
+  "items": [
+    {
+      "id": "ctx-architecture-lifecycle",
+      "type": "requirement",
+      "body": "Every feature should name which lifecycle stage it strengthens.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "ctx-module-contracts",
+      "type": "requirement",
+      "body": "Evidence is first-class and travels with the work.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    },
+    {
+      "id": "ctx-evals",
+      "type": "procedure",
+      "body": "Every evaluated run should produce profile, harness, model/provider, work item, context bundle, run artifacts, test/CI output, review notes, eval results, feedback items, and policy outcome.",
+      "source_uri": "docs/evals.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/evals.md#evidence-packet"
+    }
+  ]
+}

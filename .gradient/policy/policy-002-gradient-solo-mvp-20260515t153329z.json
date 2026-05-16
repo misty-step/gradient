@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "id": "policy-002-gradient-solo-mvp-20260515t153329z",
+  "work_item_id": "002-gradient-solo-mvp",
+  "fleet_run_id": "run-002-gradient-solo-mvp-20260515t153329z",
+  "verdict": "pass",
+  "reasons": [
+    "Evidence was generated from a real backlog.d work item and local git state.",
+    "./scripts/validate.sh passed during capture."
+  ],
+  "eval_results": [
+    {
+      "id": "eval-local-validation-gate",
+      "status": "pass",
+      "summary": "Local validation gate result captured as policy input."
+    }
+  ]
+}

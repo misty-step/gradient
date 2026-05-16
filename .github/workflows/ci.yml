@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+          cache: true
+
+      - name: Go format
+        run: test -z "$(gofmt -l cmd)"
+
+      - name: Go test
+        run: go test ./cmd/gradient
+
+      - name: Resolve harness
+        run: ./scripts/gradient.sh resolve
+
+      - name: Check harness resolution is committed
+        run: git diff --exit-code .gradient/harness/resolution.json
+
+      - name: Gradient validate
+        run: ./scripts/gradient.sh validate
+
+      - name: Gradient eval
+        run: ./scripts/gradient.sh eval

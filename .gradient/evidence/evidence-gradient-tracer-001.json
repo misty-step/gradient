@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-gradient-tracer-001",
+  "work_item_id": "001-gradient-tracer-bullet",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-gradient-tracer-001",
+  "context_bundle_id": "context-gradient-tracer-001",
+  "policy_outcome_id": "policy-gradient-tracer-001",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/001-gradient-tracer-bullet.md",
+      "summary": "Defines the tracer bullet work item and acceptance criteria."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Records Spellbook-backed repo-local harness primitives."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-gradient-tracer-001/run.json",
+      "summary": "Records a local supervised agent run."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-gradient-tracer-001.json",
+      "summary": "Records cited public-safe context used by the workflow."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-gradient-tracer-001.json",
+      "summary": "Records the eval-backed governance verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-gradient-tracer-001.json",
+      "summary": "Routes the next concrete improvement."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "status": "pass",
+      "summary": "Validates profile YAML, JSON schemas, golden workflow artifacts, harness links, and cross-artifact IDs."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "The fleet run is a synthetic local-supervised record, not an execution platform.",
+    "The context bundle uses manually selected sources; no retrieval engine exists yet."
+  ]
+}

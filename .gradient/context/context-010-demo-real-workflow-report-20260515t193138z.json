@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-010-demo-real-workflow-report-20260515t193138z",
+  "mode": "assist",
+  "query": "What context is needed to complete 010-demo-real-workflow-report: Show a real Gradient workflow in the demo artifact?",
+  "items": [
+    {
+      "id": "context-010-demo-real-workflow-report-20260515t193138z-work",
+      "type": "requirement",
+      "body": "Add a human-readable report command for a generated evidence packet.; Run a real Gradient capture for this work item.; Update the Remotion demo to show the actual workflow surface, not only the concept.; Render the updated demo video.; gradient validate and gradient eval pass.",
+      "source_uri": "backlog.d/_done/010-demo-real-workflow-report.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "backlog.d/_done/010-demo-real-workflow-report.md"
+    },
+    {
+      "id": "context-010-demo-real-workflow-report-20260515t193138z-architecture",
+      "type": "requirement",
+      "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/architecture.md#lifecycle"
+    },
+    {
+      "id": "context-010-demo-real-workflow-report-20260515t193138z-module-contracts",
+      "type": "procedure",
+      "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
+      "source_uri": "docs/module-contracts.md",
+      "source_version": "git-worktree",
+      "freshness": "current-worktree",
+      "permission_label": "public-safe",
+      "citation": "docs/module-contracts.md#shared-principles"
+    }
+  ]
+}

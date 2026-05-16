@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "id": "feedback-gradient-tracer-001",
+  "module": "Policy",
+  "classification": "eval-case",
+  "severity": "medium",
+  "summary": "Add a failing fixture that proves missing evidence blocks promotion.",
+  "route": "evals/gradient-contracts.md",
+  "status": "open"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-16T13:29:49Z",
+  "id": "feedback-028-evaluate-native-gradient-core-20260516t132948z",
+  "refs": [
+    ".gradient/evidence/evidence-028-evaluate-native-gradient-core-20260516t132948z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 028-evaluate-native-gradient-core",
+  "work_item_id": "028-evaluate-native-gradient-core"
+}

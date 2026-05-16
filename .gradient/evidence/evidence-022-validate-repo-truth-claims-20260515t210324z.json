@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "id": "evidence-022-validate-repo-truth-claims-20260515t210324z",
+  "work_item_id": "022-validate-repo-truth-claims",
+  "harness_id": "harness-gradient-self-0.1.0",
+  "fleet_run_id": "run-022-validate-repo-truth-claims-20260515t210324z",
+  "context_bundle_id": "context-022-validate-repo-truth-claims-20260515t210324z",
+  "policy_outcome_id": "policy-022-validate-repo-truth-claims-20260515t210324z",
+  "workflow_class": "supervised-local-code-change",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "git-status",
+    "git-diff-stat",
+    "validation-output",
+    "repo-gate-output",
+    "policy-outcome",
+    "feedback-item"
+  ],
+  "trace_refs": [],
+  "acceptance_evidence": [
+    {
+      "criterion": "Add a validation pass that extracts and compares load-bearing repo claims across gradient.yaml, AGENTS.md, repo briefs, and skills.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "The pass covers at least work tracker, base branch, package manager, gate command, closure rule, and public/private evidence boundary.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Conflicts produce actionable diagnostics naming the conflicting files and values.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Validation distinguishes blocking conflicts from warning-level stale notes.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    },
+    {
+      "criterion": "Add fixtures for matching claims, tracker drift, gate drift, and base-branch drift.",
+      "status": "pass",
+      "artifact_refs": [
+        "validation-output",
+        "repo-gate-output"
+      ],
+      "notes": "Mapped to Gradient validation and configured repository gate output."
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/022-validate-repo-truth-claims.md",
+      "summary": "Source work item."
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "git-status",
+      "path": ".gradient/runs/run-022-validate-repo-truth-claims-20260515t210324z/artifacts/git-status.txt",
+      "summary": "Captured current worktree status."
+    },
+    {
+      "kind": "git-diff-stat",
+      "path": ".gradient/runs/run-022-validate-repo-truth-claims-20260515t210324z/artifacts/git-diff-stat.txt",
+      "summary": "Captured current diff stat."
+    },
+    {
+      "kind": "validation-output",
+      "path": ".gradient/runs/run-022-validate-repo-truth-claims-20260515t210324z/artifacts/validate.txt",
+      "summary": "Captured validation gate output."
+    },
+    {
+      "kind": "repo-gate-output",
+      "path": ".gradient/runs/run-022-validate-repo-truth-claims-20260515t210324z/artifacts/repo-gate.txt",
+      "summary": "Captured configured repository gate output."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-022-validate-repo-truth-claims-20260515t210324z.json",
+      "summary": "Generated context packet."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-022-validate-repo-truth-claims-20260515t210324z/run.json",
+      "summary": "Generated local supervised run record."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-022-validate-repo-truth-claims-20260515t210324z.json",
+      "summary": "Generated policy verdict."
+    },
+    {
+      "kind": "feedback-item",
+      "path": ".gradient/feedback/feedback-022-validate-repo-truth-claims-20260515t210324z.json",
+      "summary": "Generated feedback route."
+    }
+  ],
+  "verification": [
+    {
+      "command": "./scripts/validate.sh",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation command executed during capture."
+    },
+    {
+      "command": "./scripts/gradient.sh validate && ./scripts/gradient.sh eval",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Configured repository gate captured separately from Gradient validation."
+    }
+  ],
+  "unverified_claims": [],
+  "reviewer_risks": [
+    "Evidence capture records summaries and local artifacts, not private agent transcripts.",
+    "Policy verdict is structural and local; no team/org approval workflow exists yet."
+  ]
+}
