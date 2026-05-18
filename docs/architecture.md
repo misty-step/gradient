@@ -113,12 +113,23 @@ runtime.
 Interface sketch:
 
 ```ts
-startRun(graphId, contextRef): RunId
-authorize(runId, actionId, policyCtx): Decision
-dispatch(runId, approvedActions): DispatchReport
-abortRun(runId, reason): void
+recordRun(event): FleetRun
 getRunStatus(runId): RunStatus
 ```
+
+Later orchestration adapters can add:
+
+```ts
+leaseExecution(runId, backend): Lease
+dispatch(leaseId, approvedActions): DispatchReport
+retry(leaseId, reason): RetryReport
+abortRun(runId, reason): void
+```
+
+Run ledger records are enough for Evidence before Gradient can dispatch agents.
+Scheduled jobs, cron-like maintenance, headless workers, retries, and dead
+letters belong to orchestration adapters unless a future design proves a better
+module boundary.
 
 Existing references:
 

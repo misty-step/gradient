@@ -33,5 +33,6 @@
   "trace_refs": [],
   "work_item_ids": [
     "032-add-agent-readiness-report"
-  ]
+  ],
+  "layer": "run-ledger"
 }

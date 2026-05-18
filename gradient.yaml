@@ -78,6 +78,8 @@ fleet:
   backend: codex-local
   mode: supervised
   autonomy: operator_review
+  run_ledger: required
+  orchestration: disabled_by_default
   run_root: .gradient/runs
 
 policy:

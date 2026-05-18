@@ -33,5 +33,6 @@
   "trace_refs": [],
   "work_item_ids": [
     "039-define-context-packets-before-memory-service"
-  ]
+  ],
+  "layer": "run-ledger"
 }

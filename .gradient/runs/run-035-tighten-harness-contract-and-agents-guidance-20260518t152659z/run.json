@@ -33,5 +33,6 @@
   "trace_refs": [],
   "work_item_ids": [
     "035-tighten-harness-contract-and-agents-guidance"
-  ]
+  ],
+  "layer": "run-ledger"
 }

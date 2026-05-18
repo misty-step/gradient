@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-040-split-fleet-run-ledger-from-orchestration-20260518t161317z",
+  "items": [
+    {
+      "body": "Fleet docs distinguish mandatory early run records from later managed dispatch/orchestration.; Run ledger records are sufficient for evidence packets before Gradient can run autonomous fleets.; Fleet orchestration remains adapter-backed for Codex, Claude Code, Olympus, cloud agents, scheduled jobs, and local supervised runs.; The adoption ladder no longer implies teams need Fleet orchestration before Policy and Context are useful.; Future automation/cron/workflow concepts are assigned to Fleet orchestration unless a better module boundary is proven.",
+      "citations": [
+        {
+          "label": "backlog.d/_done/040-split-fleet-run-ledger-from-orchestration.md",
+          "uri": "backlog.d/_done/040-split-fleet-run-ledger-from-orchestration.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:13:17Z",
+        "status": "current"
+      },
+      "id": "context-040-split-fleet-run-ledger-from-orchestration-20260518t161317z-work",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:13:17Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/040-split-fleet-run-ledger-from-orchestration.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:13:17Z",
+        "status": "current"
+      },
+      "id": "context-040-split-fleet-run-ledger-from-orchestration-20260518t161317z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:13:17Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 040-split-fleet-run-ledger-from-orchestration",
+  "schema_version": 1,
+  "scope": "work-run"
+}

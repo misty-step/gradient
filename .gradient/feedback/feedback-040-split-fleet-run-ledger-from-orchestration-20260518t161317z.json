@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T16:13:17Z",
+  "id": "feedback-040-split-fleet-run-ledger-from-orchestration-20260518t161317z",
+  "refs": [
+    ".gradient/evidence/evidence-040-split-fleet-run-ledger-from-orchestration-20260518t161317z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 040-split-fleet-run-ledger-from-orchestration",
+  "work_item_id": "040-split-fleet-run-ledger-from-orchestration"
+}

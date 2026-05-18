@@ -1,0 +1,26 @@
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ .../run.json                                       |  3 +-
+ README.md                                          |  7 ++-
+ cmd/gradient/init.go                               |  4 +-
+ cmd/gradient/main.go                               | 66 ++++++++++++++++++++--
+ docs/architecture.md                               | 19 +++++--
+ docs/module-contracts.md                           | 36 +++++++++---
+ docs/onboarding-playbook.md                        | 11 ++--
+ gradient.yaml                                      |  2 +
+ profiles/base.yaml                                 |  2 +
+ profiles/enterprise.yaml                           |  2 +
+ profiles/solo-frontier.yaml                        |  7 ++-
+ schemas/fleet-run.schema.json                      | 59 ++++++++++++++++++-
+ schemas/gradient.schema.json                       |  6 +-
+ schemas/harness-resolution.schema.json             |  2 +-
+ 24 files changed, 212 insertions(+), 44 deletions(-)
+

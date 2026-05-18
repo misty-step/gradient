@@ -481,6 +481,11 @@ func validateJSONArtifacts() error {
 					return err
 				}
 			}
+			if label == "fleet-run" {
+				if err := validateFleetRun(path, obj(v)); err != nil {
+					return err
+				}
+			}
 			fmt.Printf("ok %s %s\n", label, path)
 		}
 	}
@@ -616,6 +621,50 @@ func validateCitationURI(prefix, uri string) error {
 	}
 	if !exists(path) {
 		return fmt.Errorf("%s citation path does not exist: %s", prefix, uri)
+	}
+	return nil
+}
+
+func validateFleetRun(path string, run anymap) error {
+	for _, key := range []string{"id", "layer", "backend", "status", "work_item_ids", "harness_id", "started_at", "events", "artifacts"} {
+		if _, ok := run[key]; !ok {
+			return fmt.Errorf("%s missing fleet run field %s", path, key)
+		}
+	}
+	layer := asString(run["layer"])
+	if !in(layer, "run-ledger", "orchestration") {
+		return fmt.Errorf("%s invalid fleet layer %q", path, layer)
+	}
+	if layer == "run-ledger" {
+		if _, ok := run["orchestration"]; ok {
+			return fmt.Errorf("%s run-ledger must not include orchestration metadata", path)
+		}
+	}
+	if layer == "orchestration" && asString(obj(run["orchestration"])["adapter"]) == "" {
+		return fmt.Errorf("%s orchestration run missing adapter", path)
+	}
+	if !in(asString(run["status"]), "running", "waiting", "succeeded", "failed", "aborted") {
+		return fmt.Errorf("%s invalid fleet status %q", path, asString(run["status"]))
+	}
+	events, ok := run["events"].([]any)
+	if !ok || len(events) == 0 {
+		return fmt.Errorf("%s missing fleet events", path)
+	}
+	for i, raw := range events {
+		event := obj(raw)
+		typ := asString(event["type"])
+		if !in(typ, "start", "approval", "dispatch", "retry", "intervention", "artifact", "validation", "handoff", "status", "complete", "abort", "dead_letter") {
+			return fmt.Errorf("%s event %d invalid type %q", path, i, typ)
+		}
+		if layer == "run-ledger" && in(typ, "dispatch", "retry", "dead_letter") {
+			return fmt.Errorf("%s run-ledger event %d uses orchestration type %q", path, i, typ)
+		}
+		if asString(event["at"]) == "" || asString(event["summary"]) == "" {
+			return fmt.Errorf("%s event %d missing timestamp or summary", path, i)
+		}
+	}
+	if ctx := asString(run["context_bundle_id"]); strings.HasPrefix(ctx, "pending") {
+		return fmt.Errorf("%s must not use placeholder context bundle id %q", path, ctx)
 	}
 	return nil
 }
@@ -1225,7 +1274,7 @@ func cmdFleet(args []string) error {
 			if err := readJSON(path, &r); err != nil {
 				return err
 			}
-			fmt.Printf("%s\t%s\t%s\t%s\n", r["id"], r["status"], r["backend"], path)
+			fmt.Printf("%s\t%s\t%s\t%s\t%s\n", r["id"], r["layer"], r["status"], r["backend"], path)
 		}
 	case "start":
 		if len(args) < 2 {
@@ -1236,7 +1285,7 @@ func cmdFleet(args []string) error {
 			return err
 		}
 		id := "run-" + slug(asString(fm["id"])) + "-" + stamp()
-		run := anymap{"$schema": "../../../schemas/fleet-run.schema.json", "id": id, "backend": "codex-local", "status": "running", "work_item_ids": []string{asString(fm["id"])}, "harness_id": "local", "context_bundle_id": "", "operator": "local-supervised", "started_at": now(), "events": []anymap{{"type": "start", "at": now(), "summary": "Started local supervised run."}}, "artifacts": []string{}, "trace_refs": []anymap{}, "slot_id": "local-1", "workflow_prompt_version": "local-supervised-v0"}
+		run := anymap{"$schema": "../../../schemas/fleet-run.schema.json", "id": id, "layer": "run-ledger", "backend": "codex-local", "status": "running", "work_item_ids": []string{asString(fm["id"])}, "harness_id": "local", "operator": "local-supervised", "started_at": now(), "events": []anymap{{"type": "start", "at": now(), "summary": "Started local supervised run ledger."}}, "artifacts": []string{}, "trace_refs": []anymap{}, "slot_id": "local-1", "workflow_prompt_version": "local-supervised-v0"}
 		path := filepath.Join(".gradient/runs", id, "run.json")
 		if err := writeJSON(path, run); err != nil {
 			return err
@@ -1252,11 +1301,20 @@ func cmdFleet(args []string) error {
 			return err
 		}
 		status := "succeeded"
+		eventType := "complete"
+		summary := "Completed local supervised run ledger."
 		if args[0] == "abort" {
-			status = "failed"
+			status = "aborted"
+			eventType = "abort"
+			summary = "Aborted local supervised run ledger."
 		}
 		r["status"] = status
 		r["ended_at"] = now()
+		events := []any{}
+		if raw, ok := r["events"].([]any); ok {
+			events = raw
+		}
+		r["events"] = append(events, anymap{"type": eventType, "at": now(), "summary": summary})
 		if err := writeJSON(path, r); err != nil {
 			return err
 		}
@@ -1355,7 +1413,7 @@ func cmdCapture(args []string) error {
 	if valErr != nil {
 		runStatus = "failed"
 	}
-	run := anymap{"$schema": "../../../schemas/fleet-run.schema.json", "id": runID, "backend": "codex-local", "status": runStatus, "work_item_ids": []string{id}, "harness_id": defaultString(asString(res["id"]), "local"), "context_bundle_id": contextID, "operator": "local-supervised", "started_at": now(), "ended_at": now(), "events": []anymap{{"type": "start", "at": now(), "summary": "Captured local supervised work."}, {"type": "validation", "at": now(), "summary": "Ran gradient validate."}, {"type": "complete", "at": now(), "summary": "Evidence capture completed."}}, "artifacts": []string{filepath.Join(artifactDir, "git-status.txt"), filepath.Join(artifactDir, "git-diff-stat.txt"), filepath.Join(artifactDir, "validate.txt")}, "trace_refs": []anymap{}}
+	run := anymap{"$schema": "../../../schemas/fleet-run.schema.json", "id": runID, "layer": "run-ledger", "backend": "codex-local", "status": runStatus, "work_item_ids": []string{id}, "harness_id": defaultString(asString(res["id"]), "local"), "context_bundle_id": contextID, "operator": "local-supervised", "started_at": now(), "ended_at": now(), "events": []anymap{{"type": "start", "at": now(), "summary": "Captured local supervised run ledger."}, {"type": "validation", "at": now(), "summary": "Ran gradient validate."}, {"type": "complete", "at": now(), "summary": "Evidence capture completed."}}, "artifacts": []string{filepath.Join(artifactDir, "git-status.txt"), filepath.Join(artifactDir, "git-diff-stat.txt"), filepath.Join(artifactDir, "validate.txt")}, "trace_refs": []anymap{}}
 	if err := writeJSON(filepath.Join(".gradient/runs", runID, "run.json"), run); err != nil {
 		return err
 	}

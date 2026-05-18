@@ -23,12 +23,15 @@ that:
 | Policy | The team needs standards and readiness gates. | Evidence requirements, readiness reports, feedback routing, standards, and eval policy. |
 | Context | The team needs richer cited source material. | Context bundles with provenance, freshness, permission labels, and citations. |
 | Run Ledger | The team needs run history before orchestration. | Fleet run records, artifacts, trace references, status, and operator metadata. |
-| Fleet | The team is ready for supervised multi-run or scheduled execution. | Backend adapters, leases, dispatch, retries, aborts, and health signals. |
+| Fleet | The team is ready for supervised multi-run or scheduled execution. | Orchestration adapters, leases, dispatch, retries, aborts, schedules, dead letters, and health signals. |
 | Org Control Plane | Multiple teams need the same contracts with local variation. | Profile repositories, policy packs, standards manifests, and governed adapter configuration. |
 
-The default repository init is Harness. The legacy solo loop and explicit
-`--level evidence` init remain available for operators who already want the
-full local Work/Evidence/Policy loop. A local Work adapter is not mandatory
+The default repository init is Harness. The current CLI exposes implementation
+levels, while the table above names conceptual adoption rungs: `assurance` maps
+to the evidence-level local proof loop, and `run-ledger` maps to the
+context/fleet level without requiring orchestration. The legacy solo loop and
+explicit `--level evidence` init remain available for operators who already want
+the full local Work/Evidence/Policy loop. A local Work adapter is not mandatory
 before evidence: repos with healthy external trackers can adopt Assurance first
 by linking evidence packets to external work references.
 

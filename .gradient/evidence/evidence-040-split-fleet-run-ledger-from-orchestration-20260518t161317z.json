@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/040-split-fleet-run-ledger-from-orchestration.md",
+      "summary": "Split Fleet run ledger from orchestration"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-040-split-fleet-run-ledger-from-orchestration-20260518t161317z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-040-split-fleet-run-ledger-from-orchestration-20260518t161317z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-040-split-fleet-run-ledger-from-orchestration-20260518t161317z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-040-split-fleet-run-ledger-from-orchestration-20260518t161317z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-040-split-fleet-run-ledger-from-orchestration-20260518t161317z",
+  "created_at": "2026-05-18T16:13:17Z",
+  "fleet_run_id": "run-040-split-fleet-run-ledger-from-orchestration-20260518t161317z",
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "evidence-040-split-fleet-run-ledger-from-orchestration-20260518t161317z",
+  "policy_outcome_id": "policy-040-split-fleet-run-ledger-from-orchestration-20260518t161317z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "trace_refs": [],
+  "unverified_claims": [],
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output captured during evidence capture."
+    }
+  ],
+  "work_item_id": "040-split-fleet-run-ledger-from-orchestration",
+  "workflow": "gradient-go"
+}

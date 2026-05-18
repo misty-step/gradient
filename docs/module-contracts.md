@@ -228,14 +228,12 @@ Fleet has two maturity layers:
 
 Owns:
 
-- run creation;
 - run ledger records;
-- agent dispatch when an orchestration backend is selected;
-- local/headless/cloud execution adapters;
-- run logs;
-- retries and aborts;
+- run status and policy-relevant events;
 - artifacts;
-- status and health.
+- trace references produced or linked during execution;
+- agent dispatch, run logs, retries, aborts, dead letters, schedules, and health
+  only when an orchestration backend is selected.
 
 Does not own:
 
@@ -246,16 +244,36 @@ Does not own:
 Minimum contract:
 
 ```ts
-type FleetRun = {
+type RunLedgerRecord = {
   id: string
-  workGraphId: string
+  layer: "run-ledger"
+  backend: string
+  workItemIds: string[]
   harnessId: string
-  contextBundleId: string
+  contextBundleId?: string
   status: "queued" | "running" | "waiting" | "succeeded" | "failed" | "aborted"
   artifacts: ArtifactRef[]
   events: EventRef[]
+  traceRefs: TraceRef[]
+}
+
+type FleetOrchestrationRun = RunLedgerRecord & {
+  layer: "orchestration"
+  orchestration: {
+    adapter: string
+    leaseId?: string
+    retryCount?: number
+    scheduleRef?: string
+    deadLetterRef?: string
+  }
 }
 ```
+
+Run ledger records are mandatory for evidence because they answer who or what
+ran, under which harness, with which context, and what artifacts resulted.
+Managed dispatch is optional and adapter-backed: Codex local sessions, Claude
+Code, Olympus, Symphony-style orchestrators, hosted cloud agents, scheduled
+jobs, and future runtimes all plug in behind the same run record.
 
 ## Policy
 

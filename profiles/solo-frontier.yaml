@@ -4,9 +4,12 @@ version: 0.1.0
 description: Power-user profile for local, high-velocity experimentation.
 
 fleet:
-  backend: local
+  implementation: local-run-ledger
+  backend: codex-local
   autonomy: supervised
-  always_on: optional
+  run_ledger: required
+  orchestration: optional
+  always_on: disabled_by_default
 
 policy:
   approvals:

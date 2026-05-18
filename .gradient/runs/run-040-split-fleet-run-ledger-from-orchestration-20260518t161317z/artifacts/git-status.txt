@@ -1,0 +1,26 @@
+ M .gradient/runs/run-026-scope-workspace-regression-evals-to-core-20260518t140825z/run.json
+ M .gradient/runs/run-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z/run.json
+ M .gradient/runs/run-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z/run.json
+ M .gradient/runs/run-032-add-agent-readiness-report-20260518t142330z/run.json
+ M .gradient/runs/run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z/run.json
+ M .gradient/runs/run-034-fix-global-gradient-cli-compile-failure-20260518t142511z/run.json
+ M .gradient/runs/run-035-tighten-harness-contract-and-agents-guidance-20260518t152659z/run.json
+ M .gradient/runs/run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z/run.json
+ M .gradient/runs/run-037-deepen-work-module-for-solo-repositories-20260518t154232z/run.json
+ M .gradient/runs/run-038-policy-evidence-trace-and-secrets-benchmark-20260518t155329z/run.json
+ M .gradient/runs/run-039-define-context-packets-before-memory-service-20260518t160637z/run.json
+ M README.md
+ M cmd/gradient/init.go
+ M cmd/gradient/main.go
+ M docs/architecture.md
+ M docs/module-contracts.md
+ M docs/onboarding-playbook.md
+ M gradient.yaml
+ M profiles/base.yaml
+ M profiles/enterprise.yaml
+ M profiles/solo-frontier.yaml
+ M schemas/fleet-run.schema.json
+ M schemas/gradient.schema.json
+ M schemas/harness-resolution.schema.json
+?? backlog.d/044-make-repo-init-actually-tailor-target-harness.md
+

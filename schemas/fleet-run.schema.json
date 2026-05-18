@@ -3,11 +3,53 @@
   "$id": "https://gradient.local/schemas/fleet-run.schema.json",
   "title": "Gradient Fleet Run",
   "type": "object",
-  "required": ["id", "backend", "status", "work_item_ids", "harness_id", "started_at", "events", "artifacts"],
+  "required": ["id", "layer", "backend", "status", "work_item_ids", "harness_id", "started_at", "events", "artifacts"],
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": { "layer": { "const": "run-ledger" } },
+        "required": ["layer"]
+      },
+      "then": {
+        "not": { "required": ["orchestration"] },
+        "properties": {
+          "events": {
+            "items": {
+              "properties": {
+                "type": {
+                  "not": { "enum": ["dispatch", "retry", "dead_letter"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "layer": { "const": "orchestration" } },
+        "required": ["layer"]
+      },
+      "then": {
+        "required": ["orchestration"],
+        "properties": {
+          "orchestration": {
+            "required": ["adapter"]
+          }
+        }
+      }
+    }
+  ],
   "properties": {
+    "$schema": { "type": "string" },
     "id": { "type": "string", "minLength": 1 },
-    "backend": { "enum": ["codex-local", "claude-code-local", "manual"] },
+    "layer": { "enum": ["run-ledger", "orchestration"] },
+    "backend": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Execution adapter id, for example manual, codex-local, claude-code-local, olympus, symphony, cloud-agent, scheduled-job, or custom."
+    },
     "slot_id": { "type": "string", "minLength": 1 },
     "workflow_prompt_version": { "type": "string", "minLength": 1 },
     "handoff_state": { "enum": ["queued", "waiting_for_operator", "in_progress", "ready_for_review", "closed", "aborted"] },
@@ -20,6 +62,17 @@
     "harness_id": { "type": "string", "minLength": 1 },
     "context_bundle_id": { "type": "string", "minLength": 1 },
     "operator": { "type": "string", "minLength": 1 },
+    "orchestration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "adapter": { "type": "string", "minLength": 1 },
+        "lease_id": { "type": "string", "minLength": 1 },
+        "retry_count": { "type": "integer", "minimum": 0 },
+        "schedule_ref": { "type": "string", "minLength": 1 },
+        "dead_letter_ref": { "type": "string", "minLength": 1 }
+      }
+    },
     "started_at": { "type": "string", "format": "date-time" },
     "ended_at": { "type": "string", "format": "date-time" },
     "events": {
@@ -31,7 +84,7 @@
         "additionalProperties": false,
         "properties": {
           "type": {
-            "enum": ["start", "approval", "intervention", "artifact", "validation", "handoff", "status", "complete", "abort"]
+            "enum": ["start", "approval", "dispatch", "retry", "intervention", "artifact", "validation", "handoff", "status", "complete", "abort", "dead_letter"]
           },
           "at": { "type": "string", "format": "date-time" },
           "summary": { "type": "string", "minLength": 1 }

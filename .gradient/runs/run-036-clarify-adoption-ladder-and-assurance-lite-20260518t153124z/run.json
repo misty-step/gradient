@@ -33,5 +33,6 @@
   "trace_refs": [],
   "work_item_ids": [
     "036-clarify-adoption-ladder-and-assurance-lite"
-  ]
+  ],
+  "layer": "run-ledger"
 }

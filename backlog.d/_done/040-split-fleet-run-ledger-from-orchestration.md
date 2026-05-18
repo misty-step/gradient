@@ -1,24 +1,24 @@
 ---
-id: 040-split-fleet-run-ledger-from-orchestration
-title: Split Fleet run ledger from orchestration
-status: ready
-lifecycle_stage: Intent
-owner: gradient-core
 acceptance:
-  - Fleet docs distinguish mandatory early run records from later managed dispatch/orchestration.
-  - Run ledger records are sufficient for evidence packets before Gradient can run autonomous fleets.
-  - Fleet orchestration remains adapter-backed for Codex, Claude Code, Olympus, cloud agents, scheduled jobs, and local supervised runs.
-  - The adoption ladder no longer implies teams need Fleet orchestration before Policy and Context are useful.
-  - Future automation/cron/workflow concepts are assigned to Fleet orchestration unless a better module boundary is proven.
+    - Fleet docs distinguish mandatory early run records from later managed dispatch/orchestration.
+    - Run ledger records are sufficient for evidence packets before Gradient can run autonomous fleets.
+    - Fleet orchestration remains adapter-backed for Codex, Claude Code, Olympus, cloud agents, scheduled jobs, and local supervised runs.
+    - The adoption ladder no longer implies teams need Fleet orchestration before Policy and Context are useful.
+    - Future automation/cron/workflow concepts are assigned to Fleet orchestration unless a better module boundary is proven.
 evidence_required:
-  - docs diff
-  - schema or fixture diff if needed
-  - validation output
+    - docs diff
+    - schema or fixture diff if needed
+    - validation output
+id: 040-split-fleet-run-ledger-from-orchestration
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-  - docs/architecture.md
-  - docs/module-contracts.md
-  - schemas/fleet-run.schema.json
-  - cmd/gradient/main.go
+    - docs/architecture.md
+    - docs/module-contracts.md
+    - schemas/fleet-run.schema.json
+    - cmd/gradient/main.go
+status: done
+title: Split Fleet run ledger from orchestration
 ---
 
 # Split Fleet run ledger from orchestration

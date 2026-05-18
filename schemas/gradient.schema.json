@@ -116,7 +116,11 @@
         "implementation": { "type": "string" },
         "mode": { "type": "string" },
         "autonomy": { "type": "string" },
-        "always_on": { "type": "string" }
+        "always_on": { "type": "string" },
+        "run_ledger": { "enum": ["required", "optional", "disabled"] },
+        "orchestration": { "type": "string" },
+        "run_root": { "type": "string" },
+        "adapters": { "type": "object", "additionalProperties": true }
       }
     },
     "policy": {

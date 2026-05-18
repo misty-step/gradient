@@ -26,6 +26,8 @@ fleet:
   implementation: olympus
   backend: olympus
   autonomy: supervised
+  run_ledger: required
+  orchestration: adapter-backed
 
 policy:
   approvals:

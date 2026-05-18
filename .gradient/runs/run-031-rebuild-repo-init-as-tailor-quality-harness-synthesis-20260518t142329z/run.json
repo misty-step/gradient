@@ -33,5 +33,6 @@
   "trace_refs": [],
   "work_item_ids": [
     "031-rebuild-repo-init-as-tailor-quality-harness-synthesis"
-  ]
+  ],
+  "layer": "run-ledger"
 }

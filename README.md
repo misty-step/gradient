@@ -8,7 +8,8 @@ It defines a stable interface across five swappable modules:
 
 - **Harness** — models, providers, tools, skills, prompts, and runtime defaults.
 - **Work** — task sources, issue trackers, backlogs, queues, and work graphs.
-- **Fleet** — run ledgers plus local, hosted, scheduled, and headless execution.
+- **Fleet** — mandatory run ledgers first; optional local, hosted, scheduled,
+  and headless orchestration later.
 - **Policy** — approvals, permissions, evidence, evals, telemetry, and feedback.
 - **Context** — cited context packets, systems-of-record ingest, typed memory,
   retrieval, and freshness.
@@ -141,8 +142,8 @@ order.
   evidence sufficiency checks.
 - **Context**: adds cited run-specific source material with provenance,
   freshness, and permission labels.
-- **Run Ledger**: adds local run records, artifacts, status, trace references,
-  and operator metadata.
+- **Run Ledger**: adds local Fleet run records, artifacts, status, trace
+  references, and operator metadata without requiring managed dispatch.
 - **Fleet**: adds managed local, hosted, scheduled, or headless agent execution.
 - **Org Control Plane**: adds profile repositories, policy packs, adapters,
   dashboards, and rollout governance.

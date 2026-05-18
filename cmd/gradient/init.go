@@ -173,11 +173,11 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 }
 
 func validInitLevel(level string) bool {
-	return in(level, "harness", "work", "evidence", "policy", "context-fleet", "org-control-plane")
+	return in(level, "harness", "work", "assurance", "evidence", "policy", "context-fleet", "run-ledger", "org-control-plane")
 }
 
 func initLevelAtLeast(level, min string) bool {
-	ranks := map[string]int{"harness": 1, "work": 2, "evidence": 3, "policy": 4, "context-fleet": 5, "org-control-plane": 6}
+	ranks := map[string]int{"harness": 1, "work": 2, "assurance": 3, "evidence": 3, "policy": 4, "context-fleet": 5, "run-ledger": 5, "org-control-plane": 6}
 	return ranks[level] >= ranks[min]
 }
 

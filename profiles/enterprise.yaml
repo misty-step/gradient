@@ -31,6 +31,8 @@ standards:
 fleet:
   backend: tenant_isolated
   autonomy: approval_gated
+  run_ledger: required
+  orchestration: adapter-backed
 
 policy:
   approvals:
