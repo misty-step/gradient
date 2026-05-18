@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-037-deepen-work-module-for-solo-repositories-20260518t154232z/artifacts/git-status.txt",
+    ".gradient/runs/run-037-deepen-work-module-for-solo-repositories-20260518t154232z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-037-deepen-work-module-for-solo-repositories-20260518t154232z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-037-deepen-work-module-for-solo-repositories-20260518t154232z",
+  "ended_at": "2026-05-18T15:42:33Z",
+  "events": [
+    {
+      "at": "2026-05-18T15:42:33Z",
+      "summary": "Captured local supervised work.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T15:42:33Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T15:42:33Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-037-deepen-work-module-for-solo-repositories-20260518t154232z",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T15:42:33Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "037-deepen-work-module-for-solo-repositories"
+  ]
+}

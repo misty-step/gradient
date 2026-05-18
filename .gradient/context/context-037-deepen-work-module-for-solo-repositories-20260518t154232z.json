@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-037-deepen-work-module-for-solo-repositories-20260518t154232z",
+  "items": [
+    {
+      "body": "WORK v1 has a documented local contract for backlog.d, GitHub Issues, and future Orbital adapters.; backlog.d items support dependencies, acceptance criteria, evidence requirements, labels/module, and lifecycle stage without becoming verbose.; `gradient work next`, `claim`, `show`, and status transitions are useful enough for daily solo use.; Work closure explains how existing external trackers remain source of truth when backlog.d is not.; Readiness and feedback routing create shaped items with enough context for an agent to execute.",
+      "citation": "backlog.d/037-deepen-work-module-for-solo-repositories.md",
+      "freshness": "current-worktree",
+      "id": "context-037-deepen-work-module-for-solo-repositories-20260518t154232z-work",
+      "permission_label": "public-safe",
+      "source_uri": "backlog.d/037-deepen-work-module-for-solo-repositories.md",
+      "source_version": "git-worktree",
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citation": "docs/architecture.md",
+      "freshness": "current-worktree",
+      "id": "context-037-deepen-work-module-for-solo-repositories-20260518t154232z-architecture",
+      "permission_label": "public-safe",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 037-deepen-work-module-for-solo-repositories"
+}

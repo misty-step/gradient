@@ -333,7 +333,15 @@ func routeReadinessRemediations(repo string, report readinessReport, generatedAt
 			"title":           "Readiness remediation: " + remediation.Summary,
 			"status":          "ready",
 			"lifecycle_stage": "Policy/Eval",
+			"module":          "Policy",
+			"labels":          []string{"readiness", remediation.Category, remediation.Priority},
+			"source": anymap{
+				"type": "gradient-readiness",
+				"id":   report.ID,
+				"path": filepath.Join(".gradient/readiness", report.ID+".md"),
+			},
 			"acceptance": []string{
+				"The readiness gap is addressed in the repository.",
 				"Repository readiness gap is remediated and rerun through `gradient readiness`.",
 			},
 			"evidence_required": []string{
@@ -341,12 +349,16 @@ func routeReadinessRemediations(repo string, report readinessReport, generatedAt
 				"gradient validate",
 			},
 		}
-		body := "## Readiness Source\n\n" +
+		body := "## Source\n\nThis item was routed from `gradient readiness --route backlog`.\n\n" +
+			"## Readiness Source\n\n" +
 			"- report_id: " + report.ID + "\n" +
+			"- report_markdown: " + filepath.Join(".gradient/readiness", report.ID+".md") + "\n" +
+			"- report_json: " + filepath.Join(".gradient/readiness", report.ID+".json") + "\n" +
 			"- generated_at: " + generatedAt.UTC().Format(time.RFC3339) + "\n" +
 			"- category: " + remediation.Category + "\n" +
 			"- priority: " + remediation.Priority + "\n\n" +
 			"## Gap\n\n" + remediation.Rationale + "\n\n" +
+			"## Agent Notes\n\nStart by inspecting the cited readiness category and the files named in suggested evidence. Do not make unrelated product changes.\n\n" +
 			"## Suggested Evidence\n\n"
 		if len(remediation.SuggestedEvidence) == 0 {
 			body += "- gradient readiness\n"

@@ -156,9 +156,9 @@ profile selects the bundled default.
 Work answers: "What needs to happen, in what order, with what acceptance
 criteria?"
 
-First-pass source: Orbital, including environments where the source repo is
-still named `work-adapter-prototype`. This is not exclusive; local `backlog.d/` and
-GitHub Issues should be early adapters.
+First-pass source: local `backlog.d`, with GitHub Issues and Orbital as early
+adapters. Orbital may still be checked out as `work-adapter-prototype` in some
+environments.
 
 Owns:
 
@@ -184,10 +184,24 @@ type WorkItem = {
   title: string
   body: string
   acceptance: AcceptanceCriterion[]
+  evidenceRequired: EvidenceRequirement[]
   dependencies: string[]
+  labels: string[]
+  module?: "Harness" | "Work" | "Fleet" | "Policy" | "Context"
   status: "ready" | "leased" | "blocked" | "done" | "failed"
 }
 ```
+
+`backlog.d` is the local Markdown adapter. Its frontmatter is intentionally
+small: `id`, `title`, `status`, `lifecycle_stage`, `acceptance`,
+`evidence_required`, optional `module`, optional `labels`, optional
+`dependencies`, optional `owner`, and optional `source`. Local `backlog.d` items
+are authoritative for the solo loop. External trackers remain source of truth
+when `source.type` is `github`, `orbital`, `linear`, `jira`, or another adapter,
+so the local Markdown adapter treats those items as read-only context/evidence
+projections until a real source adapter owns synchronization. Unknown non-empty
+`source.type` values are external by default; only empty source and
+Gradient-owned routing sources are local-authoritative.
 
 ## Fleet
 

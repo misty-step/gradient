@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/037-deepen-work-module-for-solo-repositories.md",
+      "summary": "Deepen WORK module for solo repository use"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-037-deepen-work-module-for-solo-repositories-20260518t154232z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-037-deepen-work-module-for-solo-repositories-20260518t154232z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-037-deepen-work-module-for-solo-repositories-20260518t154232z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-037-deepen-work-module-for-solo-repositories-20260518t154232z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-037-deepen-work-module-for-solo-repositories-20260518t154232z",
+  "created_at": "2026-05-18T15:42:33Z",
+  "id": "evidence-037-deepen-work-module-for-solo-repositories-20260518t154232z",
+  "policy_outcome_id": "policy-037-deepen-work-module-for-solo-repositories-20260518t154232z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "run_id": "run-037-deepen-work-module-for-solo-repositories-20260518t154232z",
+  "trace_refs": [],
+  "unverified_claims": [],
+  "work_item_id": "037-deepen-work-module-for-solo-repositories",
+  "workflow": "gradient-go"
+}

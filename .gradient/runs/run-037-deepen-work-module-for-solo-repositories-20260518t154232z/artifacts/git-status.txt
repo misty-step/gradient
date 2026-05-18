@@ -1,0 +1,7 @@
+ M README.md
+ M cmd/gradient/main.go
+ M cmd/gradient/readiness.go
+ M docs/module-contracts.md
+ M schemas/work-item.schema.json
+?? scripts/test-work-v1.sh
+

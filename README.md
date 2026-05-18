@@ -58,11 +58,22 @@ Gradient can be used for a local solo workflow backed by `backlog.d` and
 
 ```sh
 ./scripts/gradient.sh validate
+./scripts/gradient.sh work next --explain
+./scripts/gradient.sh work claim <id> local-operator
 ./scripts/gradient.sh readiness
 ./scripts/gradient.sh capture backlog.d/<work-item>.md
 ./scripts/gradient.sh eval
 ./scripts/gradient.sh close backlog.d/<work-item>.md
 ```
+
+`backlog.d` items are plain Markdown with frontmatter for status, lifecycle
+stage, acceptance criteria, required evidence, optional module/labels,
+dependencies, owner, and source reference. Local `backlog.d` items are
+authoritative for the solo loop. When a GitHub Issue, Orbital item, or other
+tracker owns the work, Gradient records that external source for context and
+evidence, but it does not mutate source-tracker status through the local
+Markdown adapter. Unknown non-Gradient `source.type` values are treated as
+external by default.
 
 Report dogfood friction before it is shaped work:
 

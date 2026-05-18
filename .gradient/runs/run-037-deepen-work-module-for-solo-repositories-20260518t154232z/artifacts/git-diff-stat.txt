@@ -1,0 +1,7 @@
+ README.md                     |  11 +++
+ cmd/gradient/main.go          | 206 +++++++++++++++++++++++++++++++++++++-----
+ cmd/gradient/readiness.go     |  14 ++-
+ docs/module-contracts.md      |  20 +++-
+ schemas/work-item.schema.json |  21 +++++
+ 5 files changed, 247 insertions(+), 25 deletions(-)
+

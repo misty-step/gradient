@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T15:42:33Z",
+  "id": "feedback-037-deepen-work-module-for-solo-repositories-20260518t154232z",
+  "refs": [
+    ".gradient/evidence/evidence-037-deepen-work-module-for-solo-repositories-20260518t154232z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 037-deepen-work-module-for-solo-repositories",
+  "work_item_id": "037-deepen-work-module-for-solo-repositories"
+}

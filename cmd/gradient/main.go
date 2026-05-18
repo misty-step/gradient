@@ -449,6 +449,9 @@ func validateWork() error {
 		if len(stringSlice(fm["acceptance"])) == 0 || len(stringSlice(fm["evidence_required"])) == 0 {
 			return fmt.Errorf("%s missing acceptance or evidence_required", path)
 		}
+		if module := asString(fm["module"]); module != "" && !in(module, "Harness", "Work", "Fleet", "Policy", "Context") {
+			return fmt.Errorf("%s invalid module %q", path, module)
+		}
 		fmt.Printf("ok work %s\n", path)
 	}
 	return nil
@@ -653,7 +656,7 @@ func cmdEval() error {
 	} else if coreRoot == "" {
 		fmt.Println("SKIP core workspace regressions: " + coreReason)
 	} else {
-		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
+		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-work-v1.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
 			path := filepath.Join(coreRoot, script)
 			out, err := exec.Command(path).CombinedOutput()
 			if err != nil {
@@ -739,37 +742,54 @@ func cmdWork(args []string) error {
 	cmd, args := args[0], args[1:]
 	switch cmd {
 	case "list":
+		if len(args) != 0 && !(len(args) == 2 && args[0] == "--status") {
+			return errors.New("usage: gradient work list [--status <status>|all]")
+		}
 		status := "ready"
 		if len(args) == 2 && args[0] == "--status" {
 			status = args[1]
 		}
-		fmt.Println("id\tstatus\tstage\towner\ttitle\tpath")
-		for _, path := range workPaths(true) {
-			fm, _, err := splitDoc(path)
-			if err != nil {
-				return err
-			}
+		fmt.Println("id\tstatus\tstage\tmodule\towner\tblocked\ttitle\tpath")
+		items, err := sortedWorkItems(true)
+		if err != nil {
+			return err
+		}
+		for _, item := range items {
+			path, fm := item.path, item.fm
 			if status != "all" && asString(fm["status"]) != status {
 				continue
 			}
-			owner := asString(fm["owner"])
-			if owner == "" {
-				owner = "-"
+			owner := defaultString(asString(fm["owner"]), "-")
+			module := defaultString(asString(fm["module"]), "-")
+			blocked := "-"
+			if blockers := blockingDependencies(fm); len(blockers) > 0 {
+				blocked = strings.Join(blockers, ",")
 			}
-			fmt.Printf("%s\t%s\t%s\t%s\t%s\t%s\n", fm["id"], fm["status"], fm["lifecycle_stage"], owner, fm["title"], path)
+			fmt.Printf("%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", fm["id"], fm["status"], fm["lifecycle_stage"], module, owner, blocked, fm["title"], path)
 		}
 	case "next":
-		for _, path := range workPaths(false) {
-			fm, _, err := splitDoc(path)
-			if err != nil {
-				return err
-			}
-			if asString(fm["status"]) == "ready" {
-				fmt.Println(fm["id"])
-				return nil
-			}
+		if len(args) != 0 && !(len(args) == 1 && args[0] == "--explain") {
+			return errors.New("usage: gradient work next [--explain]")
 		}
-		return errors.New("no ready work items")
+		explain := len(args) == 1 && args[0] == "--explain"
+		items, err := sortedWorkItems(false)
+		if err != nil {
+			return err
+		}
+		for _, item := range items {
+			fm := item.fm
+			if asString(fm["status"]) != "ready" || sourceAuthority(fm) == "external" || len(blockingDependencies(fm)) > 0 {
+				continue
+			}
+			if explain {
+				fmt.Printf("%s\t%s\tstage=%s\tmodule=%s\tpath=%s\n", fm["id"], fm["title"], fm["lifecycle_stage"], defaultString(asString(fm["module"]), "-"), item.path)
+				fmt.Println("reason: first ready item after dependency filtering, sorted by lifecycle stage then id")
+			} else {
+				fmt.Println(fm["id"])
+			}
+			return nil
+		}
+		return errors.New("no unblocked ready work items")
 	case "show":
 		if len(args) != 1 {
 			return errors.New("usage: gradient work show <id|path>")
@@ -778,7 +798,7 @@ func cmdWork(args []string) error {
 		if err != nil {
 			return err
 		}
-		fmt.Printf("# %s: %s\nstatus: %s\nstage: %s\nowner: %s\npath: %s\n\n", fm["id"], fm["title"], fm["status"], fm["lifecycle_stage"], defaultString(asString(fm["owner"]), "-"), path)
+		fmt.Printf("# %s: %s\nstatus: %s\nstage: %s\nmodule: %s\nowner: %s\nlabels: %s\ndependencies: %s\nblocked_by: %s\nsource: %s\npath: %s\n\n", fm["id"], fm["title"], fm["status"], fm["lifecycle_stage"], defaultString(asString(fm["module"]), "-"), defaultString(asString(fm["owner"]), "-"), joinOrDash(stringSlice(fm["labels"])), joinOrDash(stringSlice(fm["dependencies"])), joinOrDash(blockingDependencies(fm)), renderWorkSource(fm), path)
 		fmt.Println("Acceptance:")
 		for _, item := range stringSlice(fm["acceptance"]) {
 			fmt.Println("- " + item)
@@ -800,15 +820,31 @@ func cmdWork(args []string) error {
 		}
 		switch cmd {
 		case "claim":
+			if sourceAuthority(fm) == "external" {
+				return fmt.Errorf("%s is sourced from %s; update lease/status in the source tracker or route a local Gradient work item", fm["id"], asString(obj(fm["source"])["type"]))
+			}
+			if len(blockingDependencies(fm)) > 0 {
+				return fmt.Errorf("%s blocked by dependencies: %s", fm["id"], strings.Join(blockingDependencies(fm), ", "))
+			}
 			fm["status"] = "leased"
+			fm["owner"] = defaultString(asString(fm["owner"]), "local-operator")
 			if len(args) > 1 {
 				fm["owner"] = args[1]
 			}
 		case "ready":
+			if sourceAuthority(fm) == "external" {
+				return fmt.Errorf("%s is sourced from %s; update status in the source tracker or route a local Gradient work item", fm["id"], asString(obj(fm["source"])["type"]))
+			}
 			fm["status"] = "ready"
 		case "block":
+			if sourceAuthority(fm) == "external" {
+				return fmt.Errorf("%s is sourced from %s; update status in the source tracker or route a local Gradient work item", fm["id"], asString(obj(fm["source"])["type"]))
+			}
 			fm["status"] = "blocked"
 		case "fail":
+			if sourceAuthority(fm) == "external" {
+				return fmt.Errorf("%s is sourced from %s; update status in the source tracker or route a local Gradient work item", fm["id"], asString(obj(fm["source"])["type"]))
+			}
 			fm["status"] = "failed"
 		}
 		if err := writeDoc(path, fm, body); err != nil {
@@ -824,6 +860,75 @@ func cmdWork(args []string) error {
 		return fmt.Errorf("unknown work command: %s", cmd)
 	}
 	return nil
+}
+
+type workListItem struct {
+	path string
+	fm   anymap
+}
+
+func sortedWorkItems(includeDone bool) ([]workListItem, error) {
+	var items []workListItem
+	for _, path := range workPaths(includeDone) {
+		fm, _, err := splitDoc(path)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", path, err)
+		}
+		items = append(items, workListItem{path: path, fm: fm})
+	}
+	sort.SliceStable(items, func(i, j int) bool {
+		ai, aj := items[i], items[j]
+		si, sj := lifecycleRank(asString(ai.fm["lifecycle_stage"])), lifecycleRank(asString(aj.fm["lifecycle_stage"]))
+		if si != sj {
+			return si < sj
+		}
+		return asString(ai.fm["id"]) < asString(aj.fm["id"])
+	})
+	return items, nil
+}
+
+func lifecycleRank(stage string) int {
+	order := []string{"Intent", "Work Graph", "Fleet Run", "Evidence", "Policy/Eval", "Feedback"}
+	for i, s := range order {
+		if stage == s {
+			return i
+		}
+	}
+	return len(order)
+}
+
+func blockingDependencies(fm anymap) []string {
+	var blockers []string
+	for _, dep := range stringSlice(fm["dependencies"]) {
+		_, depFM, _, err := resolveWork(dep, true)
+		if err != nil || asString(depFM["status"]) != "done" {
+			blockers = append(blockers, dep)
+		}
+	}
+	return blockers
+}
+
+func renderWorkSource(fm anymap) string {
+	source := obj(fm["source"])
+	if len(source) == 0 {
+		return "-"
+	}
+	parts := []string{}
+	for _, key := range []string{"type", "id", "path", "url"} {
+		if val := asString(source[key]); val != "" {
+			parts = append(parts, key+"="+val)
+		}
+	}
+	return strings.Join(parts, " ")
+}
+
+func sourceAuthority(fm anymap) string {
+	switch asString(obj(fm["source"])["type"]) {
+	case "", "gradient-feedback", "gradient-readiness":
+		return "local"
+	default:
+		return "external"
+	}
 }
 
 func defaultString(s, d string) string {
@@ -1083,6 +1188,9 @@ func cmdClose(args []string) error {
 		return err
 	}
 	id := asString(fm["id"])
+	if sourceAuthority(fm) == "external" {
+		return fmt.Errorf("%s is sourced from %s; close it in the source tracker after Gradient evidence is captured", id, asString(obj(fm["source"])["type"]))
+	}
 	var latest string
 	for _, ev := range glob(".gradient/evidence/*.json") {
 		var e anymap
@@ -1162,6 +1270,11 @@ func cmdFeedback(args []string) error {
 			return errors.New("usage: gradient feedback report [--module name] [--classification type] [--severity level] --summary text [--route backlog]")
 		}
 		item := parseFeedbackReport(args[1:])
+		if asString(item["route"]) == "backlog" {
+			if err := validateFeedbackRouteInput(item); err != nil {
+				return err
+			}
+		}
 		id := "feedback-" + stamp() + "-" + slug(asString(item["summary"]))
 		path := filepath.Join(".gradient/feedback", id+".json")
 		item["$schema"] = "../../schemas/feedback-item.schema.json"
@@ -1230,17 +1343,68 @@ func routeFeedback(path, route string) error {
 	}
 	f["route"] = route
 	if route == "backlog" {
+		if err := validateFeedbackRouteInput(f); err != nil {
+			return err
+		}
 		next := nextWorkNumber()
 		id := fmt.Sprintf("%03d-%s", next, slug(asString(f["summary"])))
 		workPath := filepath.Join("backlog.d", id+".md")
-		fm := anymap{"id": id, "title": asString(f["summary"]), "status": "ready", "lifecycle_stage": "Intent", "acceptance": []string{"Feedback is represented as a shaped Gradient work item."}, "evidence_required": []string{"gradient work show " + id}}
-		if err := writeDoc(workPath, fm, "## Source Feedback\n\n"+path+"\n"); err != nil {
+		module := defaultString(asString(f["module"]), "Work")
+		if !in(module, "Harness", "Work", "Fleet", "Policy", "Context") {
+			return fmt.Errorf("invalid feedback module %q", module)
+		}
+		fm := anymap{
+			"id":              id,
+			"title":           asString(f["summary"]),
+			"status":          "ready",
+			"lifecycle_stage": "Intent",
+			"module":          module,
+			"labels":          []string{"feedback", asString(f["classification"]), asString(f["severity"])},
+			"source": anymap{
+				"type": "gradient-feedback",
+				"path": path,
+			},
+			"acceptance": []string{
+				"The reported friction is either fixed, documented as a deliberate tradeoff, or split into narrower follow-up work.",
+				"The linked feedback item contains enough evidence for a reviewer to understand the disposition.",
+			},
+			"evidence_required": []string{"gradient work show " + id, "gradient feedback show " + path, "gradient validate"},
+		}
+		body := "## Source Feedback\n\n" +
+			"- feedback: " + path + "\n" +
+			"- module: " + module + "\n" +
+			"- classification: " + asString(f["classification"]) + "\n" +
+			"- severity: " + asString(f["severity"]) + "\n\n" +
+			"## Expected\n\n" + asString(f["expected"]) + "\n\n" +
+			"## Actual\n\n" + asString(f["actual"]) + "\n\n" +
+			"## Evidence\n\n"
+		for _, evidence := range stringSlice(f["evidence"]) {
+			body += "- " + evidence + "\n"
+		}
+		body += "\n## Agent Notes\n\nStart by reading the linked feedback JSON. Keep the fix scoped to the reported module and route larger product questions into follow-up work.\n"
+		if err := writeDoc(workPath, fm, body); err != nil {
 			return err
 		}
 		f["linked_work_item"] = workPath
 	}
 	f["status"] = "routed"
 	return writeJSON(path, f)
+}
+
+func validateFeedbackRouteInput(f anymap) error {
+	if asString(f["expected"]) == "" || asString(f["expected"]) == "Expected behavior was not supplied." {
+		return errors.New("feedback routed to backlog requires --expected")
+	}
+	if asString(f["actual"]) == "" || asString(f["actual"]) == "Actual behavior was not supplied." {
+		return errors.New("feedback routed to backlog requires --actual")
+	}
+	if len(stringSlice(f["evidence"])) == 0 {
+		return errors.New("feedback routed to backlog requires at least one --evidence")
+	}
+	if module := defaultString(asString(f["module"]), "Work"); !in(module, "Harness", "Work", "Fleet", "Policy", "Context") {
+		return fmt.Errorf("invalid feedback module %q", module)
+	}
+	return nil
 }
 
 func nextWorkNumber() int {
