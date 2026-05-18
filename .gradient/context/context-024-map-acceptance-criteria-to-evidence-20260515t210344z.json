@@ -8,51 +8,157 @@
       "id": "context-024-map-acceptance-criteria-to-evidence-20260515t210344z-work",
       "type": "requirement",
       "body": "Evidence packets include a per-acceptance criterion status map.; Each acceptance item is marked pass, fail, or unverified with linked artifact references.; Policy fails or needs review when required acceptance criteria have no evidence.; Reports show acceptance coverage in human-readable form.; Add fixtures for fully proven, partially unverified, and failed acceptance criteria.",
-      "source_uri": "backlog.d/_done/024-map-acceptance-criteria-to-evidence.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "backlog.d/_done/024-map-acceptance-criteria-to-evidence.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/024-map-acceptance-criteria-to-evidence.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/024-map-acceptance-criteria-to-evidence.md",
+          "uri": "backlog.d/_done/024-map-acceptance-criteria-to-evidence.md"
+        }
+      ]
     },
     {
       "id": "context-024-map-acceptance-criteria-to-evidence-20260515t210344z-agent-guidance",
       "type": "procedure",
       "body": "Active repository agent guidance.",
-      "source_uri": "AGENTS.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "AGENTS.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "AGENTS.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "AGENTS.md",
+          "uri": "AGENTS.md"
+        }
+      ]
     },
     {
       "id": "context-024-map-acceptance-criteria-to-evidence-20260515t210344z-architecture",
       "type": "requirement",
       "body": "Repository architecture or overview context.",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/architecture.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ]
     },
     {
       "id": "context-024-map-acceptance-criteria-to-evidence-20260515t210344z-module-contracts",
       "type": "procedure",
       "body": "Repository module, context, or operating contract.",
-      "source_uri": "docs/module-contracts.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/module-contracts.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/module-contracts.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/module-contracts.md",
+          "uri": "docs/module-contracts.md"
+        }
+      ]
     },
     {
       "id": "context-024-map-acceptance-criteria-to-evidence-20260515t210344z-harness-resolution",
       "type": "evidence",
       "body": "Resolved harness contract for this run.",
-      "source_uri": ".gradient/harness/resolution.json",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": ".gradient/harness/resolution.json"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": ".gradient/harness/resolution.json",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": ".gradient/harness/resolution.json",
+          "uri": ".gradient/harness/resolution.json"
+        }
+      ]
     }
-  ]
+  ],
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 5,
+    "max_bytes": 24000
+  }
 }

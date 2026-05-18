@@ -8,31 +8,97 @@
       "id": "ctx-architecture-lifecycle",
       "type": "requirement",
       "body": "Every feature should name which lifecycle stage it strengthens.",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/architecture.md#lifecycle"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md#lifecycle",
+          "uri": "docs/architecture.md#lifecycle"
+        }
+      ]
     },
     {
       "id": "ctx-module-contracts",
       "type": "requirement",
       "body": "Evidence is first-class and travels with the work.",
-      "source_uri": "docs/module-contracts.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/module-contracts.md#shared-principles"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/module-contracts.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/module-contracts.md#shared-principles",
+          "uri": "docs/module-contracts.md#shared-principles"
+        }
+      ]
     },
     {
       "id": "ctx-evals",
       "type": "procedure",
       "body": "Every evaluated run should produce profile, harness, model/provider, work item, context bundle, run artifacts, test/CI output, review notes, eval results, feedback items, and policy outcome.",
-      "source_uri": "docs/evals.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/evals.md#evidence-packet"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/evals.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/evals.md#evidence-packet",
+          "uri": "docs/evals.md#evidence-packet"
+        }
+      ]
     }
-  ]
+  ],
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 3,
+    "max_bytes": 24000
+  }
 }

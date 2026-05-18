@@ -8,31 +8,97 @@
       "id": "context-011-evidence-trace-contract-20260515t200729z-work",
       "type": "requirement",
       "body": "Document the distinction between raw traces, evidence packets, policy outcomes, and eval results.; Update the evidence packet contract to name required artifact classes for a supervised local code change.; Define a profile-level trace backend slot without binding Gradient to one tracing vendor.; Explain how Raindrop Workshop, Langfuse, Helicone, OTLP, and local files can satisfy the trace/evidence contract.; Keep Evidence as a first-class lifecycle record unless the contract work proves it should be folded into Policy.",
-      "source_uri": "backlog.d/_done/011-evidence-trace-contract.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "backlog.d/_done/011-evidence-trace-contract.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/011-evidence-trace-contract.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/011-evidence-trace-contract.md",
+          "uri": "backlog.d/_done/011-evidence-trace-contract.md"
+        }
+      ]
     },
     {
       "id": "context-011-evidence-trace-contract-20260515t200729z-architecture",
       "type": "requirement",
       "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/architecture.md#lifecycle"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md#lifecycle",
+          "uri": "docs/architecture.md#lifecycle"
+        }
+      ]
     },
     {
       "id": "context-011-evidence-trace-contract-20260515t200729z-module-contracts",
       "type": "procedure",
       "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
-      "source_uri": "docs/module-contracts.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/module-contracts.md#shared-principles"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/module-contracts.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/module-contracts.md#shared-principles",
+          "uri": "docs/module-contracts.md#shared-principles"
+        }
+      ]
     }
-  ]
+  ],
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 3,
+    "max_bytes": 24000
+  }
 }

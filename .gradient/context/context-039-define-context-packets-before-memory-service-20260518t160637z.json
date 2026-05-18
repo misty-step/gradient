@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-039-define-context-packets-before-memory-service-20260518t160637z",
+  "items": [
+    {
+      "body": "Context docs distinguish early ContextBundle packets from later memory extraction, indexing, retrieval, and retention.; Context items carry provenance, permission labels, freshness, and citations in a shape agents can inspect.; Repo docs, daybook-style local notes, support docs, chats, and external systems are classified as source adapters, not hardcoded core behavior.; Policy requirements decide whether a source is allowed for a run.; A solo local context adapter path is shaped without committing private data.",
+      "citations": [
+        {
+          "label": "backlog.d/_done/039-define-context-packets-before-memory-service.md",
+          "uri": "backlog.d/_done/039-define-context-packets-before-memory-service.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:06:37Z",
+        "status": "current"
+      },
+      "id": "context-039-define-context-packets-before-memory-service-20260518t160637z-work",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:06:37Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/039-define-context-packets-before-memory-service.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:06:37Z",
+        "status": "current"
+      },
+      "id": "context-039-define-context-packets-before-memory-service-20260518t160637z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:06:37Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 039-define-context-packets-before-memory-service",
+  "schema_version": 1,
+  "scope": "work-run"
+}

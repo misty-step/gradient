@@ -8,31 +8,97 @@
       "id": "context-015-support-linked-worktree-init-20260515t204326z-work",
       "type": "requirement",
       "body": "gradient init accepts a valid Git worktree whose .git entry is a file.; Repository root detection uses git rev-parse instead of requiring .git to be a directory.; Initialization still rejects non-Git directories with a clear error.; Add a regression test or fixture for a linked worktree created by git worktree add.; gradient init, gradient resolve, and gradient validate pass from the linked worktree path.",
-      "source_uri": "backlog.d/_done/015-support-linked-worktree-init.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "backlog.d/_done/015-support-linked-worktree-init.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/015-support-linked-worktree-init.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/015-support-linked-worktree-init.md",
+          "uri": "backlog.d/_done/015-support-linked-worktree-init.md"
+        }
+      ]
     },
     {
       "id": "context-015-support-linked-worktree-init-20260515t204326z-architecture",
       "type": "requirement",
       "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/architecture.md#lifecycle"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md#lifecycle",
+          "uri": "docs/architecture.md#lifecycle"
+        }
+      ]
     },
     {
       "id": "context-015-support-linked-worktree-init-20260515t204326z-module-contracts",
       "type": "procedure",
       "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
-      "source_uri": "docs/module-contracts.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/module-contracts.md#shared-principles"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/module-contracts.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/module-contracts.md#shared-principles",
+          "uri": "docs/module-contracts.md#shared-principles"
+        }
+      ]
     }
-  ]
+  ],
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 3,
+    "max_bytes": 24000
+  }
 }

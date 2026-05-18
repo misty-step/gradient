@@ -4,25 +4,71 @@
   "items": [
     {
       "body": "`gradient init repo` distinguishes system setup from repository initialization.; Repository initialization inspects the target repo with bounded fanout before writing harness artifacts.; The generated harness includes repo-specific persistent guidance, workflow skills, bridge projections, and agent definitions grounded in repo evidence.; Init preserves existing harness topology and writes planned improvements as work items instead of silently changing product code.; A synthetic fixture proves that the generated harness is repo-specific, not a static copy of the Gradient default harness.",
-      "citation": "backlog.d/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z-work",
-      "permission_label": "public-safe",
-      "source_uri": "backlog.d/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md",
-      "source_version": "git-worktree",
-      "type": "requirement"
+      "type": "requirement",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md",
+          "uri": "backlog.d/_done/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md"
+        }
+      ]
     },
     {
       "body": "Repository architecture or overview context.",
-      "citation": "docs/architecture.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z-architecture",
-      "permission_label": "public-safe",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "type": "procedure"
+      "type": "procedure",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ]
     }
   ],
   "mode": "assist",
-  "query": "Context for 031-rebuild-repo-init-as-tailor-quality-harness-synthesis"
+  "query": "Context for 031-rebuild-repo-init-as-tailor-quality-harness-synthesis",
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 2,
+    "max_bytes": 24000
+  }
 }

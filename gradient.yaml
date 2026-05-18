@@ -100,16 +100,42 @@ policy:
   feedback_destination: .gradient/feedback
 
 context:
+  allowed_permission_labels:
+    - public-safe
+    - private/example
+  redaction: none
   sources:
-    - kind: repo
-      path: .
-    - kind: docs
-      path: ./docs
-    - kind: evidence
-      path: ./.gradient/evidence
+    - id: repo-docs
+      kind: repo_doc
+      path: docs
+      permission_label: public-safe
+      public_safe: true
+      citations: required
+      freshness: prefer_recent
+    - id: gradient-work
+      kind: work_item
+      path: backlog.d
+      permission_label: public-safe
+      public_safe: true
+      citations: required
+      freshness: prefer_recent
+    - id: gradient-evidence
+      kind: evidence_history
+      path: .gradient/evidence
+      permission_label: public-safe
+      public_safe: true
+      citations: required
+      freshness: prefer_recent
+    - id: local-private-smoke
+      kind: synthetic_private_source
+      path: examples/sources.local.example.yaml
+      permission_label: private/example
+      public_safe: true
+      citations: required
+      freshness: operator_checked
   retrieval:
     mode: assist
     citations: required
   citations: required
-  freshness: current-worktree
+  freshness: prefer_recent
   permissions: public-safe

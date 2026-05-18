@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-repo-context-packets-before-memory-service-20260518t155932z",
+  "items": [
+    {
+      "body": "Gradient follows one lifecycle: Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T15:59:32Z",
+        "status": "current"
+      },
+      "id": "context-repo-context-packets-before-memory-service-20260518t155932z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T15:59:32Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    },
+    {
+      "body": "Evidence packets link Work, Harness, Fleet, Context, verification artifacts, trace references, unverified claims, reviewer risks, and Policy outcomes.",
+      "citations": [
+        {
+          "label": "docs/module-contracts.md",
+          "uri": "docs/module-contracts.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T15:59:32Z",
+        "status": "current"
+      },
+      "id": "context-repo-context-packets-before-memory-service-20260518t155932z-module-contracts",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T15:59:32Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/module-contracts.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    }
+  ],
+  "mode": "assist",
+  "query": "context packets before memory service",
+  "schema_version": 1,
+  "scope": "repo"
+}

@@ -1,143 +1,113 @@
 # Context Engine
 
-Gradient's Context module is memory as a service, not RAG as a product.
-
-Generic RAG is insufficient because it treats policies, logs, decisions, task
-records, incidents, transcripts, and canonical documentation as equivalent text
-chunks. Gradient needs typed memory, provenance, permissions, freshness, and
-retrieval feedback.
-
-## Pipeline
+Gradient's Context module answers one question:
 
 ```text
-source adapters -> normalized records -> memory extraction -> indexes/views -> retrieval API -> context packets
+What source-backed facts is this run allowed to rely on?
 ```
 
-Source adapters are where deployment-specific complexity lives. Everything after
-normalization should be standard.
+The first useful Context product is not a memory platform. It is a cited
+`ContextBundle` packet that a worker, reviewer, and policy check can inspect.
+Memory extraction, ranking, retention, and retrieval services can grow behind
+that packet later.
 
-## Source Adapters
+## Maturity Layers
 
-Potential adapters:
+### Layer 1: ContextBundle Packets
 
-- GitHub / GitLab;
-- Jira / Linear / Apollo / GitHub Issues / Markdown;
-- Slack / Teams;
-- Notion / Google Docs / SharePoint;
-- Monologue / meeting transcripts;
-- code repositories;
-- CI systems;
-- observability systems;
-- CRM and customer systems.
+The early contract is a run-scoped packet:
 
-Adapters own auth, pagination, rate limits, dedupe, and mapping to canonical
-records.
+- a query or reason for retrieval;
+- cited context items;
+- source adapter identity;
+- provenance and source version;
+- permission labels and redaction status;
+- freshness state;
+- policy-readable citation metadata.
 
-For personal deployments, private source adapters must be local-first and
-profile-selected. A personal knowledge vault should be read through a bounded
-query adapter that returns short cited items, not raw pages. The public Gradient
-repo may define the adapter contract and synthetic examples, but real vault
-paths, query bindings, people context, journal entries, tasks, and generated
-private bundles belong in ignored local files or private profile repos.
+This keeps Context distinct from Harness. Harness tells the agent how to work.
+Context tells the agent what source-backed facts it may use for this run.
 
-## Typed Memory
+### Layer 2: Source Adapters
 
-Memory should have durable kinds, not raw chunks:
+Source adapters are pluggable collectors. They own auth, pagination, query
+syntax, rate limits, and conversion into ContextBundle items.
 
-- `fact`;
-- `decision`;
-- `requirement`;
-- `incident`;
-- `task`;
-- `artifact`;
-- `entity_profile`;
-- `conversation_snippet`;
-- `policy`;
-- `procedure`;
-- `evidence`.
+Useful adapter classes:
 
-Each record should include:
+- repo docs and codebase metadata;
+- local notes such as a private daybook or knowledge vault;
+- support docs and runbooks;
+- chats, email, and meeting systems;
+- issue trackers and work systems;
+- evidence history and policy outcomes;
+- observability and incident systems.
 
-- stable ID;
-- namespace/tenant/project scope;
-- schema-validated payload;
-- retrieval text;
-- relations;
-- source reference;
-- trust profile;
-- freshness/TTL policy;
-- provenance/citation;
-- sensitivity and access policy.
+Private adapters must be configured outside the public Gradient repo. A solo
+deployment can use `.gradient/sources.local.yaml` to point at a local vault, but
+real paths, credentials, people context, journal entries, and generated private
+bundles stay ignored or in private profile repositories.
 
-## Retrieval Interface
+### Layer 3: Memory Service
 
-Agent-facing retrieval should answer practical questions:
+A later memory service may add:
 
-- What should I know before working on this repo/ticket/person/customer?
-- What recent decisions affect this work?
-- What similar work happened before, and what went wrong?
-- What standards or procedures apply?
-- What evidence proves the current state?
+- extraction into typed records;
+- semantic, keyword, graph, and freshness indexes;
+- retrieval planning and result fusion;
+- time decay and retention;
+- feedback-driven tuning;
+- tenant isolation and field-level redaction.
 
-Interface sketch:
+Those capabilities are valuable only if they still emit the same inspectable
+ContextBundle contract.
 
-```ts
-retrieveContext({
-  consumer,
-  query,
-  kinds,
-  entityIds,
-  timeWindow,
-  mode,
-  budget,
-  explain
-}): ContextBundle
-```
+## Context Item Shape
 
-Modes:
+Every item should make trust inspectable:
 
-- `assist` — helpful context for an agent/user;
-- `authoritative` — stricter freshness/trust thresholds;
-- `forensics` — trace-heavy incident/audit retrieval;
-- `chat` — search/chat UI mode.
+- `source.adapter`: which adapter produced it;
+- `source.kind`: repo doc, local note, chat, support doc, evidence, or external
+  system;
+- `source.uri`: the cited location, never a secret value;
+- `provenance.collected_at`: when Gradient collected or generated the item;
+- `provenance.collected_by`: Gradient, a named adapter, or an external source;
+- `permission_labels`: the policy-readable access labels;
+- `redaction_status`: whether content was returned whole, redacted, or blocked;
+- `freshness.status`: current, stale, unknown, or policy-blocked;
+- `citations`: one or more human-checkable references.
 
-## Indexing
+Policy decides whether a source, permission label, freshness state, and citation
+quality are acceptable for a run. Context packages the facts and metadata;
+Policy renders the verdict.
 
-Use multiple indexes:
+## Local Solo Path
 
-- vector index for semantic recall;
-- keyword/BM25 for exactness;
-- property/graph index for relations and structured constraints;
-- freshness index for time-sensitive ranking.
+The solo adapter path is deliberately small:
 
-The query planner fuses results and applies policy before return.
+1. `gradient context repo <query>` emits a bundle from repo-local public-safe
+   docs and work records.
+2. `gradient context private-smoke <query>` emits only synthetic private-source
+   shape, proving the contract without reading private data.
+3. A user can copy `examples/sources.local.example.yaml` to
+   `.gradient/sources.local.yaml` and wire local sources later.
+4. `gradient capture <work-item>` links the context bundle into the run,
+   evidence packet, and policy outcome.
 
-## Policy And Citations
-
-Every returned context item should carry:
-
-- citation/source URI;
-- source record ID and version/checksum;
-- extraction timestamp;
-- freshness/trust scores;
-- redaction status.
-
-Access control must happen at record and field level. Retrieval should fail
-closed or return redacted fields, never leak unauthorized context.
+This is enough for agent workflows to cite what they relied on without shipping
+a speculative RAG stack.
 
 ## Retrieval Feedback
 
-Retrieval failures are product signals.
+Context failures are product signals:
 
-Feedback classes:
-
-- miss;
-- irrelevant;
-- stale;
-- insufficient context;
+- missing source;
+- irrelevant context;
+- stale context;
+- insufficient citation;
 - permission block;
-- wrong source priority;
-- bad citation.
+- overbroad private source;
+- wrong source priority.
 
-Feedback should feed adapter health, query planner tuning, schema changes,
-re-ingestion, and eval cases.
+Feedback should become Work items or Policy requirements before becoming
+retrieval infrastructure.

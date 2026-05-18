@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/039-define-context-packets-before-memory-service.md",
+      "summary": "Define Context Packets before memory service"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-039-define-context-packets-before-memory-service-20260518t160637z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-039-define-context-packets-before-memory-service-20260518t160637z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-039-define-context-packets-before-memory-service-20260518t160637z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-039-define-context-packets-before-memory-service-20260518t160637z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-039-define-context-packets-before-memory-service-20260518t160637z",
+  "created_at": "2026-05-18T16:06:37Z",
+  "fleet_run_id": "run-039-define-context-packets-before-memory-service-20260518t160637z",
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "evidence-039-define-context-packets-before-memory-service-20260518t160637z",
+  "policy_outcome_id": "policy-039-define-context-packets-before-memory-service-20260518t160637z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "trace_refs": [],
+  "unverified_claims": [],
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output captured during evidence capture."
+    }
+  ],
+  "work_item_id": "039-define-context-packets-before-memory-service",
+  "workflow": "gradient-go"
+}

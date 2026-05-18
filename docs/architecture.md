@@ -159,23 +159,28 @@ record later. It is not generic RAG.
 Pipeline:
 
 ```text
-source adapters -> normalized records -> memory extraction -> indexes/views -> retrieval API -> context packets
+source adapters -> cited source items -> context packets
 ```
 
 Interface sketch:
 
 ```ts
-writeMemory(scope, record): MemoryRef
-retrieveContext(query, scope, budget): ContextBundle
+buildContextBundle(query, scope, budget, policyConstraints): ContextBundle
 linkRunArtifacts(runId, artifactRefs): void
-applyRetention(scope, policy): RetentionReport
 ```
 
-Memory types:
+Every context packet item carries source provenance, permission labels,
+freshness metadata, redaction status, and citations. Policy inspects those
+fields to decide whether the bundle is allowed and sufficient for the run.
 
-- semantic: facts, standards, architecture, people, projects;
-- episodic: runs, meetings, incidents, decisions, failures;
-- procedural: workflows, skills, runbooks, success/failure history;
+Later memory-service internals can add extraction, indexes, retrieval planning,
+feedback loops, and retention behind the same packet contract.
+
+Context item types:
+
+- facts, standards, architecture, and requirements;
+- decisions, incidents, and prior run evidence;
+- procedures, skills, runbooks, and workflows;
 - evidence: traces, screenshots, reviews, CI, artifacts, dashboards.
 
 Every returned context item should carry provenance, permissions, freshness, and

@@ -8,51 +8,157 @@
       "id": "context-029-native-harness-engineering-best-practices-20260515t215404z-work",
       "type": "requirement",
       "body": "Document current public harness engineering best practices with official source links.; Map persistent guidance, SDLC workflow skills, and subagent definitions to Gradient HARNESS artifacts.; Give Gradient a native default harness manifest that does not depend on Spellbook.; Add native shared agent definitions under .agents/agents.; Validate that resolved skills, resolved agents, skill bridges, and agent bridges exist.; Preserve initialized workspace upgrade behavior for the native default harness.",
-      "source_uri": "backlog.d/_done/029-native-harness-engineering-best-practices.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "backlog.d/_done/029-native-harness-engineering-best-practices.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/029-native-harness-engineering-best-practices.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/029-native-harness-engineering-best-practices.md",
+          "uri": "backlog.d/_done/029-native-harness-engineering-best-practices.md"
+        }
+      ]
     },
     {
       "id": "context-029-native-harness-engineering-best-practices-20260515t215404z-agent-guidance",
       "type": "procedure",
       "body": "Active repository agent guidance.",
-      "source_uri": "AGENTS.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "AGENTS.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "AGENTS.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "AGENTS.md",
+          "uri": "AGENTS.md"
+        }
+      ]
     },
     {
       "id": "context-029-native-harness-engineering-best-practices-20260515t215404z-architecture",
       "type": "requirement",
       "body": "Repository architecture or overview context.",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/architecture.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ]
     },
     {
       "id": "context-029-native-harness-engineering-best-practices-20260515t215404z-module-contracts",
       "type": "procedure",
       "body": "Repository module, context, or operating contract.",
-      "source_uri": "docs/module-contracts.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/module-contracts.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/module-contracts.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/module-contracts.md",
+          "uri": "docs/module-contracts.md"
+        }
+      ]
     },
     {
       "id": "context-029-native-harness-engineering-best-practices-20260515t215404z-harness-resolution",
       "type": "evidence",
       "body": "Resolved harness contract for this run.",
-      "source_uri": ".gradient/harness/resolution.json",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": ".gradient/harness/resolution.json"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": ".gradient/harness/resolution.json",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": ".gradient/harness/resolution.json",
+          "uri": ".gradient/harness/resolution.json"
+        }
+      ]
     }
-  ]
+  ],
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 5,
+    "max_bytes": 24000
+  }
 }

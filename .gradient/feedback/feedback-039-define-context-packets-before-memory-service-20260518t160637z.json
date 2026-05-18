@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T16:06:37Z",
+  "id": "feedback-039-define-context-packets-before-memory-service-20260518t160637z",
+  "refs": [
+    ".gradient/evidence/evidence-039-define-context-packets-before-memory-service-20260518t160637z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 039-define-context-packets-before-memory-service",
+  "work_item_id": "039-define-context-packets-before-memory-service"
+}

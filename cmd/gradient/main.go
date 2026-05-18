@@ -458,6 +458,8 @@ func validateWork() error {
 }
 
 func validateJSONArtifacts() error {
+	profile, _ := loadProfile("gradient.yaml")
+	contextPolicy := contextPolicyFromProfile(profile)
 	checks := map[string]string{
 		".gradient/context/*.json":   "context",
 		".gradient/evidence/*.json":  "evidence",
@@ -474,8 +476,146 @@ func validateJSONArtifacts() error {
 			if err := readJSON(path, &v); err != nil {
 				return fmt.Errorf("%s: %w", path, err)
 			}
+			if label == "context" {
+				if err := validateContextBundle(path, obj(v), contextPolicy); err != nil {
+					return err
+				}
+			}
 			fmt.Printf("ok %s %s\n", label, path)
 		}
+	}
+	return nil
+}
+
+type contextPolicy struct {
+	allowedLabels map[string]bool
+	sources       map[string]anymap
+}
+
+func contextPolicyFromProfile(profile anymap) contextPolicy {
+	policy := contextPolicy{allowedLabels: map[string]bool{}, sources: map[string]anymap{}}
+	context := obj(profile["context"])
+	for _, label := range stringSlice(context["allowed_permission_labels"]) {
+		policy.allowedLabels[label] = true
+	}
+	if label := asString(context["permissions"]); label != "" && !strings.Contains(label, "_") {
+		policy.allowedLabels[label] = true
+	}
+	if rawSources, ok := context["sources"].([]any); ok {
+		for _, raw := range rawSources {
+			source := obj(raw)
+			id := asString(source["id"])
+			if id == "" {
+				continue
+			}
+			policy.sources[id] = source
+			if label := asString(source["permission_label"]); label != "" {
+				policy.allowedLabels[label] = true
+			}
+		}
+	}
+	return policy
+}
+
+func validateContextBundle(path string, bundle anymap, policy contextPolicy) error {
+	for _, key := range []string{"schema_version", "id", "scope", "mode", "query"} {
+		if _, ok := bundle[key]; !ok {
+			return fmt.Errorf("%s missing context field %s", path, key)
+		}
+	}
+	if !in(asString(bundle["mode"]), "assist", "authoritative", "forensics", "chat") {
+		return fmt.Errorf("%s invalid context mode %q", path, asString(bundle["mode"]))
+	}
+	items, ok := bundle["items"].([]any)
+	if !ok || len(items) == 0 {
+		return fmt.Errorf("%s missing context items", path)
+	}
+	for i, raw := range items {
+		item := obj(raw)
+		prefix := fmt.Sprintf("%s item %d", path, i)
+		for _, key := range []string{"id", "type", "body", "source", "provenance", "freshness", "permission_labels", "redaction_status", "citations"} {
+			if _, ok := item[key]; !ok {
+				return fmt.Errorf("%s missing %s", prefix, key)
+			}
+		}
+		if !in(asString(item["type"]), "fact", "decision", "requirement", "procedure", "evidence", "conversation_snippet") {
+			return fmt.Errorf("%s invalid type %q", prefix, asString(item["type"]))
+		}
+		source := obj(item["source"])
+		for _, key := range []string{"adapter", "kind", "uri"} {
+			if asString(source[key]) == "" {
+				return fmt.Errorf("%s missing source.%s", prefix, key)
+			}
+		}
+		if !in(asString(source["kind"]), "repo_doc", "work_item", "local_note", "support_doc", "chat", "email", "issue_tracker", "evidence_history", "external_system", "synthetic_private_source") {
+			return fmt.Errorf("%s invalid source.kind %q", prefix, asString(source["kind"]))
+		}
+		if configured, ok := policy.sources[asString(source["adapter"])]; ok {
+			if kind := asString(configured["kind"]); kind != "" && kind != asString(source["kind"]) {
+				return fmt.Errorf("%s source kind %q does not match configured source %q", prefix, asString(source["kind"]), asString(source["adapter"]))
+			}
+		} else if len(policy.sources) > 0 {
+			return fmt.Errorf("%s source adapter %q is not configured", prefix, asString(source["adapter"]))
+		}
+		provenance := obj(item["provenance"])
+		for _, key := range []string{"collected_at", "collected_by"} {
+			if asString(provenance[key]) == "" {
+				return fmt.Errorf("%s missing provenance.%s", prefix, key)
+			}
+		}
+		freshness := obj(item["freshness"])
+		if !in(asString(freshness["status"]), "current", "stale", "unknown", "policy_blocked") || asString(freshness["checked_at"]) == "" {
+			return fmt.Errorf("%s invalid freshness", prefix)
+		}
+		if len(stringSlice(item["permission_labels"])) == 0 {
+			return fmt.Errorf("%s missing permission labels", prefix)
+		}
+		for _, label := range stringSlice(item["permission_labels"]) {
+			if len(policy.allowedLabels) > 0 && !policy.allowedLabels[label] {
+				return fmt.Errorf("%s permission label %q is not allowed by profile", prefix, label)
+			}
+			if configured, ok := policy.sources[asString(source["adapter"])]; ok {
+				if sourceLabel := asString(configured["permission_label"]); sourceLabel != "" && sourceLabel != label {
+					return fmt.Errorf("%s permission label %q does not match configured source %q", prefix, label, asString(source["adapter"]))
+				}
+			}
+		}
+		if !in(asString(item["redaction_status"]), "none", "redacted", "blocked") {
+			return fmt.Errorf("%s invalid redaction_status", prefix)
+		}
+		citations, ok := item["citations"].([]any)
+		if !ok || len(citations) == 0 {
+			return fmt.Errorf("%s missing citations", prefix)
+		}
+		for j, rawCitation := range citations {
+			citation := obj(rawCitation)
+			if asString(citation["label"]) == "" || asString(citation["uri"]) == "" {
+				return fmt.Errorf("%s citation %d missing label or uri", prefix, j)
+			}
+			if err := validateCitationURI(prefix, asString(citation["uri"])); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func validateCitationURI(prefix, uri string) error {
+	if strings.Contains(uri, "://") {
+		return nil
+	}
+	path := uri
+	if before, _, ok := strings.Cut(path, "#"); ok {
+		path = before
+	}
+	if strings.TrimSpace(path) == "" {
+		return fmt.Errorf("%s citation has empty local path", prefix)
+	}
+	if filepath.IsAbs(path) {
+		return fmt.Errorf("%s citation must not use absolute local path %q", prefix, uri)
+	}
+	if !exists(path) {
+		return fmt.Errorf("%s citation path does not exist: %s", prefix, uri)
 	}
 	return nil
 }
@@ -643,6 +783,17 @@ func cmdEval() error {
 		}
 	}
 	fmt.Println("PASS evidence completeness")
+	profile, _ := loadProfile("gradient.yaml")
+	contextPolicy := contextPolicyFromProfile(profile)
+	for _, path := range glob(".gradient/context/*.json") {
+		var bundle anymap
+		if err := readJSON(path, &bundle); err != nil {
+			return err
+		}
+		if err := validateContextBundle(path, bundle, contextPolicy); err != nil {
+			return err
+		}
+	}
 	fmt.Println("PASS trace requirement fixtures")
 	fmt.Println("PASS context provenance")
 	fmt.Println("PASS policy verdicts")
@@ -986,29 +1137,77 @@ func cmdContext(args []string) error {
 	mode := args[0]
 	query := strings.Join(args[1:], " ")
 	id := fmt.Sprintf("context-%s-%s-%s", mode, slug(query), stamp())
+	profile, _ := loadProfile("gradient.yaml")
 	var items []anymap
 	if mode == "repo" {
+		repoDocs := configuredContextSource(profile, "repo-docs", "repo_doc")
 		items = []anymap{
-			contextItem(id, "architecture", "procedure", "Gradient follows one lifecycle: Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.", "docs/architecture.md", "public-safe"),
-			contextItem(id, "module-contracts", "requirement", "Evidence packets link Work, Harness, Fleet, Context, verification artifacts, trace references, unverified claims, reviewer risks, and Policy outcomes.", "docs/module-contracts.md", "public-safe"),
+			contextItemFromSource(id, "architecture", "procedure", "Gradient follows one lifecycle: Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.", repoDocs, "docs/architecture.md"),
+			contextItemFromSource(id, "module-contracts", "requirement", "Evidence packets link Work, Harness, Fleet, Context, verification artifacts, trace references, unverified claims, reviewer risks, and Policy outcomes.", repoDocs, "docs/module-contracts.md"),
 		}
 	} else if mode == "private-smoke" {
+		privateSmoke := configuredContextSource(profile, "local-private-smoke", "synthetic_private_source")
 		items = []anymap{
-			contextItem(id, "private-adapter", "procedure", "Synthetic private-source item proving the adapter shape. Real private source content must stay outside committed Gradient artifacts.", "examples/sources.local.example.yaml", "private/example"),
+			contextItemFromSource(id, "private-adapter", "procedure", "Synthetic private-source item proving the adapter shape. Real private source content must stay outside committed Gradient artifacts.", privateSmoke, "examples/sources.local.example.yaml"),
 		}
 	} else {
 		return fmt.Errorf("unknown context command: %s", mode)
 	}
 	path := filepath.Join(".gradient/context", id+".json")
-	if err := writeJSON(path, anymap{"$schema": "../../schemas/context-bundle.schema.json", "id": id, "mode": "assist", "query": query, "items": items}); err != nil {
+	if err := writeJSON(path, anymap{"$schema": "../../schemas/context-bundle.schema.json", "schema_version": 1, "id": id, "scope": "repo", "mode": "assist", "query": query, "budget": anymap{"max_items": len(items), "max_bytes": 24000}, "items": items}); err != nil {
 		return err
 	}
 	fmt.Println(path)
 	return nil
 }
 
-func contextItem(id, suffix, typ, body, source, perm string) anymap {
-	return anymap{"id": id + "-" + suffix, "type": typ, "body": body, "source_uri": source, "source_version": "git-worktree", "freshness": "current-worktree", "permission_label": perm, "citation": source}
+func configuredContextSource(profile anymap, preferredID, kind string) anymap {
+	context := obj(profile["context"])
+	if rawSources, ok := context["sources"].([]any); ok {
+		for _, raw := range rawSources {
+			source := obj(raw)
+			if asString(source["id"]) == preferredID {
+				return source
+			}
+		}
+		for _, raw := range rawSources {
+			source := obj(raw)
+			if asString(source["kind"]) == kind {
+				return source
+			}
+		}
+	}
+	return anymap{"id": preferredID, "kind": kind, "permission_label": "public-safe"}
+}
+
+func contextItemFromSource(id, suffix, typ, body string, source anymap, uri string) anymap {
+	return contextItem(id, suffix, typ, body, asString(source["id"]), asString(source["kind"]), uri, defaultString(asString(source["permission_label"]), "public-safe"))
+}
+
+func contextItem(id, suffix, typ, body, adapter, kind, source, perm string) anymap {
+	return anymap{
+		"id":   id + "-" + suffix,
+		"type": typ,
+		"body": body,
+		"source": anymap{
+			"adapter": adapter,
+			"kind":    kind,
+			"uri":     source,
+			"version": "git-worktree",
+		},
+		"provenance": anymap{
+			"collected_at":      now(),
+			"collected_by":      "gradient",
+			"extraction_method": "synthetic-or-local-summary",
+		},
+		"freshness": anymap{
+			"status":     "current",
+			"checked_at": now(),
+		},
+		"permission_labels": []string{perm},
+		"redaction_status":  "none",
+		"citations":         []anymap{{"label": source, "uri": source}},
+	}
 }
 
 func cmdFleet(args []string) error {
@@ -1142,10 +1341,11 @@ func cmdCapture(args []string) error {
 	os.WriteFile(filepath.Join(artifactDir, "git-status.txt"), append(statusOut, '\n'), 0o644)
 	os.WriteFile(filepath.Join(artifactDir, "git-diff-stat.txt"), append(diffOut, '\n'), 0o644)
 	os.WriteFile(filepath.Join(artifactDir, "validate.txt"), append(valOut, '\n'), 0o644)
-	context := anymap{"$schema": "../../schemas/context-bundle.schema.json", "id": contextID, "mode": "assist", "query": "Context for " + id, "items": []anymap{contextItem(contextID, "work", "requirement", strings.Join(stringSlice(work["acceptance"]), "; "), workPath, "public-safe")}}
+	contextItems := []anymap{contextItem(contextID, "work", "requirement", strings.Join(stringSlice(work["acceptance"]), "; "), "gradient-work", "work_item", workPath, "public-safe")}
 	if exists("docs/architecture.md") {
-		context["items"] = append(context["items"].([]anymap), contextItem(contextID, "architecture", "procedure", "Repository architecture or overview context.", "docs/architecture.md", "public-safe"))
+		contextItems = append(contextItems, contextItem(contextID, "architecture", "procedure", "Repository architecture or overview context.", "repo-docs", "repo_doc", "docs/architecture.md", "public-safe"))
 	}
+	context := anymap{"$schema": "../../schemas/context-bundle.schema.json", "schema_version": 1, "id": contextID, "scope": "work-run", "mode": "assist", "query": "Context for " + id, "budget": anymap{"max_items": len(contextItems), "max_bytes": 24000}, "items": contextItems}
 	if err := writeJSON(filepath.Join(".gradient/context", contextID+".json"), context); err != nil {
 		return err
 	}
@@ -1175,8 +1375,8 @@ func cmdCapture(args []string) error {
 		"acceptance_verdict": "partially_unverified",
 		"repo_gate_verdict":  gateStatus,
 		"missing_evidence":   []string{},
-		"required_evidence":  []anymap{{"id": "work-item", "kind": "work-item", "required_for": "close", "description": "Backlog work item with acceptance and required evidence.", "satisfied_by": []string{workPath}}, {"id": "validation", "kind": "repo-gate", "required_for": "close", "description": "Gradient validation gate output.", "satisfied_by": []string{filepath.Join(artifactDir, "validate.txt")}}},
-		"reasons":            []string{"Gradient validation gate was captured as policy input.", "Evidence packet links work, run, context, artifacts, and this policy outcome."},
+		"required_evidence":  []anymap{{"id": "work-item", "kind": "work-item", "required_for": "close", "description": "Backlog work item with acceptance and required evidence.", "satisfied_by": []string{workPath}}, {"id": "context-bundle", "kind": "context-bundle", "required_for": "run", "description": "Run context bundle with source, provenance, freshness, permission labels, and citations.", "satisfied_by": []string{filepath.Join(".gradient/context", contextID+".json")}}, {"id": "context-citations", "kind": "citation", "required_for": "run", "description": "Every context item has at least one human-checkable citation.", "satisfied_by": []string{filepath.Join(".gradient/context", contextID+".json")}}, {"id": "context-permissions", "kind": "permission", "required_for": "run", "description": "Every context item has policy-readable permission labels.", "satisfied_by": []string{filepath.Join(".gradient/context", contextID+".json")}}, {"id": "validation", "kind": "repo-gate", "required_for": "close", "description": "Gradient validation gate output.", "satisfied_by": []string{filepath.Join(artifactDir, "validate.txt")}}},
+		"reasons":            []string{"Gradient validation gate was captured as policy input.", "Evidence packet links work, run, context, artifacts, and this policy outcome.", "Context sufficiency is judged from bundle citations, freshness, and permission labels rather than from Harness prompts."},
 		"eval_results":       []anymap{{"id": "eval-local-validation-gate", "runner": "gradient", "suite": "local-validation", "status": gateStatus, "artifact_ref": filepath.Join(artifactDir, "validate.txt"), "summary": "Local validation gate result captured as policy input."}},
 		"secret_refs":        []anymap{},
 	}
@@ -1227,8 +1427,58 @@ func cmdClose(args []string) error {
 	if err := os.Remove(path); err != nil {
 		return err
 	}
+	if err := rewriteClosedWorkRefs(path, done); err != nil {
+		return err
+	}
 	fmt.Println(done)
 	return nil
+}
+
+func rewriteClosedWorkRefs(openPath, donePath string) error {
+	for _, pattern := range []string{".gradient/context/*.json", ".gradient/evidence/*.json", ".gradient/policy/*.json", ".gradient/feedback/*.json"} {
+		for _, path := range glob(pattern) {
+			var v any
+			if err := readJSON(path, &v); err != nil {
+				return err
+			}
+			changed := false
+			v = replaceJSONValue(v, openPath, donePath, &changed)
+			if changed {
+				if err := writeJSON(path, v); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func replaceJSONValue(v any, oldValue, newValue string, changed *bool) any {
+	switch x := v.(type) {
+	case string:
+		if x == oldValue {
+			*changed = true
+			return newValue
+		}
+		return x
+	case []any:
+		for i, item := range x {
+			x[i] = replaceJSONValue(item, oldValue, newValue, changed)
+		}
+		return x
+	case map[string]any:
+		for k, item := range x {
+			x[k] = replaceJSONValue(item, oldValue, newValue, changed)
+		}
+		return x
+	case anymap:
+		for k, item := range x {
+			x[k] = replaceJSONValue(item, oldValue, newValue, changed)
+		}
+		return x
+	default:
+		return v
+	}
 }
 
 func cmdReport(args []string) error {

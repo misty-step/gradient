@@ -8,21 +8,67 @@
       "id": "context-private-smoke-how-would-a-private-personal-vault-source-look-20260515t201154z-private-adapter",
       "type": "procedure",
       "body": "Synthetic private-source item proving the adapter shape. Real private source content must stay outside committed Gradient artifacts.",
-      "source_uri": "local-private-source://synthetic",
-      "source_version": "20260515t201154z",
-      "freshness": "20260515t201154z",
-      "permission_label": "private/example",
-      "citation": "examples/sources.local.example.yaml"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "local-private-smoke",
+        "kind": "synthetic_private_source",
+        "uri": "examples/sources.local.example.yaml",
+        "version": "20260515t201154z"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "private/example"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "examples/sources.local.example.yaml",
+          "uri": "examples/sources.local.example.yaml"
+        }
+      ]
     },
     {
       "id": "context-private-smoke-how-would-a-private-personal-vault-source-look-20260515t201154z-qmd-pattern",
       "type": "requirement",
       "body": "A personal knowledge vault adapter should query bounded snippets through a local search service and return citations, not raw vault pages.",
-      "source_uri": "docs/private-context.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "private/example",
-      "citation": "docs/private-context.md#personal-context-v0"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/private-context.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/private-context.md#personal-context-v0",
+          "uri": "docs/private-context.md#personal-context-v0"
+        }
+      ]
     }
-  ]
+  ],
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 2,
+    "max_bytes": 24000
+  }
 }

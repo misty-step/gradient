@@ -29,3 +29,30 @@ policy:
 context:
   permissions: operator_local
   freshness: prefer_recent
+  citations: required
+  allowed_permission_labels:
+    - public-safe
+    - private/example
+  redaction: none
+  sources:
+    - id: repo-docs
+      kind: repo_doc
+      path: docs
+      permission_label: public-safe
+      public_safe: true
+      citations: required
+      freshness: prefer_recent
+    - id: gradient-work
+      kind: work_item
+      path: backlog.d
+      permission_label: public-safe
+      public_safe: true
+      citations: required
+      freshness: prefer_recent
+    - id: local-private-smoke
+      kind: synthetic_private_source
+      path: examples/sources.local.example.yaml
+      permission_label: private/example
+      public_safe: true
+      citations: required
+      freshness: operator_checked

@@ -4,25 +4,71 @@
   "items": [
     {
       "body": "Gradient can produce a public-safe readiness report for an initialized repo.; The report grades agent-readiness across tests, CI, setup automation, observability, documentation, modularity, harness quality, security, and evidence workflow.; The report explains concrete remediation items and routes them to `backlog.d` without changing product code.; The scoring model cites its rubric and distinguishes required basics from optional maturity improvements.; Validation/eval fixtures cover at least one low-readiness and one high-readiness synthetic repo.",
-      "citation": "backlog.d/032-add-agent-readiness-report.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-032-add-agent-readiness-report-20260518t142330z-work",
-      "permission_label": "public-safe",
-      "source_uri": "backlog.d/032-add-agent-readiness-report.md",
-      "source_version": "git-worktree",
-      "type": "requirement"
+      "type": "requirement",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/032-add-agent-readiness-report.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/032-add-agent-readiness-report.md",
+          "uri": "backlog.d/_done/032-add-agent-readiness-report.md"
+        }
+      ]
     },
     {
       "body": "Repository architecture or overview context.",
-      "citation": "docs/architecture.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-032-add-agent-readiness-report-20260518t142330z-architecture",
-      "permission_label": "public-safe",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "type": "procedure"
+      "type": "procedure",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ]
     }
   ],
   "mode": "assist",
-  "query": "Context for 032-add-agent-readiness-report"
+  "query": "Context for 032-add-agent-readiness-report",
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 2,
+    "max_bytes": 24000
+  }
 }

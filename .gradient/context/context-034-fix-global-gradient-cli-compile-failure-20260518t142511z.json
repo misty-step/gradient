@@ -4,25 +4,71 @@
   "items": [
     {
       "body": "gradient status, gradient config, and gradient init run from an external repository without Go compile errors.; Global shim dispatch preserves the contract that init, install-global, config, and help are served by the core Gradient checkout.; gradient init --profile solo-frontier either initializes the target repo or returns an actionable runtime error after the CLI binary starts.; The regression is covered by a fast command smoke test that catches unused imports or equivalent build failures before install.; The smoke test includes at least one external-repo invocation so the global install path is exercised, not only ./scripts/gradient.sh from the Gradient repo root.",
-      "citation": "backlog.d/034-fix-global-gradient-cli-compile-failure.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-034-fix-global-gradient-cli-compile-failure-20260518t142511z-work",
-      "permission_label": "public-safe",
-      "source_uri": "backlog.d/034-fix-global-gradient-cli-compile-failure.md",
-      "source_version": "git-worktree",
-      "type": "requirement"
+      "type": "requirement",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/034-fix-global-gradient-cli-compile-failure.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/034-fix-global-gradient-cli-compile-failure.md",
+          "uri": "backlog.d/_done/034-fix-global-gradient-cli-compile-failure.md"
+        }
+      ]
     },
     {
       "body": "Repository architecture or overview context.",
-      "citation": "docs/architecture.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-034-fix-global-gradient-cli-compile-failure-20260518t142511z-architecture",
-      "permission_label": "public-safe",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "type": "procedure"
+      "type": "procedure",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ]
     }
   ],
   "mode": "assist",
-  "query": "Context for 034-fix-global-gradient-cli-compile-failure"
+  "query": "Context for 034-fix-global-gradient-cli-compile-failure",
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 2,
+    "max_bytes": 24000
+  }
 }

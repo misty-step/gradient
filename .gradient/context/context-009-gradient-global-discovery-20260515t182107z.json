@@ -8,31 +8,97 @@
       "id": "context-009-gradient-global-discovery-20260515t182107z-work",
       "type": "requirement",
       "body": "gradient install-global writes a canonical machine brief under ~/.gradient.; gradient install-global updates Claude, Codex, OpenCode, and Pi global harness guidance with a managed Gradient block.; gradient status reports command, config, machine brief, workspace profile, and harness snippet state.; gradient validate and gradient eval pass after installation.",
-      "source_uri": "backlog.d/_done/009-gradient-global-discovery.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "backlog.d/_done/009-gradient-global-discovery.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/009-gradient-global-discovery.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/009-gradient-global-discovery.md",
+          "uri": "backlog.d/_done/009-gradient-global-discovery.md"
+        }
+      ]
     },
     {
       "id": "context-009-gradient-global-discovery-20260515t182107z-architecture",
       "type": "requirement",
       "body": "Gradient follows Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback.",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/architecture.md#lifecycle"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md#lifecycle",
+          "uri": "docs/architecture.md#lifecycle"
+        }
+      ]
     },
     {
       "id": "context-009-gradient-global-discovery-20260515t182107z-module-contracts",
       "type": "procedure",
       "body": "Every user-facing action can be traced to work, context, fleet, and policy state.",
-      "source_uri": "docs/module-contracts.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/module-contracts.md#shared-principles"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/module-contracts.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/module-contracts.md#shared-principles",
+          "uri": "docs/module-contracts.md#shared-principles"
+        }
+      ]
     }
-  ]
+  ],
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 3,
+    "max_bytes": 24000
+  }
 }

@@ -356,26 +356,37 @@ Context has two maturity layers:
 
 Owns:
 
-- source adapters;
-- normalized records;
-- typed memories;
-- retrieval;
+- source adapter contracts;
+- ContextBundle packet construction;
+- source provenance;
 - citations;
-- freshness and permissions;
-- retention.
+- freshness metadata;
+- permission labels;
+- redaction metadata.
 
 Does not own:
 
 - model prompts beyond context packaging;
 - task state;
 - execution state.
+- policy verdicts about whether a source was allowed or sufficient.
+
+May own later, behind the same ContextBundle boundary:
+
+- normalized records;
+- typed memories;
+- retrieval services;
+- indexes;
+- retention.
 
 Minimum contract:
 
 ```ts
 type ContextBundle = {
+  schema_version: number
   id: string
   scope: string
+  mode: "assist" | "authoritative" | "forensics" | "chat"
   query: string
   budget: ContextBudget
   items: ContextItem[]
@@ -383,14 +394,39 @@ type ContextBundle = {
 
 type ContextItem = {
   id: string
-  type: "semantic" | "episodic" | "procedural" | "evidence"
+  type: "fact" | "decision" | "requirement" | "procedure" | "evidence" | "conversation_snippet"
   body: string
-  provenance: Provenance
-  freshness: Freshness
-  permissions: PermissionLabel[]
-  citations: Citation[]
+  source: {
+    adapter: string
+    kind: "repo_doc" | "work_item" | "local_note" | "support_doc" | "chat" | "email" | "issue_tracker" | "evidence_history" | "external_system" | "synthetic_private_source"
+    uri: string
+    record_id?: string
+    version?: string
+    checksum?: string
+  }
+  provenance: {
+    collected_at: string
+    collected_by: string
+    extraction_method?: string
+  }
+  freshness: {
+    status: "current" | "stale" | "unknown" | "policy_blocked"
+    checked_at: string
+    ttl?: string
+  }
+  permission_labels: string[]
+  redaction_status: "none" | "redacted" | "blocked"
+  citations: {
+    label: string
+    uri: string
+  }[]
 }
 ```
+
+Policy inspects ContextBundle metadata to decide whether required source
+classes, citations, freshness, permission labels, and redaction states are
+acceptable for a run. Harness consumes the bundle; it does not decide Context
+trust.
 
 ## Config Versus Code
 

@@ -1,24 +1,24 @@
 ---
-id: 039-define-context-packets-before-memory-service
-title: Define Context Packets before memory service
-status: ready
-lifecycle_stage: Intent
-owner: gradient-core
 acceptance:
-  - Context docs distinguish early ContextBundle packets from later memory extraction, indexing, retrieval, and retention.
-  - Context items carry provenance, permission labels, freshness, and citations in a shape agents can inspect.
-  - Repo docs, daybook-style local notes, support docs, chats, and external systems are classified as source adapters, not hardcoded core behavior.
-  - Policy requirements decide whether a source is allowed for a run.
-  - A solo local context adapter path is shaped without committing private data.
+    - Context docs distinguish early ContextBundle packets from later memory extraction, indexing, retrieval, and retention.
+    - Context items carry provenance, permission labels, freshness, and citations in a shape agents can inspect.
+    - Repo docs, daybook-style local notes, support docs, chats, and external systems are classified as source adapters, not hardcoded core behavior.
+    - Policy requirements decide whether a source is allowed for a run.
+    - A solo local context adapter path is shaped without committing private data.
 evidence_required:
-  - docs diff
-  - synthetic context fixture
-  - validation output
+    - docs diff
+    - synthetic context fixture
+    - validation output
+id: 039-define-context-packets-before-memory-service
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-  - docs/context-engine.md
-  - docs/module-contracts.md
-  - schemas/context-bundle.schema.json
-  - cmd/gradient/main.go
+    - docs/context-engine.md
+    - docs/module-contracts.md
+    - schemas/context-bundle.schema.json
+    - cmd/gradient/main.go
+status: done
+title: Define Context Packets before memory service
 ---
 
 # Define Context Packets before memory service

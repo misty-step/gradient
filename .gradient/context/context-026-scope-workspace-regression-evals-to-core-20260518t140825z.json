@@ -4,25 +4,71 @@
   "items": [
     {
       "body": "gradient eval passes in an initialized target workspace that uses a non-default shared skill root.; Core-only workspace adoption and upgrade regression tests run from the Gradient core checkout or an explicit source root, not from arbitrary target repos.; Target workspaces still run public-safe, evidence completeness, context provenance, trace, and policy evals.; The eval runner prints which suites were run and which core-only suites were skipped with a reason.; Add a regression fixture for a target repo whose `shared_skill_root` differs from Gradient core's default.",
-      "citation": "backlog.d/026-scope-workspace-regression-evals-to-core.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-026-scope-workspace-regression-evals-to-core-20260518t140825z-work",
-      "permission_label": "public-safe",
-      "source_uri": "backlog.d/026-scope-workspace-regression-evals-to-core.md",
-      "source_version": "git-worktree",
-      "type": "requirement"
+      "type": "requirement",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/026-scope-workspace-regression-evals-to-core.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/026-scope-workspace-regression-evals-to-core.md",
+          "uri": "backlog.d/_done/026-scope-workspace-regression-evals-to-core.md"
+        }
+      ]
     },
     {
       "body": "Repository architecture or overview context.",
-      "citation": "docs/architecture.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-026-scope-workspace-regression-evals-to-core-20260518t140825z-architecture",
-      "permission_label": "public-safe",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "type": "procedure"
+      "type": "procedure",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ]
     }
   ],
   "mode": "assist",
-  "query": "Context for 026-scope-workspace-regression-evals-to-core"
+  "query": "Context for 026-scope-workspace-regression-evals-to-core",
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 2,
+    "max_bytes": 24000
+  }
 }

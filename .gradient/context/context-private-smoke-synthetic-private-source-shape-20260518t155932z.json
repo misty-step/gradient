@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 1
+  },
+  "id": "context-private-smoke-synthetic-private-source-shape-20260518t155932z",
+  "items": [
+    {
+      "body": "Synthetic private-source item proving the adapter shape. Real private source content must stay outside committed Gradient artifacts.",
+      "citations": [
+        {
+          "label": "examples/sources.local.example.yaml",
+          "uri": "examples/sources.local.example.yaml"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T15:59:32Z",
+        "status": "current"
+      },
+      "id": "context-private-smoke-synthetic-private-source-shape-20260518t155932z-private-adapter",
+      "permission_labels": [
+        "private/example"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T15:59:32Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "local-private-smoke",
+        "kind": "synthetic_private_source",
+        "uri": "examples/sources.local.example.yaml",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "synthetic private source shape",
+  "schema_version": 1,
+  "scope": "repo"
+}

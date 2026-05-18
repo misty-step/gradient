@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "acceptance_verdict": "partially_unverified",
+  "eval_results": [
+    {
+      "artifact_ref": ".gradient/runs/run-039-define-context-packets-before-memory-service-20260518t160637z/artifacts/validate.txt",
+      "id": "eval-local-validation-gate",
+      "runner": "gradient",
+      "status": "pass",
+      "suite": "local-validation",
+      "summary": "Local validation gate result captured as policy input."
+    }
+  ],
+  "evidence_verdict": "sufficient",
+  "fleet_run_id": "run-039-define-context-packets-before-memory-service-20260518t160637z",
+  "id": "policy-039-define-context-packets-before-memory-service-20260518t160637z",
+  "missing_evidence": [],
+  "reasons": [
+    "Gradient validation gate was captured as policy input.",
+    "Evidence packet links work, run, context, artifacts, and this policy outcome.",
+    "Context sufficiency is judged from bundle citations, freshness, and permission labels rather than from Harness prompts."
+  ],
+  "repo_gate_verdict": "pass",
+  "required_evidence": [
+    {
+      "description": "Backlog work item with acceptance and required evidence.",
+      "id": "work-item",
+      "kind": "work-item",
+      "required_for": "close",
+      "satisfied_by": [
+        "backlog.d/_done/039-define-context-packets-before-memory-service.md"
+      ]
+    },
+    {
+      "description": "Run context bundle with source, provenance, freshness, permission labels, and citations.",
+      "id": "context-bundle",
+      "kind": "context-bundle",
+      "required_for": "run",
+      "satisfied_by": [
+        ".gradient/context/context-039-define-context-packets-before-memory-service-20260518t160637z.json"
+      ]
+    },
+    {
+      "description": "Every context item has at least one human-checkable citation.",
+      "id": "context-citations",
+      "kind": "citation",
+      "required_for": "run",
+      "satisfied_by": [
+        ".gradient/context/context-039-define-context-packets-before-memory-service-20260518t160637z.json"
+      ]
+    },
+    {
+      "description": "Every context item has policy-readable permission labels.",
+      "id": "context-permissions",
+      "kind": "permission",
+      "required_for": "run",
+      "satisfied_by": [
+        ".gradient/context/context-039-define-context-packets-before-memory-service-20260518t160637z.json"
+      ]
+    },
+    {
+      "description": "Gradient validation gate output.",
+      "id": "validation",
+      "kind": "repo-gate",
+      "required_for": "close",
+      "satisfied_by": [
+        ".gradient/runs/run-039-define-context-packets-before-memory-service-20260518t160637z/artifacts/validate.txt"
+      ]
+    }
+  ],
+  "secret_refs": [],
+  "verdict": "pass",
+  "work_item_id": "039-define-context-packets-before-memory-service"
+}

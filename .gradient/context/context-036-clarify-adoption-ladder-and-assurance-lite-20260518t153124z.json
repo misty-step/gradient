@@ -3,26 +3,72 @@
   "id": "context-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
   "items": [
     {
-      "body": "Docs distinguish Gradient's module taxonomy from the practical adoption ladder.; The ladder supports Harness -\u003e Assurance Lite without requiring Work first.; Fleet is split conceptually into early run ledger and later orchestration backend.; Context is split conceptually into early context packet and later memory/retrieval service.; README includes a crisp rule for when Gradient beats Codex plus AGENTS.md.",
-      "citation": "backlog.d/036-clarify-adoption-ladder-and-assurance-lite.md",
-      "freshness": "current-worktree",
+      "body": "Docs distinguish Gradient's module taxonomy from the practical adoption ladder.; The ladder supports Harness -> Assurance Lite without requiring Work first.; Fleet is split conceptually into early run ledger and later orchestration backend.; Context is split conceptually into early context packet and later memory/retrieval service.; README includes a crisp rule for when Gradient beats Codex plus AGENTS.md.",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z-work",
-      "permission_label": "public-safe",
-      "source_uri": "backlog.d/036-clarify-adoption-ladder-and-assurance-lite.md",
-      "source_version": "git-worktree",
-      "type": "requirement"
+      "type": "requirement",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/036-clarify-adoption-ladder-and-assurance-lite.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/036-clarify-adoption-ladder-and-assurance-lite.md",
+          "uri": "backlog.d/_done/036-clarify-adoption-ladder-and-assurance-lite.md"
+        }
+      ]
     },
     {
       "body": "Repository architecture or overview context.",
-      "citation": "docs/architecture.md",
-      "freshness": "current-worktree",
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
       "id": "context-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z-architecture",
-      "permission_label": "public-safe",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "type": "procedure"
+      "type": "procedure",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ]
     }
   ],
   "mode": "assist",
-  "query": "Context for 036-clarify-adoption-ladder-and-assurance-lite"
+  "query": "Context for 036-clarify-adoption-ladder-and-assurance-lite",
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 2,
+    "max_bytes": 24000
+  }
 }

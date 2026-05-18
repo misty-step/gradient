@@ -191,12 +191,30 @@
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "sources": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "permission_label", "public_safe"],
+            "additionalProperties": true,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "kind": { "enum": ["repo_doc", "work_item", "local_note", "support_doc", "chat", "email", "issue_tracker", "evidence_history", "external_system", "synthetic_private_source"] },
+              "path": { "type": "string", "minLength": 1 },
+              "adapter": { "type": "string", "minLength": 1 },
+              "permission_label": { "type": "string", "minLength": 1 },
+              "public_safe": { "type": "boolean" },
+              "citations": { "enum": ["required", "recommended", "optional"] },
+              "freshness": { "enum": ["required", "prefer_recent", "operator_checked", "deployment_defined"] }
+            }
+          }
+        },
         "retrieval": { "type": "object", "additionalProperties": true },
-        "citations": { "type": "string" },
-        "freshness": { "type": "string" },
+        "citations": { "enum": ["required", "recommended", "optional"] },
+        "freshness": { "enum": ["required", "prefer_recent", "operator_checked", "enforce", "deployment_defined"] },
         "permissions": { "type": "string" },
-        "redaction": { "type": "string" }
+        "allowed_permission_labels": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "redaction": { "enum": ["none", "required", "deployment_defined"] }
       }
     }
   }

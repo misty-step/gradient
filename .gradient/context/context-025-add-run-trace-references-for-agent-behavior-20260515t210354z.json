@@ -8,51 +8,157 @@
       "id": "context-025-add-run-trace-references-for-agent-behavior-20260515t210354z-work",
       "type": "requirement",
       "body": "Fleet runs can link to redacted trace or transcript references when agent behavior is under review.; Evidence packets distinguish product artifacts from agent-behavior trace artifacts.; Trace references record backend, trace id, redaction level, summary, and public-safe status.; Validation rejects raw local trace stores and private transcript paths in public-safe evidence.; Reports show trace references without exposing raw private content.",
-      "source_uri": "backlog.d/_done/025-add-run-trace-references-for-agent-behavior.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "backlog.d/_done/025-add-run-trace-references-for-agent-behavior.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/025-add-run-trace-references-for-agent-behavior.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "backlog.d/_done/025-add-run-trace-references-for-agent-behavior.md",
+          "uri": "backlog.d/_done/025-add-run-trace-references-for-agent-behavior.md"
+        }
+      ]
     },
     {
       "id": "context-025-add-run-trace-references-for-agent-behavior-20260515t210354z-agent-guidance",
       "type": "procedure",
       "body": "Active repository agent guidance.",
-      "source_uri": "AGENTS.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "AGENTS.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "AGENTS.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "AGENTS.md",
+          "uri": "AGENTS.md"
+        }
+      ]
     },
     {
       "id": "context-025-add-run-trace-references-for-agent-behavior-20260515t210354z-architecture",
       "type": "requirement",
       "body": "Repository architecture or overview context.",
-      "source_uri": "docs/architecture.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/architecture.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ]
     },
     {
       "id": "context-025-add-run-trace-references-for-agent-behavior-20260515t210354z-module-contracts",
       "type": "procedure",
       "body": "Repository module, context, or operating contract.",
-      "source_uri": "docs/module-contracts.md",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": "docs/module-contracts.md"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/module-contracts.md",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": "docs/module-contracts.md",
+          "uri": "docs/module-contracts.md"
+        }
+      ]
     },
     {
       "id": "context-025-add-run-trace-references-for-agent-behavior-20260515t210354z-harness-resolution",
       "type": "evidence",
       "body": "Resolved harness contract for this run.",
-      "source_uri": ".gradient/harness/resolution.json",
-      "source_version": "git-worktree",
-      "freshness": "current-worktree",
-      "permission_label": "public-safe",
-      "citation": ".gradient/harness/resolution.json"
+      "freshness": {
+        "status": "current",
+        "checked_at": "2026-05-18T00:00:00Z"
+      },
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": ".gradient/harness/resolution.json",
+        "version": "git-worktree"
+      },
+      "provenance": {
+        "collected_at": "2026-05-18T00:00:00Z",
+        "collected_by": "gradient",
+        "extraction_method": "legacy-context-migration"
+      },
+      "permission_labels": [
+        "public-safe"
+      ],
+      "redaction_status": "none",
+      "citations": [
+        {
+          "label": ".gradient/harness/resolution.json",
+          "uri": ".gradient/harness/resolution.json"
+        }
+      ]
     }
-  ]
+  ],
+  "schema_version": 1,
+  "scope": "work-run",
+  "budget": {
+    "max_items": 5,
+    "max_bytes": 24000
+  }
 }

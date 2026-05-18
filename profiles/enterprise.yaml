@@ -80,3 +80,28 @@ context:
   citations: required
   redaction: required
   freshness: enforce
+  allowed_permission_labels:
+    - public-safe
+    - tenant-role-scoped
+  sources:
+    - id: repo-docs
+      kind: repo_doc
+      path: docs
+      permission_label: public-safe
+      public_safe: true
+      citations: required
+      freshness: required
+    - id: gradient-work
+      kind: work_item
+      path: deployment_defined
+      permission_label: public-safe
+      public_safe: true
+      citations: required
+      freshness: required
+    - id: governed-private-sources
+      kind: external_system
+      adapter: deployment_defined
+      permission_label: tenant-role-scoped
+      public_safe: false
+      citations: required
+      freshness: deployment_defined
