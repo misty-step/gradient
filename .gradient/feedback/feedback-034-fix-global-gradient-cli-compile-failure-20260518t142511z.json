@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T14:25:12Z",
+  "id": "feedback-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
+  "refs": [
+    ".gradient/evidence/evidence-034-fix-global-gradient-cli-compile-failure-20260518t142511z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 034-fix-global-gradient-cli-compile-failure",
+  "work_item_id": "034-fix-global-gradient-cli-compile-failure"
+}

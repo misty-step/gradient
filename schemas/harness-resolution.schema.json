@@ -38,6 +38,10 @@
       "items": { "type": "string", "minLength": 1 },
       "uniqueItems": true
     },
+    "adoption_level": {
+      "enum": ["", "harness", "work", "evidence", "policy", "context-fleet", "org-control-plane"]
+    },
+    "repo_scan": { "type": "string" },
     "bridges": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 },

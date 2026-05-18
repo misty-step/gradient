@@ -1,0 +1,36 @@
+ M README.md
+ D backlog.d/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md
+ D backlog.d/032-add-agent-readiness-report.md
+ D backlog.d/033-model-gradient-as-progressive-disclosure-ladder.md
+ M cmd/gradient/main.go
+ M docs/evals.md
+ M docs/onboarding-playbook.md
+ M schemas/harness-resolution.schema.json
+?? .gradient/context/context-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json
+?? .gradient/context/context-032-add-agent-readiness-report-20260518t142330z.json
+?? .gradient/context/context-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z.json
+?? .gradient/evidence/evidence-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json
+?? .gradient/evidence/evidence-032-add-agent-readiness-report-20260518t142330z.json
+?? .gradient/evidence/evidence-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z.json
+?? .gradient/feedback/feedback-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json
+?? .gradient/feedback/feedback-032-add-agent-readiness-report-20260518t142330z.json
+?? .gradient/feedback/feedback-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z.json
+?? .gradient/policy/policy-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json
+?? .gradient/policy/policy-032-add-agent-readiness-report-20260518t142330z.json
+?? .gradient/policy/policy-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z.json
+?? .gradient/runs/run-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z/
+?? .gradient/runs/run-032-add-agent-readiness-report-20260518t142330z/
+?? .gradient/runs/run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z/
+?? backlog.d/034-fix-global-gradient-cli-compile-failure.md
+?? backlog.d/_done/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md
+?? backlog.d/_done/032-add-agent-readiness-report.md
+?? backlog.d/_done/033-model-gradient-as-progressive-disclosure-ladder.md
+?? cmd/gradient/init.go
+?? cmd/gradient/main_test.go
+?? cmd/gradient/readiness.go
+?? evals/readiness-fixtures.json
+?? schemas/readiness-report.schema.json
+?? scripts/test-global-cli-smoke.sh
+?? scripts/test-progressive-init.sh
+?? scripts/test-readiness-report.sh
+

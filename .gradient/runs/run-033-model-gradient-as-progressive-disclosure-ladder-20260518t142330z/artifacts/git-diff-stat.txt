@@ -1,0 +1,9 @@
+ README.md                                          |  56 +++++++--
+ ...epo-init-as-tailor-quality-harness-synthesis.md |  99 ---------------
+ backlog.d/032-add-agent-readiness-report.md        |  99 ---------------
+ cmd/gradient/main.go                               | 136 ++++++++++-----------
+ docs/evals.md                                      |  32 +++++
+ docs/onboarding-playbook.md                        |  18 +++
+ schemas/harness-resolution.schema.json             |   4 +
+ 7 files changed, 163 insertions(+), 281 deletions(-)
+

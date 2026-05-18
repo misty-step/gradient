@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/032-add-agent-readiness-report.md",
+      "summary": "Add repository agent-readiness report"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-032-add-agent-readiness-report-20260518t142330z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-032-add-agent-readiness-report-20260518t142330z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-032-add-agent-readiness-report-20260518t142330z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-032-add-agent-readiness-report-20260518t142330z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-032-add-agent-readiness-report-20260518t142330z",
+  "created_at": "2026-05-18T14:23:30Z",
+  "id": "evidence-032-add-agent-readiness-report-20260518t142330z",
+  "policy_outcome_id": "policy-032-add-agent-readiness-report-20260518t142330z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "run_id": "run-032-add-agent-readiness-report-20260518t142330z",
+  "trace_refs": [],
+  "unverified_claims": [],
+  "work_item_id": "032-add-agent-readiness-report",
+  "workflow": "gradient-go"
+}

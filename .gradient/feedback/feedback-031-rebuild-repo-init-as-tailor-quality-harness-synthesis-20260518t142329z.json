@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T14:23:29Z",
+  "id": "feedback-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
+  "refs": [
+    ".gradient/evidence/evidence-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 031-rebuild-repo-init-as-tailor-quality-harness-synthesis",
+  "work_item_id": "031-rebuild-repo-init-as-tailor-quality-harness-synthesis"
+}

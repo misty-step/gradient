@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z/artifacts/git-status.txt",
+    ".gradient/runs/run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "ended_at": "2026-05-18T14:23:30Z",
+  "events": [
+    {
+      "at": "2026-05-18T14:23:30Z",
+      "summary": "Captured local supervised work.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T14:23:30Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T14:23:30Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T14:23:30Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "033-model-gradient-as-progressive-disclosure-ladder"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "items": [
+    {
+      "body": "Gradient docs define adoption levels from harness-only through full control plane.; `gradient init repo` defaults to the simplest useful level.; Users can explicitly enable Work, Fleet, Context, Policy, and Evidence sophistication as appetite increases.; Profiles describe what each level commits to the repo and what remains local or optional.; The README and onboarding playbook explain when Gradient is worth more than a simple Codex + AGENTS.md harness.",
+      "citation": "backlog.d/033-model-gradient-as-progressive-disclosure-ladder.md",
+      "freshness": "current-worktree",
+      "id": "context-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z-work",
+      "permission_label": "public-safe",
+      "source_uri": "backlog.d/033-model-gradient-as-progressive-disclosure-ladder.md",
+      "source_version": "git-worktree",
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citation": "docs/architecture.md",
+      "freshness": "current-worktree",
+      "id": "context-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z-architecture",
+      "permission_label": "public-safe",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 033-model-gradient-as-progressive-disclosure-ladder"
+}

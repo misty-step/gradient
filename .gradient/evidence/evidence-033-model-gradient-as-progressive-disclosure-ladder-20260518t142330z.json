@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/033-model-gradient-as-progressive-disclosure-ladder.md",
+      "summary": "Model Gradient as a progressive disclosure ladder"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "created_at": "2026-05-18T14:23:30Z",
+  "id": "evidence-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "policy_outcome_id": "policy-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "run_id": "run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "trace_refs": [],
+  "unverified_claims": [],
+  "work_item_id": "033-model-gradient-as-progressive-disclosure-ladder",
+  "workflow": "gradient-go"
+}

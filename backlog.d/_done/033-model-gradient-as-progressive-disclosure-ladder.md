@@ -1,31 +1,27 @@
 ---
-id: 033-model-gradient-as-progressive-disclosure-ladder
-title: Model Gradient as a progressive disclosure ladder
-status: ready
-lifecycle_stage: Intent
-owner: gradient-core
 acceptance:
-- Gradient docs define adoption levels from harness-only through full control
-  plane.
-- "`gradient init repo` defaults to the simplest useful level."
-- Users can explicitly enable Work, Fleet, Context, Policy, and Evidence
-  sophistication as appetite increases.
-- Profiles describe what each level commits to the repo and what remains local
-  or optional.
-- The README and onboarding playbook explain when Gradient is worth more than a
-  simple Codex + AGENTS.md harness.
+    - Gradient docs define adoption levels from harness-only through full control plane.
+    - '`gradient init repo` defaults to the simplest useful level.'
+    - Users can explicitly enable Work, Fleet, Context, Policy, and Evidence sophistication as appetite increases.
+    - Profiles describe what each level commits to the repo and what remains local or optional.
+    - The README and onboarding playbook explain when Gradient is worth more than a simple Codex + AGENTS.md harness.
 evidence_required:
-- docs diff
-- profile/schema diff if needed
-- validation output
+    - docs diff
+    - profile/schema diff if needed
+    - validation output
+id: 033-model-gradient-as-progressive-disclosure-ladder
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-- README.md
-- docs/onboarding-playbook.md
-- docs/architecture.md
-- docs/module-contracts.md
-- profiles/solo-frontier.yaml
-- profiles/org-engineering.yaml
-- profiles/enterprise.yaml
+    - README.md
+    - docs/onboarding-playbook.md
+    - docs/architecture.md
+    - docs/module-contracts.md
+    - profiles/solo-frontier.yaml
+    - profiles/org-engineering.yaml
+    - profiles/enterprise.yaml
+status: done
+title: Model Gradient as a progressive disclosure ladder
 ---
 
 # Model Gradient as a progressive disclosure ladder

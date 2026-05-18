@@ -1,0 +1,20 @@
+ M README.md
+ D backlog.d/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md
+ M cmd/gradient/main.go
+ M docs/evals.md
+ M docs/onboarding-playbook.md
+ M schemas/harness-resolution.schema.json
+?? .gradient/context/context-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json
+?? .gradient/evidence/evidence-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json
+?? .gradient/feedback/feedback-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json
+?? .gradient/policy/policy-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json
+?? .gradient/runs/run-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z/
+?? backlog.d/_done/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md
+?? cmd/gradient/init.go
+?? cmd/gradient/main_test.go
+?? cmd/gradient/readiness.go
+?? evals/readiness-fixtures.json
+?? schemas/readiness-report.schema.json
+?? scripts/test-progressive-init.sh
+?? scripts/test-readiness-report.sh
+

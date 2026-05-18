@@ -1,0 +1,7 @@
+ README.md                              |  56 +++++++++++---
+ cmd/gradient/main.go                   | 136 +++++++++++++++------------------
+ docs/evals.md                          |  32 ++++++++
+ docs/onboarding-playbook.md            |  18 +++++
+ schemas/harness-resolution.schema.json |   4 +
+ 5 files changed, 163 insertions(+), 83 deletions(-)
+

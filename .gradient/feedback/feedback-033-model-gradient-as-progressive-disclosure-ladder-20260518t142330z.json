@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T14:23:30Z",
+  "id": "feedback-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "refs": [
+    ".gradient/evidence/evidence-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 033-model-gradient-as-progressive-disclosure-ladder",
+  "work_item_id": "033-model-gradient-as-progressive-disclosure-ladder"
+}

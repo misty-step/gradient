@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T14:23:30Z",
+  "id": "feedback-032-add-agent-readiness-report-20260518t142330z",
+  "refs": [
+    ".gradient/evidence/evidence-032-add-agent-readiness-report-20260518t142330z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 032-add-agent-readiness-report",
+  "work_item_id": "032-add-agent-readiness-report"
+}

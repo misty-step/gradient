@@ -1,30 +1,26 @@
 ---
-id: 031-rebuild-repo-init-as-tailor-quality-harness-synthesis
-title: Rebuild repo init as Tailor-quality harness synthesis
-status: ready
-lifecycle_stage: Harness
-owner: gradient-core
 acceptance:
-- "`gradient init repo` distinguishes system setup from repository initialization."
-- Repository initialization inspects the target repo with bounded fanout before
-  writing harness artifacts.
-- The generated harness includes repo-specific persistent guidance, workflow
-  skills, bridge projections, and agent definitions grounded in repo evidence.
-- Init preserves existing harness topology and writes planned improvements as
-  work items instead of silently changing product code.
-- A synthetic fixture proves that the generated harness is repo-specific, not a
-  static copy of the Gradient default harness.
+    - '`gradient init repo` distinguishes system setup from repository initialization.'
+    - Repository initialization inspects the target repo with bounded fanout before writing harness artifacts.
+    - The generated harness includes repo-specific persistent guidance, workflow skills, bridge projections, and agent definitions grounded in repo evidence.
+    - Init preserves existing harness topology and writes planned improvements as work items instead of silently changing product code.
+    - A synthetic fixture proves that the generated harness is repo-specific, not a static copy of the Gradient default harness.
 evidence_required:
-- init transcript against a fixture repo
-- generated harness diff
-- validation output
-- eval output
+    - init transcript against a fixture repo
+    - generated harness diff
+    - validation output
+    - eval output
+id: 031-rebuild-repo-init-as-tailor-quality-harness-synthesis
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-- README.md
-- docs/harness-engineering.md
-- docs/onboarding-playbook.md
-- cmd/gradient/main.go
-- harness/default/manifest.json
+    - README.md
+    - docs/harness-engineering.md
+    - docs/onboarding-playbook.md
+    - cmd/gradient/main.go
+    - harness/default/manifest.json
+status: done
+title: Rebuild repo init as Tailor-quality harness synthesis
 ---
 
 # Rebuild repo init as Tailor-quality harness synthesis

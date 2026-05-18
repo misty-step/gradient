@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/034-fix-global-gradient-cli-compile-failure.md",
+      "summary": "Fix global Gradient CLI compile failure"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-034-fix-global-gradient-cli-compile-failure-20260518t142511z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-034-fix-global-gradient-cli-compile-failure-20260518t142511z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-034-fix-global-gradient-cli-compile-failure-20260518t142511z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-034-fix-global-gradient-cli-compile-failure-20260518t142511z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
+  "created_at": "2026-05-18T14:25:12Z",
+  "id": "evidence-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
+  "policy_outcome_id": "policy-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "run_id": "run-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
+  "trace_refs": [],
+  "unverified_claims": [],
+  "work_item_id": "034-fix-global-gradient-cli-compile-failure",
+  "workflow": "gradient-go"
+}

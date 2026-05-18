@@ -43,6 +43,8 @@ func main() {
 		err = cmdResolve()
 	case "eval":
 		err = cmdEval()
+	case "readiness":
+		err = cmdReadiness(args)
 	case "work":
 		err = cmdWork(args)
 	case "feedback":
@@ -103,6 +105,7 @@ commands:
   resolve                     derive .gradient/harness/resolution.json from gradient.yaml
   capture <backlog-item.md>    capture evidence for a backlog.d work item
   eval                        run Gradient structural evals
+  readiness [--route backlog] generate a repo readiness report and optional backlog remediation items
   close <backlog-item.md>      close work only after evidence and policy pass
   report [--latest|evidence]   print a human-readable Gradient evidence report
   work <subcommand>            list, show, claim, and transition backlog.d work
@@ -111,7 +114,10 @@ commands:
   fleet <subcommand>           start, inspect, complete, or abort local supervised runs
   trace <subcommand>           inspect local trace backends or attach trace refs to evidence
   status [--check]             report global install and harness discovery state
-  init [--profile name] <repo> seed a git repo with a tailored Gradient loop
+  init system                 install or refresh the machine-level Gradient hook
+  init repo [--profile name] [--level harness|work|evidence] [repo]
+                              seed a git repo with a tailored Gradient harness
+  init [--profile name] <repo> legacy alias for init repo --level evidence
   upgrade [--dry-run|--apply] <repo>
                               update managed Gradient assets in an initialized repo
   install-global               install the gradient command and user config
@@ -136,6 +142,17 @@ func writeJSON(path string, v any) error {
 		return err
 	}
 	return os.WriteFile(path, append(b, '\n'), 0o644)
+}
+
+func writeYAML(path string, v any) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	b, err := yaml.Marshal(v)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, b, 0o644)
 }
 
 func readYAML(path string, out any) error {
@@ -321,6 +338,8 @@ func cmdResolve() error {
 		"agent_bridges":     stringSlice(h["agent_bridges"]),
 		"providers":         stringSlice(h["providers"]),
 		"default_budget":    asString(h["default_budget"]),
+		"adoption_level":    asString(h["adoption_level"]),
+		"repo_scan":         asString(h["repo_scan"]),
 	}
 	if err := writeJSON(".gradient/harness/resolution.json", res); err != nil {
 		return err
@@ -434,13 +453,14 @@ func validateWork() error {
 
 func validateJSONArtifacts() error {
 	checks := map[string]string{
-		".gradient/context/*.json":  "context",
-		".gradient/evidence/*.json": "evidence",
-		".gradient/policy/*.json":   "policy",
-		".gradient/feedback/*.json": "feedback",
-		".gradient/runs/*/run.json": "fleet-run",
-		".gradient/harness/*.json":  "harness",
-		"evals/*.json":              "eval",
+		".gradient/context/*.json":   "context",
+		".gradient/evidence/*.json":  "evidence",
+		".gradient/policy/*.json":    "policy",
+		".gradient/feedback/*.json":  "feedback",
+		".gradient/runs/*/run.json":  "fleet-run",
+		".gradient/harness/*.json":   "harness",
+		".gradient/readiness/*.json": "readiness",
+		"evals/*.json":               "eval",
 	}
 	for pattern, label := range checks {
 		for _, path := range glob(pattern) {
@@ -521,13 +541,17 @@ func cmdEval() error {
 	if err := validatePublicSafe(); err != nil {
 		return err
 	}
-	for _, path := range []string{"evals/security-fixtures.json", "evals/trace-fixtures.json"} {
+	for _, path := range []string{"evals/security-fixtures.json", "evals/trace-fixtures.json", "evals/readiness-fixtures.json"} {
 		var v any
 		if err := readJSON(path, &v); err != nil {
 			return err
 		}
 	}
 	fmt.Println("PASS security red fixtures")
+	if err := evaluateReadinessFixtures("evals/readiness-fixtures.json"); err != nil {
+		return err
+	}
+	fmt.Println("PASS readiness low/high fixtures")
 	if len(glob(".gradient/evidence/*.json")) == 0 {
 		return errors.New("no evidence packets found")
 	}
@@ -560,7 +584,7 @@ func cmdEval() error {
 	} else if coreRoot == "" {
 		fmt.Println("SKIP core workspace regressions: " + coreReason)
 	} else {
-		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh"} {
+		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
 			path := filepath.Join(coreRoot, script)
 			out, err := exec.Command(path).CombinedOutput()
 			if err != nil {
@@ -1241,69 +1265,6 @@ func cmdConfig() error {
 	return nil
 }
 
-func cmdInit(args []string) error {
-	profile, target := "solo-frontier", ""
-	for i := 0; i < len(args); i++ {
-		if args[i] == "--profile" && i+1 < len(args) {
-			profile, i = args[i+1], i+1
-		} else {
-			target = args[i]
-		}
-	}
-	if target == "" {
-		return errors.New("usage: gradient init [--profile name] /path/to/repo")
-	}
-	out, err := exec.Command("git", "-C", target, "rev-parse", "--show-toplevel").Output()
-	if err != nil {
-		return fmt.Errorf("target must be a git repository: %s", target)
-	}
-	targetRoot := strings.TrimSpace(string(out))
-	fmt.Println("resolved git worktree root:", targetRoot)
-	dirs := []string{"backlog.d/_done", ".gradient/context", ".gradient/evidence", ".gradient/feedback", ".gradient/harness", ".gradient/policy", ".gradient/runs", "examples/golden-workflows", "scripts/lib"}
-	for _, d := range dirs {
-		_ = os.MkdirAll(filepath.Join(targetRoot, d), 0o755)
-	}
-	for _, d := range []string{"schemas", "profiles", "standards", "evals", ".agents/skills", ".agents/agents", ".claude/agents", ".claude/skills", ".codex/skills", ".pi/skills", "harness", "cmd"} {
-		if exists(d) {
-			if err := copyDirNew(d, filepath.Join(targetRoot, d)); err != nil {
-				return err
-			}
-		}
-	}
-	for _, f := range []string{"go.mod", "go.sum", "gradient.yaml", "gradient.yaml.example", "AGENTS.md", "bin/gradient"} {
-		if exists(f) {
-			dst := filepath.Join(targetRoot, f)
-			if filepath.Base(f) == "AGENTS.md" && exists(dst) {
-				dst = filepath.Join(targetRoot, "AGENTS.gradient.md")
-			}
-			if err := copyFileNew(f, dst, 0o755); err != nil {
-				return err
-			}
-		}
-	}
-	if err := copyDirOverwrite("scripts", filepath.Join(targetRoot, "scripts")); err != nil {
-		return err
-	}
-	gy := filepath.Join(targetRoot, "gradient.yaml")
-	if b, err := os.ReadFile(gy); err == nil {
-		name := slug(filepath.Base(targetRoot))
-		text := strings.ReplaceAll(string(b), "name: gradient-self", "name: "+name)
-		text = regexp.MustCompile(`(?m)^  profile: .+$`).ReplaceAllString(text, "  profile: "+profile)
-		_ = os.WriteFile(gy, []byte(text), 0o644)
-	}
-	_ = appendGitignore(targetRoot)
-	if len(glob(filepath.Join(targetRoot, "backlog.d/[0-9][0-9][0-9]-*.md"))) == 0 {
-		fm := anymap{"id": "001-gradient-onboarding", "title": "Adopt Gradient for this workspace", "status": "ready", "lifecycle_stage": "Intent", "acceptance": []string{"gradient validate passes in this repo.", "gradient work list shows this item."}, "evidence_required": []string{"gradient validate", "gradient work list --status all"}}
-		_ = writeDoc(filepath.Join(targetRoot, "backlog.d/001-gradient-onboarding.md"), fm, "## Notes\n\nInitial Gradient onboarding work item.\n")
-	}
-	cwd, _ := os.Getwd()
-	_ = os.Chdir(targetRoot)
-	err = cmdResolve()
-	_ = writeManagedManifest(root, targetRoot)
-	_ = os.Chdir(cwd)
-	return err
-}
-
 func copyFileNew(src, dst string, mode os.FileMode) error {
 	if exists(dst) {
 		fmt.Println("preserve existing " + dst)
@@ -1333,6 +1294,35 @@ func copyDirNew(src, dst string) error {
 		return nil
 	}
 	return copyDirOverwrite(src, dst)
+}
+
+func copyDirMergeNew(src, dst string) error {
+	return filepath.WalkDir(src, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		relp, _ := filepath.Rel(src, path)
+		target := filepath.Join(dst, relp)
+		if d.IsDir() {
+			return os.MkdirAll(target, 0o755)
+		}
+		if exists(target) {
+			fmt.Println("preserve existing " + target)
+			return nil
+		}
+		if d.Type()&os.ModeSymlink != 0 {
+			link, err := os.Readlink(path)
+			if err != nil {
+				return err
+			}
+			if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+				return err
+			}
+			return os.Symlink(link, target)
+		}
+		info, _ := d.Info()
+		return copyFileForce(path, target, info.Mode())
+	})
 }
 
 func copyDirOverwrite(src, dst string) error {

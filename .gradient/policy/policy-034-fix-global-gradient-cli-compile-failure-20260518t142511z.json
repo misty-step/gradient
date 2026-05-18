@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "checks": [
+    {
+      "name": "gradient validate",
+      "status": "pass",
+      "summary": "Go-backed validation gate."
+    }
+  ],
+  "created_at": "2026-05-18T14:25:12Z",
+  "evidence_packet_id": "evidence-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
+  "evidence_verdict": "sufficient",
+  "id": "policy-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
+  "reviewer": "gradient-go",
+  "risks": [],
+  "verdict": "pass",
+  "work_item_id": "034-fix-global-gradient-cli-compile-failure"
+}

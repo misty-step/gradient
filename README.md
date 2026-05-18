@@ -57,6 +57,7 @@ Gradient can be used for a local solo workflow backed by `backlog.d` and
 
 ```sh
 ./scripts/gradient.sh validate
+./scripts/gradient.sh readiness
 ./scripts/gradient.sh capture backlog.d/<work-item>.md
 ./scripts/gradient.sh eval
 ./scripts/gradient.sh close backlog.d/<work-item>.md
@@ -80,20 +81,55 @@ The loop records a local supervised run, cited context bundle, evidence packet,
 policy verdict, and feedback item. Closing a work item is refused unless linked
 evidence exists, policy passes, and the validation gate passes.
 
-To seed another git repository with the solo loop:
+`gradient readiness --route backlog` produces a public-safe readiness report for
+the current repository and can route remediation work into `backlog.d/` without
+directly modifying product code.
+
+To start another git repository with the smallest useful Gradient harness:
 
 ```sh
-./scripts/gradient.sh init --profile solo-frontier /path/to/repo
+gradient init repo --profile solo-frontier /path/to/repo
 ```
 
-The initializer preserves existing files, adds the Gradient schemas/scripts and
-native harness bridges when absent, tailors `gradient.yaml` to the target repo
-name/profile, and creates a starter `backlog.d` item for the first local
-capture. Generated harness and profile files are meant to be committed so every
-contributor's agent sees the same contract. Local-only bindings stay limited to
-private source config, demo output, and other ignored deployment-specific
-artifacts. Spellbook is optional: teams can select it or another primitive
-library explicitly when it satisfies the Gradient HARNESS contract.
+That default is intentionally harness-only. It inspects the repository, writes
+`.gradient/init/repo-scan.json`, preserves existing `AGENTS.md` by writing
+`AGENTS.gradient.md` when needed, commits the native harness projections, and
+records `harness.adoption_level: harness` in `gradient.yaml`. Use this when the
+team mostly needs Codex/Claude plus consistent repo guidance.
+
+To seed the fuller solo loop with `backlog.d`, evidence capture, eval fixtures,
+and close rules:
+
+```sh
+gradient init repo --profile solo-frontier --level evidence /path/to/repo
+```
+
+The legacy command `gradient init --profile solo-frontier /path/to/repo` remains
+an alias for the evidence-level solo loop. Generated harness and profile files
+are meant to be committed so every contributor's agent sees the same contract.
+Local-only bindings stay limited to private source config, demo output, and
+other ignored deployment-specific artifacts. Spellbook is optional: teams can
+select it or another primitive library explicitly when it satisfies the Gradient
+HARNESS contract.
+
+## Adoption Ladder
+
+Gradient uses progressive disclosure so it can be useful before it becomes a
+control plane:
+
+- **Harness**: committed `AGENTS` guidance, `.agents` skills/agents, bridges,
+  `gradient.yaml`, harness resolution, and repo scan.
+- **Work**: adds `backlog.d` work records and acceptance criteria.
+- **Evidence**: adds capture, eval fixtures, policy outcomes, and close rules.
+- **Policy**: adds readiness, eval gates, feedback routing, and standards.
+- **Context/Fleet**: adds richer context sources, trace references, and managed
+  local or hosted agent runs.
+- **Org Control Plane**: adds profile repositories, policy packs, adapters,
+  dashboards, and rollout governance.
+
+The practical rule: start at Harness unless the repo already needs durable work
+records or review evidence. Ratchet upward when the next module removes more
+coordination cost than it adds.
 
 To update an already initialized repository from the current Gradient checkout:
 

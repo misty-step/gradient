@@ -10,6 +10,24 @@ Leapfrog the tooling. Stair-step the autonomy.
 The user should begin with strong current defaults, not a pile of setup
 instructions. Autonomy should increase only when review evidence supports it.
 
+## Progressive Disclosure
+
+Gradient should be useful at the first rung and explicit about every rung after
+that:
+
+| Level | Use When | Committed Surface |
+|---|---|---|
+| Harness | The team needs a shared agent harness before process machinery. | `gradient.yaml`, `.agents`, runtime bridges, repo scan, `AGENTS.md` or `AGENTS.gradient.md`. |
+| Work | The team needs durable task records and acceptance criteria. | Harness plus `backlog.d`. |
+| Evidence | Reviewers need reproducible proof before closing work. | Work plus `.gradient` evidence, policy outcomes, eval fixtures, and close rules. |
+| Policy | The team needs standards and readiness gates. | Evidence plus readiness reports, feedback routing, standards, and eval policy. |
+| Context/Fleet | The team is ready for richer context and supervised multi-run execution. | Policy plus context sources, trace references, fleet runs, and adapters. |
+| Org Control Plane | Multiple teams need the same contracts with local variation. | Profile repositories, policy packs, standards manifests, and governed adapter configuration. |
+
+The default repository init is Harness. The legacy solo loop and explicit
+`--level evidence` init remain available for operators who already want the
+full local Work/Evidence/Policy loop.
+
 ## Internal Team V1
 
 Audience: a small engineering-heavy team adopting a shared AI operating

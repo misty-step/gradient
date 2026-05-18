@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/031-rebuild-repo-init-as-tailor-quality-harness-synthesis.md",
+      "summary": "Rebuild repo init as Tailor-quality harness synthesis"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
+  "created_at": "2026-05-18T14:23:29Z",
+  "id": "evidence-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
+  "policy_outcome_id": "policy-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "run_id": "run-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
+  "trace_refs": [],
+  "unverified_claims": [],
+  "work_item_id": "031-rebuild-repo-init-as-tailor-quality-harness-synthesis",
+  "workflow": "gradient-go"
+}

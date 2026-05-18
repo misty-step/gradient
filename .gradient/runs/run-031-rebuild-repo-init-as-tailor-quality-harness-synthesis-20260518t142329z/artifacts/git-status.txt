@@ -1,0 +1,13 @@
+ M README.md
+ M cmd/gradient/main.go
+ M docs/evals.md
+ M docs/onboarding-playbook.md
+ M schemas/harness-resolution.schema.json
+?? cmd/gradient/init.go
+?? cmd/gradient/main_test.go
+?? cmd/gradient/readiness.go
+?? evals/readiness-fixtures.json
+?? schemas/readiness-report.schema.json
+?? scripts/test-progressive-init.sh
+?? scripts/test-readiness-report.sh
+

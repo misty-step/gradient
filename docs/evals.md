@@ -53,6 +53,38 @@ Run before and after changes to:
 The suite should answer: did this change improve the workflow, degrade it, or
 only move cost/risk elsewhere?
 
+### Repository Readiness Rubric
+
+`gradient readiness` scores repository readiness across:
+
+- setup automation;
+- tests and quality gates;
+- CI and automation;
+- documentation;
+- harness quality;
+- work tracking;
+- observability and debugging;
+- modularity and interface clarity;
+- security hygiene;
+- evidence workflow.
+
+Scoring model:
+
+- each category scores 0-10;
+- required basics carry 70% of each category score;
+- optional maturity improvements carry 30%;
+- overall readiness is the average category score mapped to 0-100.
+
+Readiness tiers:
+
+- `low` (<50);
+- `functional` (50-69);
+- `strong` (70-84);
+- `high` (85-100).
+
+`evals/readiness-fixtures.json` must include at least one low-readiness and one
+high-readiness synthetic case.
+
 ### Context Retrieval Benchmarks
 
 Use known questions with known supporting sources.

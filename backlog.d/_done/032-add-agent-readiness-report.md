@@ -1,31 +1,26 @@
 ---
-id: 032-add-agent-readiness-report
-title: Add repository agent-readiness report
-status: ready
-lifecycle_stage: Policy/Eval
-owner: gradient-core
 acceptance:
-- Gradient can produce a public-safe readiness report for an initialized repo.
-- The report grades agent-readiness across tests, CI, setup automation,
-  observability, documentation, modularity, harness quality, security, and
-  evidence workflow.
-- The report explains concrete remediation items and routes them to `backlog.d`
-  without changing product code.
-- The scoring model cites its rubric and distinguishes required basics from
-  optional maturity improvements.
-- Validation/eval fixtures cover at least one low-readiness and one
-  high-readiness synthetic repo.
+    - Gradient can produce a public-safe readiness report for an initialized repo.
+    - The report grades agent-readiness across tests, CI, setup automation, observability, documentation, modularity, harness quality, security, and evidence workflow.
+    - The report explains concrete remediation items and routes them to `backlog.d` without changing product code.
+    - The scoring model cites its rubric and distinguishes required basics from optional maturity improvements.
+    - Validation/eval fixtures cover at least one low-readiness and one high-readiness synthetic repo.
 evidence_required:
-- readiness report fixture
-- generated remediation backlog items
-- validation output
-- eval output
+    - readiness report fixture
+    - generated remediation backlog items
+    - validation output
+    - eval output
+id: 032-add-agent-readiness-report
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-- docs/harness-engineering.md
-- docs/evals.md
-- docs/onboarding-playbook.md
-- schemas/work-item.schema.json
-- cmd/gradient/main.go
+    - docs/harness-engineering.md
+    - docs/evals.md
+    - docs/onboarding-playbook.md
+    - schemas/work-item.schema.json
+    - cmd/gradient/main.go
+status: done
+title: Add repository agent-readiness report
 ---
 
 # Add repository agent-readiness report
