@@ -85,7 +85,7 @@ Owns:
 
 - model/provider defaults;
 - harness runtime choices;
-- skill and prompt bundles;
+- skill, agent, and prompt bundles;
 - tool access;
 - budgets;
 - compatibility and validation rules.
@@ -105,10 +105,15 @@ type HarnessContract = {
   runtime: string
   models: ModelPolicy[]
   skills: SkillRef[]
+  agents: AgentId[]
   tools: ToolPolicy[]
   budgets: BudgetPolicy
   constraints: Constraint[]
 }
+```
+
+```ts
+type AgentId = string
 ```
 
 Gradient distinguishes a **Harness Library** from a **Harness Resolution**:
@@ -117,6 +122,14 @@ Gradient distinguishes a **Harness Library** from a **Harness Resolution**:
   snippets, model defaults, and runtime guidance.
 - Harness Resolution: the repo-local operating contract generated from a profile
   and used by agents during work.
+
+Agents are first-class Harness primitives when their IDs are named in a profile
+or resolution. The ID resolves to a native agent definition file, and that file
+owns runtime-specific role, instruction, tool, and model metadata. This keeps
+the resolution small while still validating that named agents have canonical
+sources and bridge projections. One-off research lanes and review lenses should
+remain skill-owned prompts or ad hoc subagent invocations unless reuse proves
+they need a stable name.
 
 The default library is Gradient native:
 

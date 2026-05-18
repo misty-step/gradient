@@ -1,27 +1,26 @@
 # AGENTS
 
-Gradient is the public-safe product boundary for governed AI-assisted work.
-This repo currently contains docs, YAML profiles, JSON Schema, synthetic
-examples/evals, repo-local harness assets, and a small CLI-backed solo loop.
+Gradient is the local control plane for governed AI-assisted work. This repo is
+the public Gradient product scaffold and dogfood workspace.
 
-## Stack & Boundaries
+## Core Contract
 
 Gradient defines five swappable modules:
 
-- **Harness**: models, providers, tools, skills, prompts, runtime defaults.
+- **Harness**: models, providers, tools, skills, agents, prompts, runtime defaults.
 - **Work**: task sources, work graphs, leases, acceptance criteria.
-- **Fleet**: agent execution, runs, status, artifacts, retries.
-- **Policy**: approvals, evidence, evals, telemetry, feedback, rollout gates.
-- **Context**: typed memory, retrieval, provenance, freshness, permissions,
+- **Fleet**: run ledger, agent execution, artifacts, retries, orchestration.
+- **Policy**: approvals, evidence requirements, evals, telemetry, feedback.
+- **Context**: context packets, typed memory, provenance, freshness, permissions,
   citations.
 
-The architecture invariant is:
+Lifecycle invariant:
 
 ```text
 Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback
 ```
 
-Every feature should name which part of that lifecycle it strengthens.
+Every feature should name the lifecycle stage it strengthens.
 
 ## Public-Safe Boundary
 
@@ -35,6 +34,10 @@ customer systems, secrets, or raw telemetry from real client runs.
 
 Deployment-specific details belong in private profile repositories or ignored
 local files such as `.gradient/sources.local.yaml`.
+
+Consumer repositories should receive their own profile and policy guidance.
+Do not copy this repo's public-safe product boundary into generated harnesses
+unless the selected policy pack requires it.
 
 ## Ground Truth
 
@@ -54,15 +57,6 @@ When these conflict, accepted decisions and explicit schemas beat exploratory
 docs. Do not silently change lifecycle semantics without updating
 `docs/decision-log.md`.
 
-## Gate Contract
-
-The load-bearing ship gate is `./scripts/validate.sh`, plus reviewer judgment
-for lifecycle semantics in `docs/architecture.md` and `docs/module-contracts.md`
-when docs change.
-
-Do not claim tests, CI, deployment, or runtime verification exists unless the
-exact command or artifact was actually exercised.
-
 ## Invariants
 
 - Base branch is `master`.
@@ -74,67 +68,19 @@ exact command or artifact was actually exercised.
   module adapters.
 - Telemetry and evidence must share run IDs across the lifecycle.
 - Do not hard-code private local paths in committed files.
-- Any future implementation should strengthen one lifecycle stage without
-  collapsing the module boundary into a pass-through wrapper.
+- Any future implementation should deepen one lifecycle stage without collapsing
+  the module boundary into a pass-through wrapper.
 
-## Harness Index
+## Gate Contract
 
-Shared skill root: `.agents/skills/`.
-Shared agent root: `.agents/agents/`.
+The load-bearing ship gate is `./scripts/validate.sh`, plus reviewer judgment
+for lifecycle semantics in `docs/architecture.md` and `docs/module-contracts.md`
+when docs change.
 
-Harness bridges:
+Do not claim tests, CI, deployment, or runtime verification exists unless the
+exact command or artifact was actually exercised.
 
-- `.claude/skills/`
-- `.codex/skills/`
-- `.pi/skills/`
-
-Agent bridge:
-
-- `.claude/agents/`
-
-Native manifest: `harness/default/manifest.json`.
-
-| Skill | What It Does Here |
-|---|---|
-| `/research` | Grounds Gradient product, architecture, model/provider, and reference-system questions in public-safe sources. |
-| `/groom` | Turns ideas and debt into lifecycle-scoped, public-safe work. |
-| `/shape` | Writes buildable context packets for docs, schemas, profiles, adapters, policy, context, and harness work. |
-| `/implement` | Makes scoped docs/YAML/JSON Schema/synthetic fixture/harness changes without inventing app commands. |
-| `/qa` | Verifies the changed artifact itself: public-safe, lifecycle-consistent, schema-valid when possible. |
-| `/demo` | Produces evidence artifacts for docs/schema/profile changes: transcripts, fixtures, or walkthroughs. |
-| `/code-review` | Reviews for leaks, module-boundary drift, profile-fork semantics, and missing evidence. |
-| `/refactor` | Simplifies touched docs/schema/profile/harness surfaces without changing semantics. |
-| `/ci` | Runs or reports the current manual gate; names missing automation as debt. |
-| `/diagnose` | Finds contradictions across docs, schemas, profiles, harness, and validation assumptions. |
-| `/monitor` | Watches for contract drift, public-safe regressions, profile/schema mismatch, and validation debt. |
-| `/deliver` | Takes one shaped Gradient task to merge-ready evidence, then stops. |
-| `/settle` | Polishes a branch through review, gate, QA, and simplification; does not merge. |
-| `/ship` | Final-mile merge workflow for `master`; preserves work references and invokes reflection. |
-| `/yeet` | Groups local changes into coherent public-safe commits. |
-| `/flywheel` | Runs repeated Gradient improvement cycles while `/ship` owns closure and reflection. |
-| `/harness` | Maintains repo-local skills, agents, settings, markers, and gate alignment. |
-| `/agent-readiness` | Assesses readiness for governed agent work across docs, schemas, profiles, evidence, and harness. |
-| `/gradient-contracts` | Repo-specific workflow for changing module contracts, schemas, profiles, and evidence artifacts. |
-| `/office-hours` | Universal ideation interrogation before shaping fuzzy ideas. |
-| `/ceo-review` | Universal premise and alternatives audit for plans/specs. |
-| `/reflect` | Universal retrospective and harness learning loop. |
-| `/karpathy-guidelines` | Universal assumptions, simplicity, surgical scope, and verification guidance. |
-| `/model-research` | Universal current-model research and selection workflow. |
-
-## Agents
-
-| Agent | Use |
-|---|---|
-| `planner` | Decompose Gradient work into executable context packets. |
-| `builder` | Implement shaped specs with tests/evidence where applicable. |
-| `critic` | Review builder output against correctness, depth, simplicity, and craft. |
-| `ousterhout` | Evaluate module depth and information hiding. |
-| `carmack` | Check shippability and remove speculative scope. |
-| `beck` | Enforce small-step TDD and simple design. |
-| `cooper` | Review test boundaries and reject internal mocks when code is added. |
-| `grug` | Hunt unnecessary complexity. |
-
-## Solo MVP Commands
+## Local Commands
 
 Use these for local work:
 
@@ -149,22 +95,5 @@ Use these for local work:
 ./scripts/gradient.sh install-global
 ```
 
-The capture command writes Fleet, Context, Evidence, Policy, and Feedback
-artifacts under `.gradient/`. The close command moves work into
-`backlog.d/_done/` only after linked evidence and policy pass.
-The init command seeds another git repository with a profile-selected solo loop
-while preserving existing files.
-The resolve command derives `.gradient/harness/resolution.json` from
-`gradient.yaml`; validation fails if the resolution is stale.
-Gradient's repo-specific initialized harness is shared project infrastructure:
-`.agents/`, `.claude/`, `.codex/`, `.pi/`, `harness/`, `gradient.yaml`, and
-`.gradient/harness/` should be committed when they are generated or changed.
-Only private bindings, demos, local traces, and deployment-specific sources
-belong in ignored local files.
-After global install, use `gradient resolve`, `gradient validate`,
-`gradient capture`, `gradient eval`, and `gradient close` inside any initialized
-repo. `gradient init`, `gradient install-global`, and `gradient config` are
-served from the core Gradient checkout.
-The global install also writes `~/.gradient/AGENTS.md` and managed snippets into
-global Claude, Codex, OpenCode, and Pi harness guidance so agents can rediscover
-Gradient in future sessions.
+Harness inventory lives in `harness/default/manifest.json` and
+`docs/harness-engineering.md`, not in this always-loaded file.

@@ -1,0 +1,12 @@
+ M .gradient/harness/resolution.json
+ M AGENTS.md
+ M cmd/gradient/init.go
+ M cmd/gradient/main.go
+ M docs/harness-engineering.md
+ M docs/module-contracts.md
+ M gradient.yaml
+ M harness/default/manifest.json
+ M schemas/gradient.schema.json
+ M schemas/harness-resolution.schema.json
+?? backlog.d/041-simplify-harness-primitive-inventory.md
+

@@ -1,26 +1,26 @@
 ---
-id: 035-tighten-harness-contract-and-agents-guidance
-title: Tighten HARNESS contract and repo guidance boundaries
-status: ready
-lifecycle_stage: Intent
-owner: gradient-core
 acceptance:
-  - Harness contracts explicitly decide whether agents/subagents are first-class resolved primitives or skill-internal execution strategy.
-  - AGENTS.md is reduced to durable repo truth, authority order, invariants, and gate commands.
-  - Skill and agent inventories move out of always-loaded guidance into manifest-backed docs or generated harness inventory.
-  - The default harness defines when to use fixed named agents, ad hoc subagents, skills, hooks, MCPs, and persistent guidance.
-  - Harness docs explain which public-safe constraints are Gradient-repo-specific and which are profile/policy concerns for consumer repositories.
+    - Harness contracts explicitly decide whether agents/subagents are first-class resolved primitives or skill-internal execution strategy.
+    - AGENTS.md is reduced to durable repo truth, authority order, invariants, and gate commands.
+    - Skill and agent inventories move out of always-loaded guidance into manifest-backed docs or generated harness inventory.
+    - The default harness defines when to use fixed named agents, ad hoc subagents, skills, hooks, MCPs, and persistent guidance.
+    - Harness docs explain which public-safe constraints are Gradient-repo-specific and which are profile/policy concerns for consumer repositories.
 evidence_required:
-  - docs diff
-  - schema or manifest diff if agents remain first-class
-  - harness inventory validation output
-  - reviewer note on fixed agents versus skill-owned reviewer recipes
+    - docs diff
+    - schema or manifest diff if agents remain first-class
+    - harness inventory validation output
+    - reviewer note on fixed agents versus skill-owned reviewer recipes
+id: 035-tighten-harness-contract-and-agents-guidance
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-  - AGENTS.md
-  - docs/harness-engineering.md
-  - docs/module-contracts.md
-  - harness/default/manifest.json
-  - schemas/harness-resolution.schema.json
+    - AGENTS.md
+    - docs/harness-engineering.md
+    - docs/module-contracts.md
+    - harness/default/manifest.json
+    - schemas/harness-resolution.schema.json
+status: done
+title: Tighten HARNESS contract and repo guidance boundaries
 ---
 
 # Tighten HARNESS contract and repo guidance boundaries

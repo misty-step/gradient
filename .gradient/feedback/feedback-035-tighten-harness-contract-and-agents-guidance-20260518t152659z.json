@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T15:27:00Z",
+  "id": "feedback-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "refs": [
+    ".gradient/evidence/evidence-035-tighten-harness-contract-and-agents-guidance-20260518t152659z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 035-tighten-harness-contract-and-agents-guidance",
+  "work_item_id": "035-tighten-harness-contract-and-agents-guidance"
+}

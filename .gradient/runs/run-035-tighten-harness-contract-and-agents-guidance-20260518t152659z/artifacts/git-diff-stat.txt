@@ -1,0 +1,12 @@
+ .gradient/harness/resolution.json      |  20 +++++-
+ AGENTS.md                              | 127 ++++++++-------------------------
+ cmd/gradient/init.go                   |  35 ++++++++-
+ cmd/gradient/main.go                   |  73 ++++++++++++++++++-
+ docs/harness-engineering.md            |  45 +++++++++---
+ docs/module-contracts.md               |  15 +++-
+ gradient.yaml                          |   9 +++
+ harness/default/manifest.json          |  13 +++-
+ schemas/gradient.schema.json           |   2 +
+ schemas/harness-resolution.schema.json |  17 +++++
+ 10 files changed, 240 insertions(+), 116 deletions(-)
+

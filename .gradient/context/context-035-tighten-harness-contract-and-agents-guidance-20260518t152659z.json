@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "items": [
+    {
+      "body": "Harness contracts explicitly decide whether agents/subagents are first-class resolved primitives or skill-internal execution strategy.; AGENTS.md is reduced to durable repo truth, authority order, invariants, and gate commands.; Skill and agent inventories move out of always-loaded guidance into manifest-backed docs or generated harness inventory.; The default harness defines when to use fixed named agents, ad hoc subagents, skills, hooks, MCPs, and persistent guidance.; Harness docs explain which public-safe constraints are Gradient-repo-specific and which are profile/policy concerns for consumer repositories.",
+      "citation": "backlog.d/035-tighten-harness-contract-and-agents-guidance.md",
+      "freshness": "current-worktree",
+      "id": "context-035-tighten-harness-contract-and-agents-guidance-20260518t152659z-work",
+      "permission_label": "public-safe",
+      "source_uri": "backlog.d/035-tighten-harness-contract-and-agents-guidance.md",
+      "source_version": "git-worktree",
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citation": "docs/architecture.md",
+      "freshness": "current-worktree",
+      "id": "context-035-tighten-harness-contract-and-agents-guidance-20260518t152659z-architecture",
+      "permission_label": "public-safe",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 035-tighten-harness-contract-and-agents-guidance"
+}

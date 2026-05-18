@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/035-tighten-harness-contract-and-agents-guidance.md",
+      "summary": "Tighten HARNESS contract and repo guidance boundaries"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-035-tighten-harness-contract-and-agents-guidance-20260518t152659z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-035-tighten-harness-contract-and-agents-guidance-20260518t152659z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-035-tighten-harness-contract-and-agents-guidance-20260518t152659z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-035-tighten-harness-contract-and-agents-guidance-20260518t152659z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "created_at": "2026-05-18T15:27:00Z",
+  "id": "evidence-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "policy_outcome_id": "policy-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "run_id": "run-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "trace_refs": [],
+  "unverified_claims": [],
+  "work_item_id": "035-tighten-harness-contract-and-agents-guidance",
+  "workflow": "gradient-go"
+}

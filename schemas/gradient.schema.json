@@ -88,6 +88,8 @@
         "allowed_providers": { "type": "array", "items": { "type": "string" } },
         "default_model": { "type": "string" },
         "skills": { "type": "array", "items": { "type": "string" } },
+        "optional_skills": { "type": "array", "items": { "type": "string" } },
+        "local_skills": { "type": "array", "items": { "type": "string" } },
         "required_skills": { "type": "array", "items": { "type": "string" } },
         "agents": { "type": "array", "items": { "type": "string" } },
         "agent_root": { "type": "string" },

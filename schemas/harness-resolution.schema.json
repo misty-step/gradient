@@ -8,6 +8,7 @@
   "properties": {
     "id": { "type": "string", "minLength": 1 },
     "profile": { "type": "string", "minLength": 1 },
+    "implementation": { "type": "string", "minLength": 1 },
     "primitive_library": {
       "type": "object",
       "required": ["name", "type"],
@@ -27,6 +28,16 @@
       "items": { "type": "string", "minLength": 1 },
       "uniqueItems": true
     },
+    "optional_skills": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "local_skills": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
     "agents": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 },
@@ -38,6 +49,12 @@
       "items": { "type": "string", "minLength": 1 },
       "uniqueItems": true
     },
+    "providers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "default_budget": { "type": "string", "minLength": 1 },
     "adoption_level": {
       "enum": ["", "harness", "work", "evidence", "policy", "context-fleet", "org-control-plane"]
     },

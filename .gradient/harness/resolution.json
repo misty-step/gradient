@@ -2,7 +2,8 @@
   "$schema": "../../schemas/harness-resolution.schema.json",
   "adoption_level": "",
   "agent_bridges": [
-    ".claude/agents"
+    ".claude/agents",
+    ".codex/agents"
   ],
   "agent_root": ".agents/agents",
   "agents": [
@@ -23,6 +24,23 @@
   "default_budget": "conservative",
   "id": "gradient-self-solo-frontier",
   "implementation": "gradient-native",
+  "local_skills": [
+    "remotion-best-practices"
+  ],
+  "optional_skills": [
+    "ceo-review",
+    "karpathy-guidelines",
+    "model-research",
+    "office-hours",
+    "reflect"
+  ],
+  "primitive_library": {
+    "name": "gradient-default",
+    "path": ".agents/skills",
+    "role": "bundled Gradient native primitive library for skills, agents, and harness defaults",
+    "type": "bundled",
+    "version": "0.1.0"
+  },
   "profile": "solo-frontier",
   "providers": [
     "openai",

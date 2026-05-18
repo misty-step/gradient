@@ -330,9 +330,12 @@ func cmdResolve() error {
 		"id":                fmt.Sprintf("%s-%s", slug(asString(profile["name"])), slug(asString(h["profile"]))),
 		"profile":           asString(h["profile"]),
 		"implementation":    asString(h["implementation"]),
+		"primitive_library": h["primitive_library"],
 		"shared_skill_root": shared,
 		"bridges":           stringSlice(h["bridges"]),
 		"skills":            stringSlice(h["skills"]),
+		"optional_skills":   stringSlice(h["optional_skills"]),
+		"local_skills":      stringSlice(h["local_skills"]),
 		"agents":            stringSlice(h["agents"]),
 		"agent_root":        agentRoot,
 		"agent_bridges":     stringSlice(h["agent_bridges"]),
@@ -490,6 +493,52 @@ func validateHarness() error {
 			}
 		}
 	}
+	sourceSkills := map[string]bool{}
+	bridgeSkills := map[string]bool{}
+	for _, skill := range stringSlice(res["skills"]) {
+		sourceSkills[skill] = true
+		bridgeSkills[skill] = true
+	}
+	for _, skill := range stringSlice(res["optional_skills"]) {
+		sourceSkills[skill] = true
+		bridgeSkills[skill] = true
+		if !exists(filepath.Join(shared, skill, "SKILL.md")) {
+			return fmt.Errorf("optional skill missing SKILL.md: %s", skill)
+		}
+	}
+	for _, skill := range stringSlice(res["local_skills"]) {
+		sourceSkills[skill] = true
+		if !exists(filepath.Join(shared, skill, "SKILL.md")) {
+			return fmt.Errorf("local skill missing SKILL.md: %s", skill)
+		}
+	}
+	sharedEntries, err := os.ReadDir(shared)
+	if err != nil {
+		return err
+	}
+	for _, entry := range sharedEntries {
+		if !entry.IsDir() || strings.HasPrefix(entry.Name(), ".") {
+			continue
+		}
+		if exists(filepath.Join(shared, entry.Name(), "SKILL.md")) && !sourceSkills[entry.Name()] {
+			return fmt.Errorf("shared skill root has unmanaged entry %s/%s", shared, entry.Name())
+		}
+	}
+	for _, bridge := range stringSlice(res["bridges"]) {
+		entries, err := os.ReadDir(bridge)
+		if err != nil {
+			return err
+		}
+		for _, entry := range entries {
+			name := entry.Name()
+			if strings.HasPrefix(name, ".") {
+				continue
+			}
+			if !bridgeSkills[name] {
+				return fmt.Errorf("skill bridge has unmanaged entry %s/%s", bridge, name)
+			}
+		}
+	}
 	agentRoot := asString(res["agent_root"])
 	if agentRoot == "" {
 		agentRoot = ".agents/agents"
@@ -500,8 +549,28 @@ func validateHarness() error {
 			return fmt.Errorf("resolved agent missing native definition: %s", name)
 		}
 		for _, bridge := range stringSlice(res["agent_bridges"]) {
-			if !exists(filepath.Join(bridge, name)) {
+			if !exists(filepath.Join(bridge, name)) && !exists(filepath.Join(bridge, agent+".toml")) {
 				return fmt.Errorf("agent bridge missing: %s/%s", bridge, name)
+			}
+		}
+	}
+	allowedAgents := map[string]bool{}
+	for _, agent := range stringSlice(res["agents"]) {
+		allowedAgents[agent+".md"] = true
+		allowedAgents[agent+".toml"] = true
+	}
+	for _, bridge := range stringSlice(res["agent_bridges"]) {
+		entries, err := os.ReadDir(bridge)
+		if err != nil {
+			return err
+		}
+		for _, entry := range entries {
+			name := entry.Name()
+			if strings.HasPrefix(name, ".") || strings.HasSuffix(name, ".spellbook") {
+				continue
+			}
+			if !allowedAgents[name] {
+				return fmt.Errorf("agent bridge has unmanaged entry %s/%s", bridge, name)
 			}
 		}
 	}
@@ -1424,7 +1493,7 @@ func cmdUpgrade(args []string) error {
 
 func managedFiles() []string {
 	files := []string{"go.mod", "go.sum", "gradient.yaml.example", "bin/gradient"}
-	for _, rootDir := range []string{"schemas", "profiles", "standards", "evals", "scripts", "cmd", ".agents/skills", ".agents/agents", ".claude/agents", "harness"} {
+	for _, rootDir := range []string{"schemas", "profiles", "standards", "evals", "scripts", "cmd", ".agents/skills", ".agents/agents", ".claude/agents", ".codex/agents", "harness"} {
 		filepath.WalkDir(rootDir, func(path string, d os.DirEntry, err error) error {
 			if err == nil && !d.IsDir() {
 				files = append(files, path)

@@ -15,9 +15,11 @@ coding tools:
    projected into harness-specific skill directories.
 3. **Subagents for isolated judgment contexts.** Claude Code subagents run in
    separate context windows with focused prompts and tool permissions. Gradient
-   keeps recurring design, implementation, and review roles as named agents so
-   broad exploration and adversarial critique do not pollute the lead agent's
-   context.
+   keeps recurring planning, building, and review roles as named agents. Skills
+   should summon ad hoc reviewers for one-off lenses instead of expanding the
+   default agent set indefinitely.
+4. **Hooks for hard guardrails.** If a rule must happen the same way every time,
+   encode it as a hook, script, schema, or gate before relying on prose.
 
 Sources:
 
@@ -34,9 +36,11 @@ Sources:
 
 | Harness Layer | Gradient Default | Belongs Here | Does Not Belong Here |
 |---|---|---|---|
-| Persistent guidance | `AGENTS.md`, `docs/gradient-machine-brief.md` | Public-safe boundaries, module vocabulary, source-of-truth order, gate commands, cold-start commands | Long procedures, role prompts, private deployment details |
+| Persistent guidance | `AGENTS.md`, `docs/gradient-machine-brief.md` | Repo invariants, module vocabulary, source-of-truth order, gate commands, cold-start commands | Long procedures, skill inventories, role prompts, private deployment details |
 | Skills | `.agents/skills/*/SKILL.md` | Repeatable SDLC workflows, checks, receipts, scripts, examples | Facts that must be read every session; agent personalities |
-| Agents | `.agents/agents/*.md` | Planner, builder, critic, and philosophy-bench roles with focused tool boundaries | One-off tasks, mechanical transformations, broad repo policy |
+| Agents | `.agents/agents/*.md` | Stable recurring roles with isolated context and focused tool boundaries | One-off tasks, mechanical transformations, broad repo policy |
+| Hooks/scripts/schemas | runtime-specific hooks, `scripts/`, `schemas/` | Deterministic guardrails and validation | Judgment-heavy review or repo-specific policy prose |
+| MCP/connectors | profile-selected servers/tools | External system access and data retrieval | Static guidance or durable repo facts |
 | Projections | `.claude/*`, `.codex/skills`, `.pi/skills` | Harness-specific views generated from the native shared layer | Source-of-truth edits |
 | Resolution | `.gradient/harness/resolution.json` | The materialized contract for the current repo/profile | Private local paths or missing external libraries |
 
@@ -63,6 +67,7 @@ Projections:
 - Codex skills: `.codex/skills/`
 - Pi skills: `.pi/skills/`
 - Claude agents: `.claude/agents/`
+- Codex agents: `.codex/agents/`
 
 The source roots are canonical. Projection directories are compatibility
 targets for individual harnesses and must not be treated as the default source
@@ -82,11 +87,15 @@ Gradient's default workflow skills map to the repo lifecycle:
 Universal thinking aids such as `office-hours`, `ceo-review`,
 `karpathy-guidelines`, `model-research`, and `reflect` may exist in the skill
 root, but the resolved default profile should list only the skills required for
-Gradient's normal solo loop.
+Gradient's normal solo loop. Non-default skills that are projected into bridge
+directories must be listed as optional inventory so validation can distinguish
+intentional extras from drift. Source-only skills that are not projected, such
+as demo-specific media skills, must be listed as local inventory.
 
 ## Agent Set
 
-Gradient's default subagent definitions are:
+Gradient treats agents as first-class Harness primitives only when a profile or
+resolution names them. The default set is:
 
 - `planner`: produces context packets and does not implement.
 - `builder`: implements shaped specs with tests/evidence.
@@ -97,9 +106,25 @@ Gradient's default subagent definitions are:
 - `cooper`: reviews test boundaries and rejects internal mocks.
 - `grug`: hunts unnecessary complexity.
 
-The default set intentionally separates planning, building, and critique. That
-preserves fresh context for judgment-heavy work and keeps the lead agent's
-conversation smaller.
+The stable core is planning, building, and critique. Philosophy-bench roles are
+useful for high-leverage design reviews, but routine skills should prefer
+compact ad hoc reviewer prompts when the lens is not reused often enough to
+deserve a named agent.
+
+## Guidance Placement Rule
+
+- Put a fact in `AGENTS.md` only when every session needs it.
+- Put a repeatable procedure or reference in a skill.
+- Put broad file reads, parallel investigation, or adversarial review in a
+  subagent.
+- Put deterministic enforcement in a script, schema, hook, or CI gate.
+- Put external access behind MCPs/connectors selected by profile.
+- Put customer-specific policy, source bindings, and secrets in private profile
+  repositories or ignored local config.
+
+Gradient's public-safe boundary is a repo-specific invariant because this repo
+is public. Consumer repositories should receive their own safety boundary from
+their profile and policy packs.
 
 ## Rules
 

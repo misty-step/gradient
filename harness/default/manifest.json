@@ -33,6 +33,16 @@
     "gradient-contracts",
     "zero-tech-debt"
   ],
+  "optional_skills": [
+    "ceo-review",
+    "karpathy-guidelines",
+    "model-research",
+    "office-hours",
+    "reflect"
+  ],
+  "local_skills": [
+    "remotion-best-practices"
+  ],
   "agents": [
     "planner",
     "builder",
@@ -45,7 +55,8 @@
   ],
   "agent_root": ".agents/agents",
   "agent_bridges": [
-    ".claude/agents"
+    ".claude/agents",
+    ".codex/agents"
   ],
   "bridges": [
     ".claude/skills",

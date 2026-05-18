@@ -72,7 +72,7 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 			return err
 		}
 	}
-	harnessDirs := []string{"schemas", "profiles", "standards", ".agents/skills", ".agents/agents", ".claude/agents", ".claude/skills", ".codex/skills", ".pi/skills", "harness"}
+	harnessDirs := []string{"schemas", "profiles", "standards", ".agents/skills", ".agents/agents", ".claude/agents", ".codex/agents", ".claude/skills", ".codex/skills", ".pi/skills", "harness"}
 	if initLevelAtLeast(level, "evidence") {
 		harnessDirs = append(harnessDirs, "evals", "cmd")
 	}
@@ -129,6 +129,7 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 			h["repo_scan"] = ".gradient/init/repo-scan.json"
 			h["skills"] = appendUniqueString(stringSlice(h["skills"]), "repo-workflow")
 			h["agents"] = appendUniqueString(stringSlice(h["agents"]), "repo-guide")
+			h["local_skills"] = appendLocalSkillInventory(targetRoot, h)
 			data["harness"] = h
 			if err := writeYAML(gy, data); err != nil {
 				return err
@@ -305,7 +306,37 @@ func writeRepoSkillAndAgent(targetRoot string, scan anymap) error {
 	if err := os.WriteFile(agentPath, []byte(renderRepoGuideAgent(scan)), 0o644); err != nil {
 		return err
 	}
-	return linkOrMarker(filepath.Join(targetRoot, ".claude/agents/repo-guide.md"), "../../.agents/agents/repo-guide.md")
+	if err := linkOrMarker(filepath.Join(targetRoot, ".claude/agents/repo-guide.md"), "../../.agents/agents/repo-guide.md"); err != nil {
+		return err
+	}
+	return writeCodexAgentProjection(filepath.Join(targetRoot, ".codex/agents/repo-guide.toml"), "repo-guide", "Repository-specific guide synthesized by Gradient init.", renderRepoGuideAgent(scan))
+}
+
+func appendLocalSkillInventory(targetRoot string, h anymap) []string {
+	known := map[string]bool{}
+	for _, field := range []string{"skills", "optional_skills", "local_skills"} {
+		for _, skill := range stringSlice(h[field]) {
+			known[skill] = true
+		}
+	}
+	local := stringSlice(h["local_skills"])
+	for _, path := range glob(filepath.Join(targetRoot, ".agents/skills/*/SKILL.md")) {
+		name := filepath.Base(filepath.Dir(path))
+		if !known[name] {
+			local = append(local, name)
+			known[name] = true
+		}
+	}
+	sort.Strings(local)
+	return local
+}
+
+func writeCodexAgentProjection(path, name, description, instructions string) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	content := fmt.Sprintf("name = %q\ndescription = %q\ndeveloper_instructions = %q\n", name, description, instructions)
+	return os.WriteFile(path, []byte(content), 0o644)
 }
 
 func renderRepoWorkflowSkill(scan anymap) string {

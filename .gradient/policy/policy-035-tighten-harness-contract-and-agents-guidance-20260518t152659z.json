@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "checks": [
+    {
+      "name": "gradient validate",
+      "status": "pass",
+      "summary": "Go-backed validation gate."
+    }
+  ],
+  "created_at": "2026-05-18T15:27:00Z",
+  "evidence_packet_id": "evidence-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "evidence_verdict": "sufficient",
+  "id": "policy-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "reviewer": "gradient-go",
+  "risks": [],
+  "verdict": "pass",
+  "work_item_id": "035-tighten-harness-contract-and-agents-guidance"
+}

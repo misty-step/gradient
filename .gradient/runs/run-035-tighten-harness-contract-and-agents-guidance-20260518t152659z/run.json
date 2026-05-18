@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-035-tighten-harness-contract-and-agents-guidance-20260518t152659z/artifacts/git-status.txt",
+    ".gradient/runs/run-035-tighten-harness-contract-and-agents-guidance-20260518t152659z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-035-tighten-harness-contract-and-agents-guidance-20260518t152659z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "ended_at": "2026-05-18T15:27:00Z",
+  "events": [
+    {
+      "at": "2026-05-18T15:27:00Z",
+      "summary": "Captured local supervised work.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T15:27:00Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T15:27:00Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-035-tighten-harness-contract-and-agents-guidance-20260518t152659z",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T15:27:00Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "035-tighten-harness-contract-and-agents-guidance"
+  ]
+}
