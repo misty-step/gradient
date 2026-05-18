@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T16:23:45Z",
+  "id": "feedback-042-generalize-global-agents-brief-20260518t162345z",
+  "refs": [
+    ".gradient/evidence/evidence-042-generalize-global-agents-brief-20260518t162345z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 042-generalize-global-agents-brief",
+  "work_item_id": "042-generalize-global-agents-brief"
+}

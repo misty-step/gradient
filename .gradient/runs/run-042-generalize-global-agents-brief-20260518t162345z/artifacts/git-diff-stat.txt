@@ -1,0 +1,5 @@
+ README.md                      |  8 ++--
+ cmd/gradient/main.go           | 47 ++++++++++++++++++++++-
+ docs/gradient-machine-brief.md | 84 +++++++++++++++++++++++++++++++-----------
+ 3 files changed, 111 insertions(+), 28 deletions(-)
+

@@ -180,10 +180,10 @@ initialized repo, `gradient resolve`, `gradient validate`, `gradient capture`,
 init`, `gradient install-global`, and `gradient config` operate from the core
 Gradient checkout.
 
-The global install also writes `~/.gradient/AGENTS.md` from
-`docs/gradient-machine-brief.md` and refreshes managed Gradient snippets in the
-global Claude, Codex, OpenCode, and Pi harness guidance files. Check that state
-with:
+The global install also refreshes a managed block in `~/.gradient/AGENTS.md`
+from `docs/gradient-machine-brief.md`. That brief is general machine guidance
+for coding agents, with Gradient discovery included as one tool on the machine.
+User-authored text outside the managed block is preserved. Check that state with:
 
 ```sh
 gradient status --check

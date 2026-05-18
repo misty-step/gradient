@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-042-generalize-global-agents-brief-20260518t162345z",
+  "items": [
+    {
+      "body": "Gradient global initialization writes a general-purpose machine AGENTS.md brief, not a Gradient-product-specific brief.; The brief still makes Gradient discoverable and points agents to the Gradient skill or local `gradient` command when installed.; The brief emphasizes Ousterhout strategic design, pragmatic programming, maintainability, extensibility, public-safe discipline, and well-designed tests that avoid internal mocks.; Re-running Gradient global initialization on this system refreshes the generated AGENTS.md without damaging unrelated user content.; Critic subagents review the generated AGENTS.md and any blockers are fixed before closure.",
+      "citations": [
+        {
+          "label": "backlog.d/_done/042-generalize-global-agents-brief.md",
+          "uri": "backlog.d/_done/042-generalize-global-agents-brief.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:23:45Z",
+        "status": "current"
+      },
+      "id": "context-042-generalize-global-agents-brief-20260518t162345z-work",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:23:45Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/042-generalize-global-agents-brief.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:23:45Z",
+        "status": "current"
+      },
+      "id": "context-042-generalize-global-agents-brief-20260518t162345z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:23:45Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 042-generalize-global-agents-brief",
+  "schema_version": 1,
+  "scope": "work-run"
+}

@@ -1,31 +1,31 @@
 ---
-id: 042-generalize-global-agents-brief
-title: Generalize the system-wide AGENTS brief
-status: ready
-lifecycle_stage: Intent
-module: Harness
-labels:
-  - global-install
-  - harness
-  - onboarding
-dependencies:
-  - 041-simplify-harness-primitive-inventory
 acceptance:
-  - Gradient global initialization writes a general-purpose machine AGENTS.md brief, not a Gradient-product-specific brief.
-  - The brief still makes Gradient discoverable and points agents to the Gradient skill or local `gradient` command when installed.
-  - The brief emphasizes Ousterhout strategic design, pragmatic programming, maintainability, extensibility, public-safe discipline, and well-designed tests that avoid internal mocks.
-  - Re-running Gradient global initialization on this system refreshes the generated AGENTS.md without damaging unrelated user content.
-  - Critic subagents review the generated AGENTS.md and any blockers are fixed before closure.
+    - Gradient global initialization writes a general-purpose machine AGENTS.md brief, not a Gradient-product-specific brief.
+    - The brief still makes Gradient discoverable and points agents to the Gradient skill or local `gradient` command when installed.
+    - The brief emphasizes Ousterhout strategic design, pragmatic programming, maintainability, extensibility, public-safe discipline, and well-designed tests that avoid internal mocks.
+    - Re-running Gradient global initialization on this system refreshes the generated AGENTS.md without damaging unrelated user content.
+    - Critic subagents review the generated AGENTS.md and any blockers are fixed before closure.
+dependencies:
+    - 041-simplify-harness-primitive-inventory
 evidence_required:
-  - gradient work show 042-generalize-global-agents-brief
-  - generated ~/.gradient/AGENTS.md review transcript or captured artifact
-  - gradient install-global or equivalent global initialization rerun output
-  - critic subagent review notes
-  - gradient validate
+    - gradient work show 042-generalize-global-agents-brief
+    - generated ~/.gradient/AGENTS.md review transcript or captured artifact
+    - gradient install-global or equivalent global initialization rerun output
+    - critic subagent review notes
+    - gradient validate
+id: 042-generalize-global-agents-brief
+labels:
+    - global-install
+    - harness
+    - onboarding
+lifecycle_stage: Feedback
+module: Harness
 refs:
-  - docs/gradient-machine-brief.md
-  - cmd/gradient/main.go
-  - .agents/skills/gradient/SKILL.md
+    - docs/gradient-machine-brief.md
+    - cmd/gradient/main.go
+    - .agents/skills/gradient/SKILL.md
+status: done
+title: Generalize the system-wide AGENTS brief
 ---
 
 # Generalize the system-wide AGENTS brief

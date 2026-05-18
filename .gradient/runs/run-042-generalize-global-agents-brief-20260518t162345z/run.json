@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-042-generalize-global-agents-brief-20260518t162345z/artifacts/git-status.txt",
+    ".gradient/runs/run-042-generalize-global-agents-brief-20260518t162345z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-042-generalize-global-agents-brief-20260518t162345z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-042-generalize-global-agents-brief-20260518t162345z",
+  "ended_at": "2026-05-18T16:23:45Z",
+  "events": [
+    {
+      "at": "2026-05-18T16:23:45Z",
+      "summary": "Captured local supervised run ledger.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T16:23:45Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T16:23:45Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-042-generalize-global-agents-brief-20260518t162345z",
+  "layer": "run-ledger",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T16:23:45Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "042-generalize-global-agents-brief"
+  ]
+}
