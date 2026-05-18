@@ -1,5 +1,6 @@
 {
   "$schema": "../../schemas/harness-resolution.schema.json",
+  "adoption_level": "",
   "agent_bridges": [
     ".claude/agents"
   ],
@@ -27,6 +28,7 @@
     "openai",
     "anthropic"
   ],
+  "repo_scan": "",
   "shared_skill_root": ".agents/skills",
   "skills": [
     "gradient",
