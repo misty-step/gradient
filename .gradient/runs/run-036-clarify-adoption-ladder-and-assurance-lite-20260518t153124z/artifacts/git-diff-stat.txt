@@ -1,0 +1,6 @@
+ README.md                   | 33 ++++++++++++++++++++-----------
+ docs/architecture.md        | 48 ++++++++++++++++++++++++++++++++++++++++++---
+ docs/module-contracts.md    | 23 +++++++++++++++++++---
+ docs/onboarding-playbook.md | 20 +++++++++++--------
+ 4 files changed, 99 insertions(+), 25 deletions(-)
+

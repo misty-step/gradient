@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/036-clarify-adoption-ladder-and-assurance-lite.md",
+      "summary": "Clarify adoption ladder and add Assurance Lite"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
+  "created_at": "2026-05-18T15:31:25Z",
+  "id": "evidence-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
+  "policy_outcome_id": "policy-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "run_id": "run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
+  "trace_refs": [],
+  "unverified_claims": [],
+  "work_item_id": "036-clarify-adoption-ladder-and-assurance-lite",
+  "workflow": "gradient-go"
+}

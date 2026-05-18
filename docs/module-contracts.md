@@ -41,7 +41,7 @@ Gradient separates proof from judgment:
 
 For a supervised local code change, the minimum evidence packet should include:
 
-- work item;
+- work item or external work reference;
 - harness resolution;
 - fleet run;
 - context bundle;
@@ -51,6 +51,10 @@ For a supervised local code change, the minimum evidence packet should include:
 - feedback route;
 - explicit unverified claims;
 - reviewer risks.
+
+Assurance-level evidence may use an external work reference and lightweight
+run/context/policy records. It does not require a local `backlog.d` adapter, a
+memory service, or a fleet orchestration backend.
 
 Trace references are required only when agent behavior, replay, debugging,
 cost, retry behavior, or model/tool choice is under review. Otherwise they are
@@ -189,11 +193,18 @@ type WorkItem = {
 
 Fleet answers: "Where is the work running, and what happened?"
 
+Fleet has two maturity layers:
+
+- **Run Ledger:** the early required record of a supervised or manual run.
+- **Orchestration Backend:** the later adapter that dispatches, schedules,
+  retries, aborts, and monitors agents.
+
 Owns:
 
 - run creation;
-- agent dispatch;
-- local/headless/cloud execution;
+- run ledger records;
+- agent dispatch when an orchestration backend is selected;
+- local/headless/cloud execution adapters;
 - run logs;
 - retries and aborts;
 - artifacts;
@@ -258,6 +269,12 @@ type PolicyOutcome = {
 
 Context answers: "What does the worker need to know, and why should it trust
 that?"
+
+Context has two maturity layers:
+
+- **Context Packet:** the early cited bundle attached to a run.
+- **Memory Service:** the later extraction, indexing, retrieval, freshness, and
+  retention machinery behind those packets.
 
 Owns:
 

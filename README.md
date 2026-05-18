@@ -8,9 +8,10 @@ It defines a stable interface across five swappable modules:
 
 - **Harness** — models, providers, tools, skills, prompts, and runtime defaults.
 - **Work** — task sources, issue trackers, backlogs, queues, and work graphs.
-- **Fleet** — local, hosted, scheduled, and headless agent execution.
+- **Fleet** — run ledgers plus local, hosted, scheduled, and headless execution.
 - **Policy** — approvals, permissions, evidence, evals, telemetry, and feedback.
-- **Context** — systems-of-record ingest, typed memory, retrieval, citations, and freshness.
+- **Context** — cited context packets, systems-of-record ingest, typed memory,
+  retrieval, and freshness.
 
 The goal is one package that can serve a solo operator, a small engineering team,
 and a large enterprise without forking the system. Deployments vary by profile and
@@ -115,21 +116,31 @@ HARNESS contract.
 ## Adoption Ladder
 
 Gradient uses progressive disclosure so it can be useful before it becomes a
-control plane:
+control plane. The architecture lifecycle is stable, but it is not the adoption
+order.
 
 - **Harness**: committed `AGENTS` guidance, `.agents` skills/agents, bridges,
   `gradient.yaml`, harness resolution, and repo scan.
-- **Work**: adds `backlog.d` work records and acceptance criteria.
-- **Evidence**: adds capture, eval fixtures, policy outcomes, and close rules.
-- **Policy**: adds readiness, eval gates, feedback routing, and standards.
-- **Context/Fleet**: adds richer context sources, trace references, and managed
-  local or hosted agent runs.
+- **Assurance**: adds a reviewer-ready evidence packet with external work
+  reference, lightweight run record, cited context note, validation transcript,
+  risks, unverified claims, and policy sufficiency verdict.
+- **Work**: adds `backlog.d` work records or normalized external work items
+  with acceptance criteria.
+- **Policy**: adds readiness, eval gates, feedback routing, standards, and
+  evidence sufficiency checks.
+- **Context**: adds cited run-specific source material with provenance,
+  freshness, and permission labels.
+- **Run Ledger**: adds local run records, artifacts, status, trace references,
+  and operator metadata.
+- **Fleet**: adds managed local, hosted, scheduled, or headless agent execution.
 - **Org Control Plane**: adds profile repositories, policy packs, adapters,
   dashboards, and rollout governance.
 
-The practical rule: start at Harness unless the repo already needs durable work
-records or review evidence. Ratchet upward when the next module removes more
-coordination cost than it adds.
+The practical rule: stay at Codex or Claude plus a committed harness when shared
+agent guidance is enough. Use Gradient when the repo needs reproducible
+evidence, acceptance-linked closure, policy gates, a way to compare harness
+changes, reusable run context, or managed multi-agent execution. Ratchet upward
+when the next layer removes more coordination cost than it adds.
 
 To update an already initialized repository from the current Gradient checkout:
 

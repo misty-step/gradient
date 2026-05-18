@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z/artifacts/git-status.txt",
+    ".gradient/runs/run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
+  "ended_at": "2026-05-18T15:31:25Z",
+  "events": [
+    {
+      "at": "2026-05-18T15:31:25Z",
+      "summary": "Captured local supervised work.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T15:31:25Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T15:31:25Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T15:31:25Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "036-clarify-adoption-ladder-and-assurance-lite"
+  ]
+}

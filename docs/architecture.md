@@ -16,6 +16,44 @@ The lifecycle is stable across deployment sizes:
 
 Deployments change adapters and policy, not module semantics.
 
+## Taxonomy Versus Adoption
+
+The module taxonomy is not the adoption order. Gradient keeps the same lifecycle
+for solo, team, and enterprise deployments, but users should adopt only the
+next layer that removes more coordination cost than it adds.
+
+Architecture lifecycle:
+
+```text
+Intent -> Work Graph -> Fleet Run -> Evidence -> Policy/Eval -> Feedback
+```
+
+Practical adoption ladder:
+
+```text
+Harness -> Assurance -> Work -> Policy -> Context -> Run Ledger -> Fleet ->
+Org Control Plane
+```
+
+Assurance is deliberately before Work for repositories that already have
+adequate task tracking through PRs, GitHub Issues, Linear, Jira, or another
+system. It gives reviewers a changed-files summary, validation transcript,
+known risks, unverified claims, and an evidence packet without forcing the repo
+to adopt `backlog.d`.
+
+Assurance still obeys the evidence contract. Its packet may use an external
+work reference instead of a local `backlog.d` item, but it must still link the
+harness resolution, a lightweight run ledger record, a cited context note, and a
+policy sufficiency verdict.
+
+Run Ledger is the early Fleet surface required for evidence. Fleet
+Orchestration is the later backend surface for scheduled, headless, hosted, or
+multi-agent execution.
+
+Context Packet is the early Context surface required for citations. A Memory
+Service with extraction, indexing, retention, and retrieval adapters is later
+maturity.
+
 ## Modules
 
 ### Harness
@@ -65,8 +103,11 @@ Existing references:
 
 ### Fleet
 
-Fleet runs agents. A fleet backend may be a local always-on Mac, Fly.io Sprites,
-Olympus, Codex cloud tasks, Google Jules, GitHub Copilot coding agent, or another
+Fleet records runs before it orchestrates them. The first useful Fleet layer is
+a run ledger: run ID, work IDs, harness ID, context bundle ID, operator,
+timestamps, status, artifacts, events, and trace references. A later Fleet
+backend may run agents through a local always-on Mac, Fly.io Sprites, Olympus,
+Codex cloud tasks, Google Jules, GitHub Copilot coding agent, or another
 runtime.
 
 Interface sketch:
@@ -112,7 +153,8 @@ miss should route to one of:
 
 ### Context
 
-Context provides typed memory over systems of record. It is not generic RAG.
+Context provides cited context packets first and typed memory over systems of
+record later. It is not generic RAG.
 
 Pipeline:
 

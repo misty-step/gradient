@@ -1,0 +1,6 @@
+ M README.md
+ M docs/architecture.md
+ M docs/module-contracts.md
+ M docs/onboarding-playbook.md
+?? docs/onboarding-readouts/
+

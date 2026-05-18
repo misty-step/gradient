@@ -1,25 +1,25 @@
 ---
-id: 036-clarify-adoption-ladder-and-assurance-lite
-title: Clarify adoption ladder and add Assurance Lite
-status: ready
-lifecycle_stage: Intent
-owner: gradient-core
 acceptance:
-  - Docs distinguish Gradient's module taxonomy from the practical adoption ladder.
-  - The ladder supports Harness -> Assurance Lite without requiring Work first.
-  - Fleet is split conceptually into early run ledger and later orchestration backend.
-  - Context is split conceptually into early context packet and later memory/retrieval service.
-  - README includes a crisp rule for when Gradient beats Codex plus AGENTS.md.
+    - Docs distinguish Gradient's module taxonomy from the practical adoption ladder.
+    - The ladder supports Harness -> Assurance Lite without requiring Work first.
+    - Fleet is split conceptually into early run ledger and later orchestration backend.
+    - Context is split conceptually into early context packet and later memory/retrieval service.
+    - README includes a crisp rule for when Gradient beats Codex plus AGENTS.md.
 evidence_required:
-  - docs diff
-  - validation output
-  - before/after onboarding readout for a harness-only repo and an evidence-seeking repo
+    - docs diff
+    - validation output
+    - before/after onboarding readout for a harness-only repo and an evidence-seeking repo
+id: 036-clarify-adoption-ladder-and-assurance-lite
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-  - README.md
-  - docs/architecture.md
-  - docs/onboarding-playbook.md
-  - docs/module-contracts.md
-  - backlog.d/_done/033-model-gradient-as-progressive-disclosure-ladder.md
+    - README.md
+    - docs/architecture.md
+    - docs/onboarding-playbook.md
+    - docs/module-contracts.md
+    - backlog.d/_done/033-model-gradient-as-progressive-disclosure-ladder.md
+status: done
+title: Clarify adoption ladder and add Assurance Lite
 ---
 
 # Clarify adoption ladder and add Assurance Lite
