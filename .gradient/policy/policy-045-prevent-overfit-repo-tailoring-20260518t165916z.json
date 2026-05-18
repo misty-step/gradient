@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "acceptance_verdict": "proven",
+  "eval_results": [
+    {
+      "artifact_ref": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/validate.txt",
+      "id": "eval-local-validation-gate",
+      "runner": "gradient",
+      "status": "pass",
+      "suite": "local-validation",
+      "summary": "Local validation gate result captured as policy input."
+    },
+    {
+      "artifact_ref": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/evidence-scripts-test-tailoring-generality-sh.txt",
+      "id": "eval-required-evidence-scripts-test-tailoring-generality-sh",
+      "runner": "local-command",
+      "status": "pass",
+      "suite": "work-required-evidence",
+      "summary": "scripts/test-tailoring-generality.sh"
+    },
+    {
+      "artifact_ref": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/evidence-scripts-test-tailored-repo-init-sh.txt",
+      "id": "eval-required-evidence-scripts-test-tailored-repo-init-sh",
+      "runner": "local-command",
+      "status": "pass",
+      "suite": "work-required-evidence",
+      "summary": "scripts/test-tailored-repo-init.sh"
+    },
+    {
+      "artifact_ref": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/evidence-go-test-cmd-gradient.txt",
+      "id": "eval-required-evidence-go-test-cmd-gradient",
+      "runner": "local-command",
+      "status": "pass",
+      "suite": "work-required-evidence",
+      "summary": "go test ./cmd/gradient"
+    },
+    {
+      "artifact_ref": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/evidence-scripts-gradient-sh-validate.txt",
+      "id": "eval-required-evidence-scripts-gradient-sh-validate",
+      "runner": "local-command",
+      "status": "pass",
+      "suite": "work-required-evidence",
+      "summary": "./scripts/gradient.sh validate"
+    }
+  ],
+  "evidence_verdict": "sufficient",
+  "fleet_run_id": "run-045-prevent-overfit-repo-tailoring-20260518t165916z",
+  "id": "policy-045-prevent-overfit-repo-tailoring-20260518t165916z",
+  "missing_evidence": [],
+  "reasons": [
+    "Gradient validation gate was captured as policy input.",
+    "Evidence packet links work, run, context, artifacts, and this policy outcome.",
+    "Context sufficiency is judged from bundle citations, freshness, and permission labels rather than from Harness prompts."
+  ],
+  "repo_gate_verdict": "pass",
+  "required_evidence": [
+    {
+      "description": "Backlog work item with acceptance and required evidence.",
+      "id": "work-item",
+      "kind": "work-item",
+      "required_for": "close",
+      "satisfied_by": [
+        "backlog.d/_done/045-prevent-overfit-repo-tailoring.md"
+      ]
+    },
+    {
+      "description": "Run context bundle with source, provenance, freshness, permission labels, and citations.",
+      "id": "context-bundle",
+      "kind": "context-bundle",
+      "required_for": "run",
+      "satisfied_by": [
+        ".gradient/context/context-045-prevent-overfit-repo-tailoring-20260518t165916z.json"
+      ]
+    },
+    {
+      "description": "Every context item has at least one human-checkable citation.",
+      "id": "context-citations",
+      "kind": "citation",
+      "required_for": "run",
+      "satisfied_by": [
+        ".gradient/context/context-045-prevent-overfit-repo-tailoring-20260518t165916z.json"
+      ]
+    },
+    {
+      "description": "Every context item has policy-readable permission labels.",
+      "id": "context-permissions",
+      "kind": "permission",
+      "required_for": "run",
+      "satisfied_by": [
+        ".gradient/context/context-045-prevent-overfit-repo-tailoring-20260518t165916z.json"
+      ]
+    },
+    {
+      "description": "Gradient validation gate output.",
+      "id": "validation",
+      "kind": "repo-gate",
+      "required_for": "close",
+      "satisfied_by": [
+        ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/validate.txt"
+      ]
+    }
+  ],
+  "secret_refs": [],
+  "verdict": "pass",
+  "work_item_id": "045-prevent-overfit-repo-tailoring"
+}

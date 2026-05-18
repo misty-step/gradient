@@ -68,13 +68,16 @@ The lead agent/operator decides whether to accept, loop, or stop.
 For a repo-initialization skill:
 
 1. Planner reads the target repo guidance, manifests, tests, and existing
-   harness files, then writes a context packet naming the detected stack,
-   project gate, harness roots, and evidence required for safe initialization.
+   harness files, then writes a context packet naming source-backed repo facts,
+   project gate evidence, harness roots, and evidence required for safe
+   initialization. Stack labels are descriptive facts, not permission to infer
+   commands or doctrine.
 2. Executor writes only the generated harness artifacts and `gradient.yaml`,
    preserving existing guidance and avoiding private local paths.
 3. Critic compares the generated harness to the context packet and fails if it
    replaces the repo's real gate with Gradient's gate, duplicates richer local
-   guidance, hardcodes a private path, or lacks validation output.
+   guidance, guesses a product gate from a package manifest alone, hardcodes a
+   private path, or lacks validation output.
 4. Lead agent/operator decides whether to commit the generated harness, loop on
    critique, or leave a work item for deeper adoption.
 

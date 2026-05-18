@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-045-prevent-overfit-repo-tailoring-20260518t165916z",
+  "items": [
+    {
+      "body": "Repo init no longer infers product gates from package manifests alone.; Repo init still extracts explicitly documented product gates from target guidance.; Repo init still discovers committed executable validation entrypoints.; Harness guidance requires source-backed tailoring and contrasting sparse/nonstandard fixtures for future repo-tailoring changes.; A regression fixture proves a sparse repo with `package.json` does not receive an invented `npm test` product gate.; A regression fixture proves a repo with a documented nonstandard gate receives that documented gate.",
+      "citations": [
+        {
+          "label": "backlog.d/_done/045-prevent-overfit-repo-tailoring.md",
+          "uri": "backlog.d/_done/045-prevent-overfit-repo-tailoring.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:59:19Z",
+        "status": "current"
+      },
+      "id": "context-045-prevent-overfit-repo-tailoring-20260518t165916z-work",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:59:19Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/045-prevent-overfit-repo-tailoring.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:59:19Z",
+        "status": "current"
+      },
+      "id": "context-045-prevent-overfit-repo-tailoring-20260518t165916z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:59:19Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 045-prevent-overfit-repo-tailoring",
+  "schema_version": 1,
+  "scope": "work-run"
+}

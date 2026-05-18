@@ -34,6 +34,13 @@ cross-harness, public-safe, and honest about the absence of app CI.
   `./scripts/validate.sh`, plus reviewer judgment for lifecycle semantics in
   `docs/architecture.md` and `docs/module-contracts.md` when docs change.
 - Universal skills may remain verbatim.
+- Repo-tailoring logic must be source-backed. Do not hardcode product gates,
+  invariants, or workflow doctrine from a language, framework, or prior incident.
+  Extract them from target repo guidance, committed executable gates, selected
+  profiles or policy packs, or operator input. Unknowns become readiness work.
+- Repo-tailoring changes must include contrasting fixtures: one documented
+  nonstandard gate and one sparse repo proving Gradient does not guess from a
+  package manifest alone.
 - Do not add fake command allowlists to `.codex/config.toml`.
 - Do not depend on Spellbook paths or `.spellbook` files for the native default.
 - Preserve public-safe boundaries in examples and skill text.

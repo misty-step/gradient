@@ -1,0 +1,8 @@
+ M .agents/skills/harness/SKILL.md
+ M .agents/skills/harness/references/triad-loop.md
+ M cmd/gradient/init.go
+ M cmd/gradient/main.go
+ M docs/harness-engineering.md
+?? backlog.d/_done/045-prevent-overfit-repo-tailoring.md
+?? scripts/test-tailoring-generality.sh
+

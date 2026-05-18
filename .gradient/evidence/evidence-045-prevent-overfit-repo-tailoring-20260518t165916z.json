@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/045-prevent-overfit-repo-tailoring.md",
+      "summary": "Prevent overfit repo-tailoring doctrine"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-045-prevent-overfit-repo-tailoring-20260518t165916z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-045-prevent-overfit-repo-tailoring-20260518t165916z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/validate.txt",
+      "summary": "Validation output."
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/evidence-scripts-test-tailoring-generality-sh.txt",
+      "summary": "scripts/test-tailoring-generality.sh"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/evidence-scripts-test-tailored-repo-init-sh.txt",
+      "summary": "scripts/test-tailored-repo-init.sh"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/evidence-go-test-cmd-gradient.txt",
+      "summary": "go test ./cmd/gradient"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-045-prevent-overfit-repo-tailoring-20260518t165916z/artifacts/evidence-scripts-gradient-sh-validate.txt",
+      "summary": "./scripts/gradient.sh validate"
+    }
+  ],
+  "context_bundle_id": "context-045-prevent-overfit-repo-tailoring-20260518t165916z",
+  "created_at": "2026-05-18T16:59:19Z",
+  "fleet_run_id": "run-045-prevent-overfit-repo-tailoring-20260518t165916z",
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "evidence-045-prevent-overfit-repo-tailoring-20260518t165916z",
+  "policy_outcome_id": "policy-045-prevent-overfit-repo-tailoring-20260518t165916z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "trace_refs": [],
+  "unverified_claims": [],
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output captured during evidence capture."
+    },
+    {
+      "command": "scripts/test-tailoring-generality.sh",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "scripts/test-tailored-repo-init.sh",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "go test ./cmd/gradient",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "./scripts/gradient.sh validate",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    }
+  ],
+  "work_item_id": "045-prevent-overfit-repo-tailoring",
+  "workflow": "gradient-go"
+}

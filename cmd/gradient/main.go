@@ -930,7 +930,7 @@ func cmdEval() error {
 	} else if coreRoot == "" {
 		fmt.Println("SKIP core workspace regressions: " + coreReason)
 	} else {
-		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-work-v1.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-tailored-repo-init.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
+		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-work-v1.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-tailored-repo-init.sh", "scripts/test-tailoring-generality.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
 			path := filepath.Join(coreRoot, script)
 			out, err := exec.Command(path).CombinedOutput()
 			if err != nil {
@@ -1473,6 +1473,30 @@ func cmdCapture(args []string) error {
 	os.WriteFile(filepath.Join(artifactDir, "git-status.txt"), append(statusOut, '\n'), 0o644)
 	os.WriteFile(filepath.Join(artifactDir, "git-diff-stat.txt"), append(diffOut, '\n'), 0o644)
 	os.WriteFile(filepath.Join(artifactDir, "validate.txt"), append(valOut, '\n'), 0o644)
+	verification := []anymap{{"command": "gradient validate", "kind": "gradient-validation", "status": commandStatus(valErr), "summary": "Validation output captured during evidence capture."}}
+	evalResults := []anymap{{"id": "eval-local-validation-gate", "runner": "gradient", "suite": "local-validation", "status": commandStatus(valErr), "artifact_ref": filepath.Join(artifactDir, "validate.txt"), "summary": "Local validation gate result captured as policy input."}}
+	requiredArtifacts := []anymap{{"kind": "validation", "path": filepath.Join(artifactDir, "validate.txt"), "summary": "Validation output."}}
+	requiredEvidenceFailed := false
+	for _, required := range stringSlice(work["evidence_required"]) {
+		if commandSatisfiedByCurrentCapture(required, workPath) {
+			verification = append(verification, anymap{"command": required, "kind": "repo-gate", "status": "pass", "summary": "Required evidence satisfied by this capture run."})
+			evalResults = append(evalResults, anymap{"id": "eval-required-evidence-" + slug(required), "runner": "gradient", "suite": "work-required-evidence", "status": "pass", "artifact_ref": filepath.Join(artifactDir, "validate.txt"), "summary": required})
+			continue
+		}
+		command, ok := evidenceCommand(required)
+		if !ok || command == "gradient validate" {
+			continue
+		}
+		out, err := runEvidenceCommand(command)
+		if err != nil {
+			requiredEvidenceFailed = true
+		}
+		artifact := filepath.Join(artifactDir, "evidence-"+slug(command)+".txt")
+		_ = os.WriteFile(artifact, append(out, '\n'), 0o644)
+		verification = append(verification, anymap{"command": command, "kind": "repo-gate", "status": commandStatus(err), "summary": "Required evidence command captured from work item."})
+		evalResults = append(evalResults, anymap{"id": "eval-required-evidence-" + slug(command), "runner": "local-command", "suite": "work-required-evidence", "status": commandStatus(err), "artifact_ref": artifact, "summary": command})
+		requiredArtifacts = append(requiredArtifacts, anymap{"kind": "required-evidence", "path": artifact, "summary": command})
+	}
 	contextItems := []anymap{contextItem(contextID, "work", "requirement", strings.Join(stringSlice(work["acceptance"]), "; "), "gradient-work", "work_item", workPath, "public-safe")}
 	if exists("docs/architecture.md") {
 		contextItems = append(contextItems, contextItem(contextID, "architecture", "procedure", "Repository architecture or overview context.", "repo-docs", "repo_doc", "docs/architecture.md", "public-safe"))
@@ -1493,8 +1517,15 @@ func cmdCapture(args []string) error {
 	}
 	verdict := "pass"
 	gateStatus := "pass"
-	if valErr != nil {
+	acceptanceVerdict := "proven"
+	if len(verification) == 1 {
+		acceptanceVerdict = "partially_unverified"
+	}
+	if valErr != nil || requiredEvidenceFailed {
 		verdict = "needs_review"
+		acceptanceVerdict = "failed"
+	}
+	if valErr != nil {
 		gateStatus = "fail"
 	}
 	policy := anymap{
@@ -1504,18 +1535,20 @@ func cmdCapture(args []string) error {
 		"fleet_run_id":       runID,
 		"verdict":            verdict,
 		"evidence_verdict":   "sufficient",
-		"acceptance_verdict": "partially_unverified",
+		"acceptance_verdict": acceptanceVerdict,
 		"repo_gate_verdict":  gateStatus,
 		"missing_evidence":   []string{},
 		"required_evidence":  []anymap{{"id": "work-item", "kind": "work-item", "required_for": "close", "description": "Backlog work item with acceptance and required evidence.", "satisfied_by": []string{workPath}}, {"id": "context-bundle", "kind": "context-bundle", "required_for": "run", "description": "Run context bundle with source, provenance, freshness, permission labels, and citations.", "satisfied_by": []string{filepath.Join(".gradient/context", contextID+".json")}}, {"id": "context-citations", "kind": "citation", "required_for": "run", "description": "Every context item has at least one human-checkable citation.", "satisfied_by": []string{filepath.Join(".gradient/context", contextID+".json")}}, {"id": "context-permissions", "kind": "permission", "required_for": "run", "description": "Every context item has policy-readable permission labels.", "satisfied_by": []string{filepath.Join(".gradient/context", contextID+".json")}}, {"id": "validation", "kind": "repo-gate", "required_for": "close", "description": "Gradient validation gate output.", "satisfied_by": []string{filepath.Join(artifactDir, "validate.txt")}}},
 		"reasons":            []string{"Gradient validation gate was captured as policy input.", "Evidence packet links work, run, context, artifacts, and this policy outcome.", "Context sufficiency is judged from bundle citations, freshness, and permission labels rather than from Harness prompts."},
-		"eval_results":       []anymap{{"id": "eval-local-validation-gate", "runner": "gradient", "suite": "local-validation", "status": gateStatus, "artifact_ref": filepath.Join(artifactDir, "validate.txt"), "summary": "Local validation gate result captured as policy input."}},
+		"eval_results":       evalResults,
 		"secret_refs":        []anymap{},
 	}
 	if err := writeJSON(filepath.Join(".gradient/policy", policyID+".json"), policy); err != nil {
 		return err
 	}
-	evidence := anymap{"$schema": "../../schemas/evidence-packet.schema.json", "id": evidenceID, "work_item_id": id, "harness_id": defaultString(asString(res["id"]), "local"), "fleet_run_id": runID, "context_bundle_id": contextID, "policy_outcome_id": policyID, "workflow": "gradient-go", "created_at": now(), "required_artifact_kinds": []string{"work-item", "harness-resolution", "fleet-run", "context-bundle", "policy-outcome", "validation"}, "artifacts": []anymap{{"kind": "work-item", "path": workPath, "summary": asString(work["title"])}, {"kind": "harness-resolution", "path": ".gradient/harness/resolution.json", "summary": "Resolved harness contract."}, {"kind": "fleet-run", "path": filepath.Join(".gradient/runs", runID, "run.json"), "summary": "Local supervised run record."}, {"kind": "context-bundle", "path": filepath.Join(".gradient/context", contextID+".json"), "summary": "Context bundle."}, {"kind": "policy-outcome", "path": filepath.Join(".gradient/policy", policyID+".json"), "summary": "Policy outcome."}, {"kind": "validation", "path": filepath.Join(artifactDir, "validate.txt"), "summary": "Validation output."}}, "verification": []anymap{{"command": "gradient validate", "kind": "gradient-validation", "status": gateStatus, "summary": "Validation output captured during evidence capture."}}, "trace_refs": []anymap{}, "unverified_claims": []string{}, "reviewer_risks": []string{}}
+	artifacts := []anymap{{"kind": "work-item", "path": workPath, "summary": asString(work["title"])}, {"kind": "harness-resolution", "path": ".gradient/harness/resolution.json", "summary": "Resolved harness contract."}, {"kind": "fleet-run", "path": filepath.Join(".gradient/runs", runID, "run.json"), "summary": "Local supervised run record."}, {"kind": "context-bundle", "path": filepath.Join(".gradient/context", contextID+".json"), "summary": "Context bundle."}, {"kind": "policy-outcome", "path": filepath.Join(".gradient/policy", policyID+".json"), "summary": "Policy outcome."}}
+	artifacts = append(artifacts, requiredArtifacts...)
+	evidence := anymap{"$schema": "../../schemas/evidence-packet.schema.json", "id": evidenceID, "work_item_id": id, "harness_id": defaultString(asString(res["id"]), "local"), "fleet_run_id": runID, "context_bundle_id": contextID, "policy_outcome_id": policyID, "workflow": "gradient-go", "created_at": now(), "required_artifact_kinds": []string{"work-item", "harness-resolution", "fleet-run", "context-bundle", "policy-outcome", "validation"}, "artifacts": artifacts, "verification": verification, "trace_refs": []anymap{}, "unverified_claims": []string{}, "reviewer_risks": []string{}}
 	if err := writeJSON(filepath.Join(".gradient/evidence", evidenceID+".json"), evidence); err != nil {
 		return err
 	}
@@ -1550,6 +1583,9 @@ func cmdClose(args []string) error {
 	if latest == "" {
 		return fmt.Errorf("no evidence packet for %s", id)
 	}
+	if err := ensureClosePolicyProven(latest); err != nil {
+		return err
+	}
 	fm["status"] = "done"
 	fm["lifecycle_stage"] = "Feedback"
 	done := filepath.Join("backlog.d/_done", filepath.Base(path))
@@ -1564,6 +1600,69 @@ func cmdClose(args []string) error {
 	}
 	fmt.Println(done)
 	return nil
+}
+
+func ensureClosePolicyProven(evidencePath string) error {
+	var evidence anymap
+	if err := readJSON(evidencePath, &evidence); err != nil {
+		return err
+	}
+	policyPath := asString(evidence["policy_outcome_id"])
+	if policyPath == "" {
+		return fmt.Errorf("%s has no policy outcome", evidencePath)
+	}
+	if !strings.HasSuffix(policyPath, ".json") {
+		policyPath = filepath.Join(".gradient/policy", policyPath+".json")
+	}
+	var policy anymap
+	if err := readJSON(policyPath, &policy); err != nil {
+		return err
+	}
+	if asString(policy["verdict"]) != "pass" || asString(policy["acceptance_verdict"]) != "proven" {
+		return fmt.Errorf("cannot close %s: policy verdict=%s acceptance_verdict=%s", asString(evidence["work_item_id"]), asString(policy["verdict"]), asString(policy["acceptance_verdict"]))
+	}
+	return nil
+}
+
+func commandStatus(err error) string {
+	if err != nil {
+		return "fail"
+	}
+	return "pass"
+}
+
+func evidenceCommand(s string) (string, bool) {
+	s = strings.TrimSpace(s)
+	switch {
+	case s == "":
+		return "", false
+	case strings.HasPrefix(s, "gradient capture "):
+		return "", false
+	case strings.HasPrefix(s, "./"):
+		return s, true
+	case strings.HasPrefix(s, "scripts/"):
+		return s, true
+	case strings.HasPrefix(s, "bin/"):
+		return s, true
+	case strings.HasPrefix(s, "go test "):
+		return s, true
+	case strings.HasPrefix(s, "gradient "):
+		return s, true
+	}
+	return "", false
+}
+
+func commandSatisfiedByCurrentCapture(command, workPath string) bool {
+	command = strings.TrimSpace(command)
+	return command == "gradient capture "+workPath || command == "./scripts/gradient.sh capture "+workPath
+}
+
+func runEvidenceCommand(command string) ([]byte, error) {
+	fields := strings.Fields(command)
+	if len(fields) == 0 {
+		return nil, errors.New("empty evidence command")
+	}
+	return exec.Command(fields[0], fields[1:]...).CombinedOutput()
 }
 
 func rewriteClosedWorkRefs(openPath, donePath string) error {

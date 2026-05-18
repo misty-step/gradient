@@ -1,0 +1,7 @@
+ .agents/skills/harness/SKILL.md                 |   7 ++
+ .agents/skills/harness/references/triad-loop.md |   9 +-
+ cmd/gradient/init.go                            | 101 +++++++++++++++-------
+ cmd/gradient/main.go                            | 109 ++++++++++++++++++++++--
+ docs/harness-engineering.md                     |  29 +++++++
+ 5 files changed, 218 insertions(+), 37 deletions(-)
+

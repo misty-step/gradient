@@ -210,10 +210,10 @@ func scanRepository(targetRoot string) anymap {
 	scan["existing_skills"] = detectedSkillNames(targetRoot, asString(scan["preferred_skill_root"]))
 	scan["skill_bridges"] = detectedSkillBridges(targetRoot)
 	scan["agent_bridges"] = detectedAgentBridges(targetRoot)
-	scan["guidance_extracts"] = extractGuidanceLines(targetRoot, []string{"stack", "gate", "invariant", "boundary", "test", "verify", "workflow"})
-	scan["documented_invariants"] = extractGuidanceLines(targetRoot, []string{"invariant", "must", "never", "single-writer", "rfc 9457", "scoped api", "stable webhook", "pure state"})
-	scan["module_boundaries"] = extractGuidanceLines(targetRoot, []string{"boundary", "router", "auth", "state machine", "artifact", "subprocess", "thin launcher", "module"})
-	scan["test_idioms"] = extractGuidanceLines(targetRoot, []string{"mix test", "--trace", "--max-failures", "dagger call", "bin/validate", "test idiom"})
+	scan["guidance_extracts"] = extractGuidanceLines(targetRoot, []string{"stack", "gate", "invariant", "boundary", "test", "verify", "workflow", "architecture", "constraint"})
+	scan["documented_invariants"] = extractGuidanceLines(targetRoot, []string{"invariant", "constraint", "rule", "must", "never", "required"})
+	scan["module_boundaries"] = extractGuidanceLines(targetRoot, []string{"boundary", "boundaries", "architecture", "module", "ownership", "responsibility"})
+	scan["test_idioms"] = extractGuidanceLines(targetRoot, []string{"test", "testing", "verify", "verification", "gate", "validate", "check", "workflow"})
 	if shouldAdoptExistingHarness(scan) {
 		scan["harness_strategy"] = "adopt-existing"
 	} else {
@@ -288,45 +288,88 @@ func walkNames(targetRoot string, names map[string]bool, maxDepth int) []string 
 func detectedCommands(targetRoot string) []string {
 	var commands []string
 	commands = append(commands, detectedProductGates(targetRoot)...)
-	if exists(filepath.Join(targetRoot, "mix.exs")) {
-		commands = append(commands, "mix test")
-	}
-	if exists(filepath.Join(targetRoot, "go.mod")) {
-		commands = append(commands, "go test ./...")
-	}
-	if exists(filepath.Join(targetRoot, "package.json")) {
-		commands = append(commands, "npm test", "npm run lint")
-	}
-	if exists(filepath.Join(targetRoot, "Cargo.toml")) {
-		commands = append(commands, "cargo test")
-	}
-	if exists(filepath.Join(targetRoot, "Makefile")) {
-		commands = append(commands, "make test")
-	}
 	return dedupeSorted(commands)
 }
 
 func detectedProductGates(targetRoot string) []string {
 	var gates []string
-	if exists(filepath.Join(targetRoot, "bin/validate")) {
-		gates = append(gates, "./bin/validate")
-	}
-	if exists(filepath.Join(targetRoot, "dagger.json")) {
-		gates = append(gates, "dagger call check")
-	}
-	for _, line := range extractGuidanceLines(targetRoot, []string{"bin/validate", "dagger call", "mix test", "make test", "cargo test", "go test", "npm test"}) {
-		for _, part := range strings.Split(line, "`") {
-			if looksLikeCommand(part) {
-				gates = appendUniqueString(gates, strings.TrimSpace(part))
-			}
+	gates = append(gates, detectedExecutableGateCommands(targetRoot)...)
+	for _, line := range extractGuidanceLines(targetRoot, []string{"gate", "verify", "verification", "validate", "check", "test", "testing", "workflow"}) {
+		for _, command := range commandCodeSpans(line) {
+			gates = appendUniqueString(gates, command)
 		}
 	}
 	return dedupeSorted(gates)
 }
 
+func detectedExecutableGateCommands(targetRoot string) []string {
+	names := map[string]bool{
+		"validate":    true,
+		"validate.sh": true,
+		"check":       true,
+		"check.sh":    true,
+		"test":        true,
+		"test.sh":     true,
+	}
+	var commands []string
+	for _, dir := range []string{"bin", "script", "scripts"} {
+		entries, err := os.ReadDir(filepath.Join(targetRoot, dir))
+		if err != nil {
+			continue
+		}
+		for _, entry := range entries {
+			if entry.IsDir() || !names[entry.Name()] {
+				continue
+			}
+			path := filepath.Join(targetRoot, dir, entry.Name())
+			info, err := os.Stat(path)
+			if err != nil || info.Mode()&0o111 == 0 {
+				continue
+			}
+			commands = append(commands, "./"+filepath.ToSlash(filepath.Join(dir, entry.Name())))
+		}
+	}
+	return commands
+}
+
+func commandCodeSpans(line string) []string {
+	parts := strings.Split(line, "`")
+	if len(parts) < 3 {
+		return nil
+	}
+	var commands []string
+	for i := 1; i < len(parts); i += 2 {
+		candidate := strings.TrimSpace(parts[i])
+		if looksLikeCommand(candidate) {
+			commands = append(commands, candidate)
+		}
+	}
+	return commands
+}
+
 func looksLikeCommand(s string) bool {
 	s = strings.TrimSpace(s)
-	return strings.HasPrefix(s, "./") || strings.HasPrefix(s, "mix ") || strings.HasPrefix(s, "dagger ") || strings.HasPrefix(s, "go ") || strings.HasPrefix(s, "npm ") || strings.HasPrefix(s, "cargo ") || strings.HasPrefix(s, "make ")
+	if s == "" || strings.Contains(s, "\n") || strings.HasSuffix(s, ".") || strings.Contains(s, "://") {
+		return false
+	}
+	if strings.HasPrefix(s, "./") || strings.HasPrefix(s, "/") {
+		return true
+	}
+	fields := strings.Fields(s)
+	if len(fields) < 2 {
+		return false
+	}
+	first := strings.Trim(fields[0], "'\"")
+	if in(strings.ToLower(first), "the", "a", "an", "this", "that", "if", "when", "use", "run") {
+		return false
+	}
+	for _, r := range first {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '_' || r == '-' || r == '/' || r == '.' {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 func extractGuidanceLines(targetRoot string, keywords []string) []string {

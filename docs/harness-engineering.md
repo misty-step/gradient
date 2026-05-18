@@ -29,8 +29,10 @@ Sources:
   https://docs.claude.com/en/docs/claude-code/skills
 - Claude Code overview, customization, and agent teams:
   https://code.claude.com/docs
-- OpenAI Codex CLI documentation:
-  https://developers.openai.com/codex/cli
+- OpenAI Codex AGENTS.md documentation:
+  https://developers.openai.com/codex/guides/agents-md
+- Rich Sutton, The Bitter Lesson:
+  https://bitterlesson.ai/
 
 ## Gradient Mapping
 
@@ -176,6 +178,35 @@ not a provider-specific dispatch API.
 Gradient's public-safe boundary is a repo-specific invariant because this repo
 is public. Consumer repositories should receive their own safety boundary from
 their profile and policy packs.
+
+## Source-Backed Tailoring Rule
+
+Repository initialization must tailor from target evidence, not from Gradient's
+private assumptions about a stack, framework, company, or prior incident.
+
+The repo scan may record low-level facts such as discovered manifests, guidance
+files, executable validation scripts, harness roots, and existing skills.
+Generated guidance may promote a fact into instructions only when it is backed
+by a target source: existing repo guidance, a committed executable gate, a
+profile/policy pack selected for that repo, or operator-supplied initialization
+input. When evidence is weak, the generated harness should say what is unknown
+and log readiness work instead of inventing a likely command or doctrine.
+
+This is the Harness version of the bitter lesson: prefer general discovery,
+critique, and evidence loops that improve with stronger models over brittle
+domain rules that encode what happened to work in one repository. Concrete
+fixture repositories are useful regression tests, but the production rule must
+be source provenance, not a hardcoded ecosystem story.
+
+Repo-tailoring changes require:
+
+- at least one fixture with a documented nonstandard product gate;
+- at least one sparse fixture proving Gradient does not guess a product gate
+  from a package manifest alone;
+- a critic check that generated guidance does not replace the repo's product
+  gate with `gradient validate`;
+- preservation of richer existing harness roots and skills unless the operator
+  explicitly chooses replacement.
 
 ## Rules
 

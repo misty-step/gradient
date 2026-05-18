@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T16:59:19Z",
+  "id": "feedback-045-prevent-overfit-repo-tailoring-20260518t165916z",
+  "refs": [
+    ".gradient/evidence/evidence-045-prevent-overfit-repo-tailoring-20260518t165916z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 045-prevent-overfit-repo-tailoring",
+  "work_item_id": "045-prevent-overfit-repo-tailoring"
+}
