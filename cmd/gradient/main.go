@@ -321,6 +321,9 @@ func cmdResolve() error {
 	if shared == "" {
 		shared = ".agents/skills"
 	}
+	if err := applyHarnessManifest(h); err != nil {
+		return err
+	}
 	agentRoot := asString(h["agent_root"])
 	if agentRoot == "" {
 		agentRoot = ".agents/agents"
@@ -349,6 +352,50 @@ func cmdResolve() error {
 	}
 	fmt.Println(".gradient/harness/resolution.json")
 	return nil
+}
+
+func applyHarnessManifest(h anymap) error {
+	manifestPath := asString(h["inventory_manifest"])
+	if manifestPath == "" {
+		return nil
+	}
+	var manifest anymap
+	if err := readJSON(manifestPath, &manifest); err != nil {
+		return fmt.Errorf("read harness inventory manifest %s: %w", manifestPath, err)
+	}
+	for _, key := range []string{"bridges", "skills", "optional_skills", "local_skills", "agents", "agent_bridges"} {
+		if value, ok := manifest[key]; ok {
+			h[key] = mergeStringLists(stringSlice(value), stringSlice(h[key]))
+		}
+	}
+	for _, key := range []string{"agent_root"} {
+		if asString(h[key]) == "" {
+			if value, ok := manifest[key]; ok {
+				h[key] = value
+			}
+		}
+	}
+	if _, ok := h["primitive_library"]; !ok {
+		if value, ok := manifest["primitive_library"]; ok {
+			h["primitive_library"] = value
+		}
+	}
+	return nil
+}
+
+func mergeStringLists(base, overlay []string) []string {
+	seen := map[string]bool{}
+	out := []string{}
+	for _, list := range [][]string{base, overlay} {
+		for _, value := range list {
+			if value == "" || seen[value] {
+				continue
+			}
+			out = append(out, value)
+			seen[value] = true
+		}
+	}
+	return out
 }
 
 func cmdValidate() error {
@@ -674,6 +721,17 @@ func validateHarness() error {
 	if err := readJSON(".gradient/harness/resolution.json", &res); err != nil {
 		return err
 	}
+	if err := validateSkillInventory(res); err != nil {
+		return err
+	}
+	if err := validateAgentInventory(res); err != nil {
+		return err
+	}
+	fmt.Println("ok harness resolution")
+	return nil
+}
+
+func validateSkillInventory(res anymap) error {
 	shared := asString(res["shared_skill_root"])
 	for _, skill := range stringSlice(res["skills"]) {
 		if !exists(filepath.Join(shared, skill, "SKILL.md")) {
@@ -731,6 +789,10 @@ func validateHarness() error {
 			}
 		}
 	}
+	return nil
+}
+
+func validateAgentInventory(res anymap) error {
 	agentRoot := asString(res["agent_root"])
 	if agentRoot == "" {
 		agentRoot = ".agents/agents"
@@ -766,7 +828,6 @@ func validateHarness() error {
 			}
 		}
 	}
-	fmt.Println("ok harness resolution")
 	return nil
 }
 

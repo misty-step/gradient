@@ -1,23 +1,23 @@
 ---
-id: 041-simplify-harness-primitive-inventory
-title: Simplify harness primitive inventory
-status: ready
-lifecycle_stage: Intent
-owner: gradient-core
 acceptance:
-  - Profile authors no longer need to reason about required, optional, and local skill buckets unless they are extending the harness.
-  - Harness inventory validation is factored out of the monolithic `validateHarness` flow.
-  - Default demo-only or media-specific skills are either excluded from consumer defaults or clearly scoped as local Gradient repo inventory.
-  - The resolved harness still validates canonical skill and agent sources plus bridge projections.
+    - Profile authors no longer need to reason about required, optional, and local skill buckets unless they are extending the harness.
+    - Harness inventory validation is factored out of the monolithic `validateHarness` flow.
+    - Default demo-only or media-specific skills are either excluded from consumer defaults or clearly scoped as local Gradient repo inventory.
+    - The resolved harness still validates canonical skill and agent sources plus bridge projections.
 evidence_required:
-  - docs diff
-  - validation output
-  - eval output
+    - docs diff
+    - validation output
+    - eval output
+id: 041-simplify-harness-primitive-inventory
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-  - cmd/gradient/main.go
-  - docs/harness-engineering.md
-  - harness/default/manifest.json
-  - gradient.yaml
+    - cmd/gradient/main.go
+    - docs/harness-engineering.md
+    - harness/default/manifest.json
+    - gradient.yaml
+status: done
+title: Simplify harness primitive inventory
 ---
 
 # Simplify harness primitive inventory

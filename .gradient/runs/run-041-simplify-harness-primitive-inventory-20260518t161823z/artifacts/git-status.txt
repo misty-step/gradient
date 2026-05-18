@@ -1,0 +1,7 @@
+ M cmd/gradient/init.go
+ M cmd/gradient/main.go
+ M docs/harness-engineering.md
+ M gradient.yaml
+ M gradient.yaml.example
+ M schemas/gradient.schema.json
+

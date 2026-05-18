@@ -87,6 +87,7 @@
         "providers": { "type": "array", "items": { "type": "string" } },
         "allowed_providers": { "type": "array", "items": { "type": "string" } },
         "default_model": { "type": "string" },
+        "inventory_manifest": { "type": "string" },
         "skills": { "type": "array", "items": { "type": "string" } },
         "optional_skills": { "type": "array", "items": { "type": "string" } },
         "local_skills": { "type": "array", "items": { "type": "string" } },

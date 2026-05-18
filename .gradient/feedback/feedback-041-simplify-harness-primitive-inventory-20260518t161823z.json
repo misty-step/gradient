@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T16:18:23Z",
+  "id": "feedback-041-simplify-harness-primitive-inventory-20260518t161823z",
+  "refs": [
+    ".gradient/evidence/evidence-041-simplify-harness-primitive-inventory-20260518t161823z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 041-simplify-harness-primitive-inventory",
+  "work_item_id": "041-simplify-harness-primitive-inventory"
+}

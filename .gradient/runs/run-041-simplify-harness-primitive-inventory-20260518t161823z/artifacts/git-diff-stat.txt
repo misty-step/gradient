@@ -1,0 +1,8 @@
+ cmd/gradient/init.go         | 10 +++++++
+ cmd/gradient/main.go         | 63 +++++++++++++++++++++++++++++++++++++++++++-
+ docs/harness-engineering.md  | 25 ++++++++++++++----
+ gradient.yaml                | 48 +--------------------------------
+ gradient.yaml.example        | 15 +----------
+ schemas/gradient.schema.json |  1 +
+ 6 files changed, 95 insertions(+), 67 deletions(-)
+

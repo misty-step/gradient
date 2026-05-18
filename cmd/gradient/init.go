@@ -319,6 +319,16 @@ func appendLocalSkillInventory(targetRoot string, h anymap) []string {
 			known[skill] = true
 		}
 	}
+	if manifestPath := asString(h["inventory_manifest"]); manifestPath != "" {
+		var manifest anymap
+		if err := readJSON(filepath.Join(targetRoot, manifestPath), &manifest); err == nil {
+			for _, field := range []string{"skills", "optional_skills", "local_skills"} {
+				for _, skill := range stringSlice(manifest[field]) {
+					known[skill] = true
+				}
+			}
+		}
+	}
 	local := stringSlice(h["local_skills"])
 	for _, path := range glob(filepath.Join(targetRoot, ".agents/skills/*/SKILL.md")) {
 		name := filepath.Base(filepath.Dir(path))

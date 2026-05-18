@@ -61,6 +61,21 @@ Source roots:
 - agents: `.agents/agents/`
 - harness manifest: `harness/default/manifest.json`
 
+Ordinary profiles should select the native inventory with:
+
+```yaml
+harness:
+  inventory_manifest: harness/default/manifest.json
+```
+
+The manifest is the source of the default primitive inventory. It may contain
+required skills, optional projected skills, source-only local skills, agents,
+and bridge targets. `gradient resolve` expands that manifest into
+`.gradient/harness/resolution.json`; validation reads the resolved buckets, not
+the author-facing profile. Profile authors only need to name `skills`,
+`optional_skills`, or `local_skills` when they are intentionally extending or
+overriding the selected inventory.
+
 Projections:
 
 - Claude skills: `.claude/skills/`
@@ -86,11 +101,11 @@ Gradient's default workflow skills map to the repo lifecycle:
 
 Universal thinking aids such as `office-hours`, `ceo-review`,
 `karpathy-guidelines`, `model-research`, and `reflect` may exist in the skill
-root, but the resolved default profile should list only the skills required for
-Gradient's normal solo loop. Non-default skills that are projected into bridge
-directories must be listed as optional inventory so validation can distinguish
-intentional extras from drift. Source-only skills that are not projected, such
-as demo-specific media skills, must be listed as local inventory.
+root, but the default manifest keeps them in optional inventory so validation
+can distinguish intentional bridge projections from drift. Source-only skills
+that are not projected, such as demo-specific media skills, live in local
+inventory. For example, `remotion-best-practices` is Gradient-repo local demo
+inventory, not a consumer default.
 
 ## Agent Set
 

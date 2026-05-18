@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-041-simplify-harness-primitive-inventory-20260518t161823z",
+  "items": [
+    {
+      "body": "Profile authors no longer need to reason about required, optional, and local skill buckets unless they are extending the harness.; Harness inventory validation is factored out of the monolithic `validateHarness` flow.; Default demo-only or media-specific skills are either excluded from consumer defaults or clearly scoped as local Gradient repo inventory.; The resolved harness still validates canonical skill and agent sources plus bridge projections.",
+      "citations": [
+        {
+          "label": "backlog.d/_done/041-simplify-harness-primitive-inventory.md",
+          "uri": "backlog.d/_done/041-simplify-harness-primitive-inventory.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:18:23Z",
+        "status": "current"
+      },
+      "id": "context-041-simplify-harness-primitive-inventory-20260518t161823z-work",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:18:23Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/041-simplify-harness-primitive-inventory.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:18:23Z",
+        "status": "current"
+      },
+      "id": "context-041-simplify-harness-primitive-inventory-20260518t161823z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:18:23Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 041-simplify-harness-primitive-inventory",
+  "schema_version": 1,
+  "scope": "work-run"
+}

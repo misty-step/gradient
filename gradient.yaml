@@ -12,53 +12,7 @@ harness:
     path: .agents/skills
     role: bundled Gradient native primitive library for skills, agents, and harness defaults
   shared_skill_root: .agents/skills
-  bridges:
-    - .claude/skills
-    - .codex/skills
-    - .pi/skills
-  skills:
-    - gradient
-    - research
-    - groom
-    - shape
-    - implement
-    - qa
-    - demo
-    - code-review
-    - refactor
-    - ci
-    - diagnose
-    - monitor
-    - deliver
-    - settle
-    - ship
-    - yeet
-    - flywheel
-    - harness
-    - agent-readiness
-    - gradient-contracts
-    - zero-tech-debt
-  optional_skills:
-    - ceo-review
-    - karpathy-guidelines
-    - model-research
-    - office-hours
-    - reflect
-  local_skills:
-    - remotion-best-practices
-  agents:
-    - planner
-    - builder
-    - critic
-    - ousterhout
-    - carmack
-    - beck
-    - cooper
-    - grug
-  agent_root: .agents/agents
-  agent_bridges:
-    - .claude/agents
-    - .codex/agents
+  inventory_manifest: harness/default/manifest.json
   providers:
     - openai
     - anthropic

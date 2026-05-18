@@ -9,24 +9,11 @@ harness:
     type: bundled
     version: 0.1.0
     path: .agents/skills
+  inventory_manifest: harness/default/manifest.json
   providers:
     - openai
     - anthropic
   default_model: gpt-5.4
-  skills:
-    - gradient
-    - shape
-    - implement
-    - code-review
-    - qa
-    - pr-polish
-  agents:
-    - planner
-    - builder
-    - critic
-  agent_root: .agents/agents
-  agent_bridges:
-    - .claude/agents
 
 work:
   implementation: orbital
