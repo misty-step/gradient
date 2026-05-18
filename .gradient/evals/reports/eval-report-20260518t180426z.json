@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/eval-report.schema.json",
+  "created_at": "2026-05-18T18:04:46Z",
+  "id": "eval-report-20260518t180426z",
+  "results": [
+    {
+      "id": "source-backed-product-gates",
+      "suite": "harness-tailoring",
+      "module": "Harness",
+      "runner": "local-command",
+      "status": "pass",
+      "summary": "Repo init preserves documented nonstandard gates, discovers executable gates, and does not infer commands from sparse manifests or prose.",
+      "artifact_ref": ".gradient/evals/reports/eval-report-20260518t180426z-artifacts/harness-tailoring-source-backed-product-gates.txt"
+    },
+    {
+      "id": "incident-regression-target-harness",
+      "suite": "harness-tailoring",
+      "module": "Harness",
+      "runner": "local-command",
+      "status": "pass",
+      "summary": "Repo init still handles the original mature-harness incident fixture without replacing product gates with Gradient gates.",
+      "artifact_ref": ".gradient/evals/reports/eval-report-20260518t180426z-artifacts/harness-tailoring-incident-regression-target-harness.txt"
+    },
+    {
+      "id": "low-high-readiness-calibration",
+      "suite": "agent-readiness",
+      "module": "Policy",
+      "runner": "internal-readiness-fixtures",
+      "status": "pass",
+      "summary": "Readiness scoring separates sparse repositories from high-readiness repositories using deterministic fixture calibration.",
+      "artifact_ref": "evals/readiness-fixtures.json"
+    },
+    {
+      "id": "work-capture-close-regression",
+      "suite": "evidence-policy-loop",
+      "module": "Policy",
+      "runner": "local-command",
+      "status": "pass",
+      "summary": "The work adapter, capture command, policy outcome, and close gate cooperate without allowing unsupported closure.",
+      "artifact_ref": ".gradient/evals/reports/eval-report-20260518t180426z-artifacts/evidence-policy-loop-work-capture-close-regression.txt"
+    }
+  ],
+  "runner": "gradient"
+}

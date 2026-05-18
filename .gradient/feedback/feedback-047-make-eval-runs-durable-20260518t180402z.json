@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T18:04:46Z",
+  "id": "feedback-047-make-eval-runs-durable-20260518t180402z",
+  "refs": [
+    ".gradient/evidence/evidence-047-make-eval-runs-durable-20260518t180402z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 047-make-eval-runs-durable",
+  "work_item_id": "047-make-eval-runs-durable"
+}

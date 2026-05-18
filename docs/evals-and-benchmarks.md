@@ -63,8 +63,11 @@ Supported first-pass runners:
 - `local-command`: runs a deterministic local command.
 - `internal-readiness-fixtures`: runs Gradient's readiness fixture evaluator.
 
-`gradient eval --report <path>` writes a public-safe report with the quality
-gate results. The default `gradient eval` remains side-effect free.
+When run in the Gradient core checkout, `gradient eval` writes a public-safe
+durable report under `.gradient/evals/reports/` and command artifacts beside
+that report. `gradient eval --report <path>` writes to a caller-selected path.
+`gradient eval --no-report` keeps the run side-effect free. `gradient eval
+list` shows prior durable reports.
 
 ## Initial Benchmark Themes
 

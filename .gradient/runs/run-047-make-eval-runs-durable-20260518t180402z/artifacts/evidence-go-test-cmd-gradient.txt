@@ -1,0 +1,2 @@
+ok  	github.com/misty-step/gradient/cmd/gradient	3.493s
+

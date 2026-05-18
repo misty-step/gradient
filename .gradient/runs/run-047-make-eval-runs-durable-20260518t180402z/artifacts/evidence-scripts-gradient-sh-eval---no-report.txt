@@ -1,0 +1,26 @@
+ok public-safe scan
+PASS security red fixtures
+PASS readiness low/high fixtures
+PASS evidence completeness
+PASS trace requirement fixtures
+PASS context provenance
+PASS policy verdicts
+ok harness resolution
+PASS harness default contract
+PASS quality gate harness-tailoring/source-backed-product-gates
+PASS quality gate harness-tailoring/incident-regression-target-harness
+PASS quality gate agent-readiness/low-high-readiness-calibration
+PASS quality gate evidence-policy-loop/work-capture-close-regression
+PASS core workspace regression test-native-harness.sh
+PASS core workspace regression test-evidence-truth.sh
+PASS core workspace regression test-work-v1.sh
+PASS core workspace regression test-workspace-adoption.sh
+PASS core workspace regression test-workspace-upgrade.sh
+PASS core workspace regression test-target-eval-scope.sh
+PASS core workspace regression test-progressive-init.sh
+PASS core workspace regression test-tailored-repo-init.sh
+PASS core workspace regression test-tailoring-generality.sh
+PASS core workspace regression test-readiness-report.sh
+PASS core workspace regression test-global-cli-smoke.sh
+gradient evals passed
+

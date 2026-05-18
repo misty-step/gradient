@@ -105,6 +105,7 @@ commands:
   resolve                     derive .gradient/harness/resolution.json from gradient.yaml
   capture <backlog-item.md>    capture evidence for a backlog.d work item
   eval [--report path]        run Gradient structural evals and quality gates
+  eval list                   list durable eval reports
   readiness [--route backlog] generate a repo readiness report and optional backlog remediation items
   close <backlog-item.md>      close work only after evidence and policy pass
   report [--latest|evidence]   print a human-readable Gradient evidence report
@@ -528,14 +529,15 @@ func validateJSONArtifacts() error {
 	profile, _ := loadProfile("gradient.yaml")
 	contextPolicy := contextPolicyFromProfile(profile)
 	checks := map[string]string{
-		".gradient/context/*.json":   "context",
-		".gradient/evidence/*.json":  "evidence",
-		".gradient/policy/*.json":    "policy",
-		".gradient/feedback/*.json":  "feedback",
-		".gradient/runs/*/run.json":  "fleet-run",
-		".gradient/harness/*.json":   "harness",
-		".gradient/readiness/*.json": "readiness",
-		"evals/*.json":               "eval",
+		".gradient/context/*.json":       "context",
+		".gradient/evidence/*.json":      "evidence",
+		".gradient/policy/*.json":        "policy",
+		".gradient/feedback/*.json":      "feedback",
+		".gradient/runs/*/run.json":      "fleet-run",
+		".gradient/harness/*.json":       "harness",
+		".gradient/readiness/*.json":     "readiness",
+		".gradient/evals/reports/*.json": "eval-report",
+		"evals/*.json":                   "eval",
 	}
 	for pattern, label := range checks {
 		for _, path := range glob(pattern) {
@@ -880,13 +882,19 @@ func validatePublicSafe() error {
 }
 
 func cmdEval(args []string) error {
+	if len(args) > 0 && args[0] == "list" {
+		return cmdEvalList(args[1:])
+	}
 	reportPath := ""
+	noReport := false
 	for i := 0; i < len(args); i++ {
 		switch {
 		case args[i] == "--report" && i+1 < len(args):
 			reportPath, i = args[i+1], i+1
+		case args[i] == "--no-report":
+			noReport = true
 		default:
-			return errors.New("usage: gradient eval [--report <path>]")
+			return errors.New("usage: gradient eval [--report <path>|--no-report]")
 		}
 	}
 	if err := validatePublicSafe(); err != nil {
@@ -947,6 +955,9 @@ func cmdEval(args []string) error {
 	} else if coreRoot == "" {
 		fmt.Println("SKIP core workspace regressions: " + coreReason)
 	} else {
+		if reportPath == "" && !noReport {
+			reportPath = filepath.Join(".gradient", "evals", "reports", "eval-report-"+stamp()+".json")
+		}
 		artifactDir := ""
 		if reportPath != "" {
 			artifactDir = filepath.Join(filepath.Dir(reportPath), strings.TrimSuffix(filepath.Base(reportPath), filepath.Ext(reportPath))+"-artifacts")
@@ -979,6 +990,26 @@ func cmdEval(args []string) error {
 		fmt.Println("wrote eval report " + reportPath)
 	}
 	fmt.Println("gradient evals passed")
+	return nil
+}
+
+func cmdEvalList(args []string) error {
+	if len(args) != 0 {
+		return errors.New("usage: gradient eval list")
+	}
+	paths := glob(".gradient/evals/reports/*.json")
+	if len(paths) == 0 {
+		fmt.Println("no eval reports found")
+		return nil
+	}
+	fmt.Println("id\tcreated_at\tresults\tpath")
+	for _, path := range paths {
+		var report anymap
+		if err := readJSON(path, &report); err != nil {
+			return err
+		}
+		fmt.Printf("%s\t%s\t%d\t%s\n", report["id"], report["created_at"], len(anySlice(report["results"])), path)
+	}
 	return nil
 }
 
@@ -1052,9 +1083,10 @@ func writeQualityEvalArtifact(dir, suiteID, caseID string, out []byte) string {
 }
 
 func writeEvalReport(path string, results []qualityEvalResult) error {
+	id := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
 	report := anymap{
-		"$schema":    "../schemas/eval-report.schema.json",
-		"id":         "eval-report-" + stamp(),
+		"$schema":    "../../../schemas/eval-report.schema.json",
+		"id":         id,
 		"created_at": now(),
 		"runner":     "gradient",
 		"results":    results,

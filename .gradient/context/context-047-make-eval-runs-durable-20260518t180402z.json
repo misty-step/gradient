@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-047-make-eval-runs-durable-20260518t180402z",
+  "items": [
+    {
+      "body": "`gradient eval` writes a durable public-safe report when run in the Gradient core checkout.; `gradient eval --no-report` preserves a side-effect-free mode.; `gradient eval list` shows durable eval reports.; Validation recognizes committed eval report artifacts.; Docs explain where eval run reports live.",
+      "citations": [
+        {
+          "label": "backlog.d/_done/047-make-eval-runs-durable.md",
+          "uri": "backlog.d/_done/047-make-eval-runs-durable.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T18:04:46Z",
+        "status": "current"
+      },
+      "id": "context-047-make-eval-runs-durable-20260518t180402z-work",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T18:04:46Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/047-make-eval-runs-durable.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T18:04:46Z",
+        "status": "current"
+      },
+      "id": "context-047-make-eval-runs-durable-20260518t180402z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T18:04:46Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 047-make-eval-runs-durable",
+  "schema_version": 1,
+  "scope": "work-run"
+}

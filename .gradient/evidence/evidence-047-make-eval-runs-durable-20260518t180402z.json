@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/047-make-eval-runs-durable.md",
+      "summary": "Make Gradient eval runs durable by default"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-047-make-eval-runs-durable-20260518t180402z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-047-make-eval-runs-durable-20260518t180402z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-047-make-eval-runs-durable-20260518t180402z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-047-make-eval-runs-durable-20260518t180402z/artifacts/validate.txt",
+      "summary": "Validation output."
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-047-make-eval-runs-durable-20260518t180402z/artifacts/evidence-go-test-cmd-gradient.txt",
+      "summary": "go test ./cmd/gradient"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-047-make-eval-runs-durable-20260518t180402z/artifacts/evidence-scripts-gradient-sh-eval---no-report.txt",
+      "summary": "./scripts/gradient.sh eval --no-report"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-047-make-eval-runs-durable-20260518t180402z/artifacts/evidence-scripts-gradient-sh-eval.txt",
+      "summary": "./scripts/gradient.sh eval"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-047-make-eval-runs-durable-20260518t180402z/artifacts/evidence-scripts-gradient-sh-eval-list.txt",
+      "summary": "./scripts/gradient.sh eval list"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-047-make-eval-runs-durable-20260518t180402z/artifacts/evidence-scripts-gradient-sh-validate.txt",
+      "summary": "./scripts/gradient.sh validate"
+    }
+  ],
+  "context_bundle_id": "context-047-make-eval-runs-durable-20260518t180402z",
+  "created_at": "2026-05-18T18:04:46Z",
+  "fleet_run_id": "run-047-make-eval-runs-durable-20260518t180402z",
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "evidence-047-make-eval-runs-durable-20260518t180402z",
+  "policy_outcome_id": "policy-047-make-eval-runs-durable-20260518t180402z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "trace_refs": [],
+  "unverified_claims": [],
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output captured during evidence capture."
+    },
+    {
+      "command": "go test ./cmd/gradient",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "./scripts/gradient.sh eval --no-report",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "./scripts/gradient.sh eval",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "./scripts/gradient.sh eval list",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "./scripts/gradient.sh validate",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    }
+  ],
+  "work_item_id": "047-make-eval-runs-durable",
+  "workflow": "gradient-go"
+}
