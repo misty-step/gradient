@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/043-codify-triad-subagent-skill-pattern.md",
+      "summary": "Codify triad sub-agent loops as a harness skill pattern"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-043-codify-triad-subagent-skill-pattern-20260518t162614z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-043-codify-triad-subagent-skill-pattern-20260518t162614z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-043-codify-triad-subagent-skill-pattern-20260518t162614z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-043-codify-triad-subagent-skill-pattern-20260518t162614z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-043-codify-triad-subagent-skill-pattern-20260518t162614z",
+  "created_at": "2026-05-18T16:26:14Z",
+  "fleet_run_id": "run-043-codify-triad-subagent-skill-pattern-20260518t162614z",
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "evidence-043-codify-triad-subagent-skill-pattern-20260518t162614z",
+  "policy_outcome_id": "policy-043-codify-triad-subagent-skill-pattern-20260518t162614z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "trace_refs": [],
+  "unverified_claims": [],
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output captured during evidence capture."
+    }
+  ],
+  "work_item_id": "043-codify-triad-subagent-skill-pattern",
+  "workflow": "gradient-go"
+}

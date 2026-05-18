@@ -1,0 +1,5 @@
+ .agents/skills/deliver/SKILL.md | 34 ++++++++++++++++++++++++++++------
+ .agents/skills/harness/SKILL.md |  8 ++++++++
+ docs/harness-engineering.md     | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 72 insertions(+), 6 deletions(-)
+

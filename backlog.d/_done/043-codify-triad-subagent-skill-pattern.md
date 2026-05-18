@@ -1,31 +1,31 @@
 ---
-id: 043-codify-triad-subagent-skill-pattern
-title: Codify triad sub-agent loops as a harness skill pattern
-status: ready
-lifecycle_stage: Intent
-module: Harness
-labels:
-  - harness
-  - skills
-  - agents
-  - quality
-dependencies:
-  - 041-simplify-harness-primitive-inventory
 acceptance:
-  - Harness engineering docs describe the planner/executor/critic triad as the default pattern for substantial skill-driven work.
-  - Gradient skill templates explain when to invoke planner, executor, and critic subagents, how to loop on critique, and when the pattern is too heavy.
-  - Repo-specific initialized skills can opt into the triad pattern without hardcoding one agent runtime or provider.
-  - The pattern preserves the operator as final decision-maker and requires executable evidence before closure.
-  - At least one Gradient-managed repo skill or fixture demonstrates the triad loop in a public-safe way.
+    - Harness engineering docs describe the planner/executor/critic triad as the default pattern for substantial skill-driven work.
+    - Gradient skill templates explain when to invoke planner, executor, and critic subagents, how to loop on critique, and when the pattern is too heavy.
+    - Repo-specific initialized skills can opt into the triad pattern without hardcoding one agent runtime or provider.
+    - The pattern preserves the operator as final decision-maker and requires executable evidence before closure.
+    - At least one Gradient-managed repo skill or fixture demonstrates the triad loop in a public-safe way.
+dependencies:
+    - 041-simplify-harness-primitive-inventory
 evidence_required:
-  - docs diff
-  - skill template diff
-  - public-safe fixture or example
-  - gradient validate
+    - docs diff
+    - skill template diff
+    - public-safe fixture or example
+    - gradient validate
+id: 043-codify-triad-subagent-skill-pattern
+labels:
+    - harness
+    - skills
+    - agents
+    - quality
+lifecycle_stage: Feedback
+module: Harness
 refs:
-  - docs/harness-engineering.md
-  - harness/default/manifest.json
-  - .agents/skills/
+    - docs/harness-engineering.md
+    - harness/default/manifest.json
+    - .agents/skills/
+status: done
+title: Codify triad sub-agent loops as a harness skill pattern
 ---
 
 # Codify triad sub-agent loops as a harness skill pattern

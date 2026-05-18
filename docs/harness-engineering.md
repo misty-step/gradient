@@ -126,6 +126,42 @@ useful for high-leverage design reviews, but routine skills should prefer
 compact ad hoc reviewer prompts when the lens is not reused often enough to
 deserve a named agent.
 
+## Triad Loop
+
+For substantial skill-driven work, Gradient's default quality loop is a
+planner -> executor -> critic triad:
+
+1. **Planner** clarifies the objective, non-goals, constraints, authority order,
+   repo anchors, implementation sequence, risks, and executable evidence.
+2. **Executor** performs the scoped work against that plan. In the default
+   harness this is the `builder` agent, but skills should describe the role as
+   executor so other runtimes can map it to their own worker primitive.
+3. **Critic** reviews the result against the plan, correctness, module depth,
+   simplicity, craft, and evidence. Blocking critique loops back into planning
+   or execution before closure.
+4. **Lead agent/operator** integrates the result and decides whether to ship.
+   Subagents advise or execute within bounded ownership; they do not replace
+   operator judgment or executable gates.
+
+Use the triad for work with meaningful uncertainty: new skills, repo tailoring,
+schema or profile changes, cross-module design, user-visible behavior, policy
+or context contracts, and changes where a bad plan would be expensive. Do not
+use it for tiny one-command tasks, mechanical formatting, obvious typo fixes,
+or read-only questions where a single agent can verify the answer directly.
+
+Skills opt in by naming:
+
+- the planner input and required context packet shape;
+- the executor ownership boundary and allowed files or modules;
+- the critic rubric and pass/fail threshold;
+- the evidence that ends the loop, such as tests, validation transcripts,
+  schema checks, screenshots, or policy outcomes.
+
+Keep the pattern runtime-neutral. A repository may implement it with Codex
+subagents, Claude Code subagents, OpenCode workers, a local fleet runner, or
+manual operator review. The durable contract is role separation plus evidence,
+not a provider-specific dispatch API.
+
 ## Guidance Placement Rule
 
 - Put a fact in `AGENTS.md` only when every session needs it.

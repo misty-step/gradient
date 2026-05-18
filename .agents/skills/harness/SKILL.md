@@ -27,6 +27,9 @@ cross-harness, public-safe, and honest about the absence of app CI.
 
 - Shared skills are canonical; harness-specific dirs are symlink bridges.
 - Shared agents are canonical; harness-specific agent dirs are projections.
+- Substantial workflow skills must declare triad handling with a `## Triad Use`
+  section or an explicit skip rationale. Use `references/triad-loop.md` for the
+  planner, executor, critic, operator decision, and evidence contract.
 - Workflow skills must cite this exact gate: The load-bearing ship gate is
   `./scripts/validate.sh`, plus reviewer judgment for lifecycle semantics in
   `docs/architecture.md` and `docs/module-contracts.md` when docs change.
@@ -39,3 +42,8 @@ cross-harness, public-safe, and honest about the absence of app CI.
 
 Check bridge resolution, native agent presence, resolved harness manifest,
 settings syntax, public-safe boundaries, and gate sentence drift.
+
+## References
+
+- `references/triad-loop.md`: provider-neutral planner/executor/critic loop
+  for substantial skills.

@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-043-codify-triad-subagent-skill-pattern-20260518t162614z",
+  "items": [
+    {
+      "body": "Harness engineering docs describe the planner/executor/critic triad as the default pattern for substantial skill-driven work.; Gradient skill templates explain when to invoke planner, executor, and critic subagents, how to loop on critique, and when the pattern is too heavy.; Repo-specific initialized skills can opt into the triad pattern without hardcoding one agent runtime or provider.; The pattern preserves the operator as final decision-maker and requires executable evidence before closure.; At least one Gradient-managed repo skill or fixture demonstrates the triad loop in a public-safe way.",
+      "citations": [
+        {
+          "label": "backlog.d/_done/043-codify-triad-subagent-skill-pattern.md",
+          "uri": "backlog.d/_done/043-codify-triad-subagent-skill-pattern.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:26:14Z",
+        "status": "current"
+      },
+      "id": "context-043-codify-triad-subagent-skill-pattern-20260518t162614z-work",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:26:14Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/043-codify-triad-subagent-skill-pattern.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T16:26:14Z",
+        "status": "current"
+      },
+      "id": "context-043-codify-triad-subagent-skill-pattern-20260518t162614z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T16:26:14Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 043-codify-triad-subagent-skill-pattern",
+  "schema_version": 1,
+  "scope": "work-run"
+}

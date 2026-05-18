@@ -1,0 +1,5 @@
+ M .agents/skills/deliver/SKILL.md
+ M .agents/skills/harness/SKILL.md
+ M docs/harness-engineering.md
+?? .agents/skills/harness/references/triad-loop.md
+

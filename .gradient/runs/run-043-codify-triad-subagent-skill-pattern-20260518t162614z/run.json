@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-043-codify-triad-subagent-skill-pattern-20260518t162614z/artifacts/git-status.txt",
+    ".gradient/runs/run-043-codify-triad-subagent-skill-pattern-20260518t162614z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-043-codify-triad-subagent-skill-pattern-20260518t162614z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-043-codify-triad-subagent-skill-pattern-20260518t162614z",
+  "ended_at": "2026-05-18T16:26:14Z",
+  "events": [
+    {
+      "at": "2026-05-18T16:26:14Z",
+      "summary": "Captured local supervised run ledger.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T16:26:14Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T16:26:14Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-043-codify-triad-subagent-skill-pattern-20260518t162614z",
+  "layer": "run-ledger",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T16:26:14Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "043-codify-triad-subagent-skill-pattern"
+  ]
+}
