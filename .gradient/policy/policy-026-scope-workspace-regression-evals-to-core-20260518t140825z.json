@@ -1,18 +1,21 @@
 {
   "$schema": "../../schemas/policy-outcome.schema.json",
-  "checks": [
+  "evidence_verdict": "sufficient",
+  "id": "policy-026-scope-workspace-regression-evals-to-core-20260518t140825z",
+  "verdict": "pass",
+  "work_item_id": "026-scope-workspace-regression-evals-to-core",
+  "fleet_run_id": "run-026-scope-workspace-regression-evals-to-core-20260518t140825z",
+  "reasons": [
+    "Go-backed validation gate."
+  ],
+  "missing_evidence": [],
+  "eval_results": [
     {
-      "name": "gradient validate",
+      "id": "eval-gradient-validate",
+      "runner": "gradient",
+      "suite": "local-validation",
       "status": "pass",
       "summary": "Go-backed validation gate."
     }
-  ],
-  "created_at": "2026-05-18T14:08:25Z",
-  "evidence_packet_id": "evidence-026-scope-workspace-regression-evals-to-core-20260518t140825z",
-  "evidence_verdict": "sufficient",
-  "id": "policy-026-scope-workspace-regression-evals-to-core-20260518t140825z",
-  "reviewer": "gradient-go",
-  "risks": [],
-  "verdict": "pass",
-  "work_item_id": "026-scope-workspace-regression-evals-to-core"
+  ]
 }

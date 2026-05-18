@@ -1,25 +1,25 @@
 ---
-id: 038-policy-evidence-trace-and-secrets-benchmark
-title: Benchmark policy, evidence, trace, and secrets options
-status: ready
-lifecycle_stage: Intent
-owner: gradient-core
 acceptance:
-  - Gradient has a decision matrix for Raindrop Workshop, Langfuse, LangSmith, promptfoo, OpenTelemetry, Helicone, and Infisical.
-  - The matrix classifies each concern as core contract, adapter, profile, policy pack, or private deployment binding.
-  - Policy docs define minimum subcontracts for EvidenceRequirement, EvalResult, PolicyOutcome, FeedbackRoute, TraceRef, and SecretRef.
-  - A default local policy path is proposed for solo use without requiring SaaS infrastructure.
-  - Enterprise path names how secrets, access control, audit logs, trace retention, redaction, and approval workflows plug in.
+    - Gradient has a decision matrix for Raindrop Workshop, Langfuse, LangSmith, promptfoo, OpenTelemetry, Helicone, and Infisical.
+    - The matrix classifies each concern as core contract, adapter, profile, policy pack, or private deployment binding.
+    - Policy docs define minimum subcontracts for EvidenceRequirement, EvalResult, PolicyOutcome, FeedbackRoute, TraceRef, and SecretRef.
+    - A default local policy path is proposed for solo use without requiring SaaS infrastructure.
+    - Enterprise path names how secrets, access control, audit logs, trace retention, redaction, and approval workflows plug in.
 evidence_required:
-  - research memo with citations
-  - docs diff or shaped follow-on context packet
-  - validation output if docs or schemas change
+    - research memo with citations
+    - docs diff or shaped follow-on context packet
+    - validation output if docs or schemas change
+id: 038-policy-evidence-trace-and-secrets-benchmark
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-  - docs/module-contracts.md
-  - docs/evals.md
-  - schemas/evidence-packet.schema.json
-  - schemas/policy-outcome.schema.json
-  - profiles/enterprise.yaml
+    - docs/module-contracts.md
+    - docs/evals.md
+    - schemas/evidence-packet.schema.json
+    - schemas/policy-outcome.schema.json
+    - profiles/enterprise.yaml
+status: done
+title: Benchmark policy, evidence, trace, and secrets options
 ---
 
 # Benchmark policy, evidence, trace, and secrets options

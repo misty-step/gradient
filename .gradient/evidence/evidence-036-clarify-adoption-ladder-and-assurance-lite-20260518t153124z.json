@@ -45,9 +45,18 @@
     "validation"
   ],
   "reviewer_risks": [],
-  "run_id": "run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
   "trace_refs": [],
   "unverified_claims": [],
   "work_item_id": "036-clarify-adoption-ladder-and-assurance-lite",
-  "workflow": "gradient-go"
+  "workflow": "gradient-go",
+  "fleet_run_id": "run-036-clarify-adoption-ladder-and-assurance-lite-20260518t153124z",
+  "harness_id": "local",
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output."
+    }
+  ]
 }

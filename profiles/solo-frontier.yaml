@@ -16,6 +16,15 @@ policy:
     tests: required
     verification_commands: required
     review_summary: recommended
+    trace_refs: optional
+    trace_backend: local
+  adapters:
+    trace:
+      preferred:
+        - raindrop
+  secrets:
+    secret_manager: operator_local
+    secret_values_logged: forbidden
 
 context:
   permissions: operator_local

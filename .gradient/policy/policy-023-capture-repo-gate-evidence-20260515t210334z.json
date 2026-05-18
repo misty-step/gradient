@@ -28,12 +28,16 @@
     {
       "id": "eval-local-validation-gate",
       "status": "pass",
-      "summary": "Local validation gate result captured as policy input."
+      "summary": "Local validation gate result captured as policy input.",
+      "runner": "gradient",
+      "suite": "local-validation"
     },
     {
       "id": "eval-repo-gate",
       "status": "pass",
-      "summary": "Configured repository gate result captured separately from Gradient validation."
+      "summary": "Configured repository gate result captured separately from Gradient validation.",
+      "runner": "gradient",
+      "suite": "local-validation"
     }
   ]
 }

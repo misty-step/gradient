@@ -217,6 +217,7 @@ docs/
   module-contracts.md   # stable module responsibilities and data contracts
   naming.md             # naming rationale and alternatives
   onboarding-playbook.md # first internal and enterprise rollout path
+  policy-evidence-reference.md # policy/evidence/trace/secrets adapters
   ownership.md          # publication and IP guidance
   reference-systems.md  # Spellbook, Olympus, Ramp, and external references
   source-dependencies.md # initial source repos for Harness, Work, and Fleet

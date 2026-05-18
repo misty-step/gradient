@@ -1,18 +1,21 @@
 {
   "$schema": "../../schemas/policy-outcome.schema.json",
-  "checks": [
+  "evidence_verdict": "sufficient",
+  "id": "policy-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
+  "verdict": "pass",
+  "work_item_id": "031-rebuild-repo-init-as-tailor-quality-harness-synthesis",
+  "fleet_run_id": "run-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
+  "reasons": [
+    "Go-backed validation gate."
+  ],
+  "missing_evidence": [],
+  "eval_results": [
     {
-      "name": "gradient validate",
+      "id": "eval-gradient-validate",
+      "runner": "gradient",
+      "suite": "local-validation",
       "status": "pass",
       "summary": "Go-backed validation gate."
     }
-  ],
-  "created_at": "2026-05-18T14:23:29Z",
-  "evidence_packet_id": "evidence-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
-  "evidence_verdict": "sufficient",
-  "id": "policy-031-rebuild-repo-init-as-tailor-quality-harness-synthesis-20260518t142329z",
-  "reviewer": "gradient-go",
-  "risks": [],
-  "verdict": "pass",
-  "work_item_id": "031-rebuild-repo-init-as-tailor-quality-harness-synthesis"
+  ]
 }

@@ -45,9 +45,18 @@
     "validation"
   ],
   "reviewer_risks": [],
-  "run_id": "run-026-scope-workspace-regression-evals-to-core-20260518t140825z",
   "trace_refs": [],
   "unverified_claims": [],
   "work_item_id": "026-scope-workspace-regression-evals-to-core",
-  "workflow": "gradient-go"
+  "workflow": "gradient-go",
+  "fleet_run_id": "run-026-scope-workspace-regression-evals-to-core-20260518t140825z",
+  "harness_id": "local",
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output."
+    }
+  ]
 }

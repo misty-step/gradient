@@ -17,12 +17,15 @@
   ],
   "additionalProperties": false,
   "properties": {
+    "$schema": { "type": "string" },
     "id": { "type": "string", "minLength": 1 },
     "work_item_id": { "type": "string", "minLength": 1 },
     "harness_id": { "type": "string", "minLength": 1 },
     "fleet_run_id": { "type": "string", "minLength": 1 },
     "context_bundle_id": { "type": "string", "minLength": 1 },
     "policy_outcome_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "workflow": { "type": "string", "minLength": 1 },
     "workflow_class": {
       "type": "string",
       "minLength": 1,
@@ -43,7 +46,11 @@
           { "required": ["artifact_path"] }
         ],
         "properties": {
-          "backend": { "enum": ["local", "raindrop", "langfuse", "helicone", "otlp"] },
+          "backend": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Adapter id, for example local, raindrop, langfuse, langsmith, helicone, or otlp."
+          },
           "trace_id": { "type": "string", "minLength": 1 },
           "uri": { "type": "string", "minLength": 1 },
           "artifact_path": { "type": "string", "minLength": 1 },

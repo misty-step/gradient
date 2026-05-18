@@ -5,7 +5,25 @@
   "type": "object",
   "required": ["id", "work_item_id", "fleet_run_id", "verdict", "reasons", "eval_results"],
   "additionalProperties": false,
+  "$defs": {
+    "evidenceRequirement": {
+      "type": "object",
+      "required": ["id", "kind", "required_for", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["work-item", "repo-gate", "test", "trace", "review", "approval", "secret-access", "rollback"] },
+        "required_for": { "enum": ["close", "merge", "promote", "run", "exception"] },
+        "description": { "type": "string", "minLength": 1 },
+        "satisfied_by": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
   "properties": {
+    "$schema": { "type": "string" },
     "id": { "type": "string", "minLength": 1 },
     "work_item_id": { "type": "string", "minLength": 1 },
     "fleet_run_id": { "type": "string", "minLength": 1 },
@@ -13,7 +31,12 @@
     "evidence_verdict": { "enum": ["sufficient", "sufficient_with_risks", "insufficient"] },
     "required_evidence": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          { "$ref": "#/$defs/evidenceRequirement" }
+        ]
+      }
     },
     "missing_evidence": {
       "type": "array",
@@ -31,12 +54,42 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "status", "summary"],
+        "required": ["id", "runner", "suite", "status", "summary"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "minLength": 1 },
+          "runner": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Eval adapter id, for example gradient, promptfoo, openai, langfuse, langsmith, or custom."
+          },
+          "suite": { "type": "string", "minLength": 1 },
           "status": { "enum": ["pass", "fail", "unverified"] },
+          "metric": { "type": "string", "minLength": 1 },
+          "score": { "type": "number" },
+          "threshold": { "type": "number" },
+          "artifact_ref": { "type": "string", "minLength": 1 },
           "summary": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "secret_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "ref", "purpose", "redaction"],
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Secret manager adapter id, for example infisical, vault, aws-secrets-manager, gcp-secret-manager, azure-key-vault, or other."
+          },
+          "ref": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "identity_ref": { "type": "string", "minLength": 1 },
+          "audit_ref": { "type": "string", "minLength": 1 },
+          "redaction": { "enum": ["value-never-recorded", "synthetic"] }
         }
       }
     }

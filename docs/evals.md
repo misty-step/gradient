@@ -135,9 +135,13 @@ Policy reads the packet and assigns an evidence verdict:
 - `insufficient` — required proof is missing or failed.
 
 Raw agent traces can feed evals and evidence packets, but Gradient should treat
-trace stores as adapters. Local files, Raindrop Workshop, Langfuse, Helicone,
-and OTLP can all satisfy the trace contract if they provide stable references,
-redaction status, and enough summary to reconstruct agent behavior.
+trace stores as adapters. Local files, Raindrop Workshop, Langfuse, LangSmith,
+Helicone, and OTLP can all satisfy the trace contract if they provide stable
+references, redaction status, and enough summary to reconstruct agent behavior.
+
+See [Policy, Evidence, Trace, And Secrets Reference](policy-evidence-reference.md)
+for the current adapter matrix and the minimum `TraceRef`, `EvalResult`,
+`PolicyOutcome`, `FeedbackRoute`, and `SecretRef` subcontracts.
 
 ## Change Gate
 

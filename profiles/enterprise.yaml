@@ -62,6 +62,18 @@ policy:
     risk_notes: required
     rollback_notes: required
     eval_delta: required_for_harness_changes
+    trace_refs: required_for_agent_runs
+    trace_backend: deployment_defined
+  adapters:
+    trace:
+      backend: deployment_defined
+      retention: deployment_defined
+    eval:
+      runners:
+        - promptfoo_or_equivalent
+        - llm_observability_platform
+    secrets:
+      backend: infisical_or_equivalent
 
 context:
   permissions: tenant_role_scoped

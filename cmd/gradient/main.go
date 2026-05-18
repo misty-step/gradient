@@ -1160,14 +1160,30 @@ func cmdCapture(args []string) error {
 		return err
 	}
 	verdict := "pass"
+	gateStatus := "pass"
 	if valErr != nil {
 		verdict = "needs_review"
+		gateStatus = "fail"
 	}
-	policy := anymap{"$schema": "../../schemas/policy-outcome.schema.json", "id": policyID, "work_item_id": id, "evidence_packet_id": evidenceID, "verdict": verdict, "evidence_verdict": "sufficient", "reviewer": "gradient-go", "created_at": now(), "checks": []anymap{{"name": "gradient validate", "status": verdict, "summary": "Go-backed validation gate."}}, "risks": []string{}}
+	policy := anymap{
+		"$schema":            "../../schemas/policy-outcome.schema.json",
+		"id":                 policyID,
+		"work_item_id":       id,
+		"fleet_run_id":       runID,
+		"verdict":            verdict,
+		"evidence_verdict":   "sufficient",
+		"acceptance_verdict": "partially_unverified",
+		"repo_gate_verdict":  gateStatus,
+		"missing_evidence":   []string{},
+		"required_evidence":  []anymap{{"id": "work-item", "kind": "work-item", "required_for": "close", "description": "Backlog work item with acceptance and required evidence.", "satisfied_by": []string{workPath}}, {"id": "validation", "kind": "repo-gate", "required_for": "close", "description": "Gradient validation gate output.", "satisfied_by": []string{filepath.Join(artifactDir, "validate.txt")}}},
+		"reasons":            []string{"Gradient validation gate was captured as policy input.", "Evidence packet links work, run, context, artifacts, and this policy outcome."},
+		"eval_results":       []anymap{{"id": "eval-local-validation-gate", "runner": "gradient", "suite": "local-validation", "status": gateStatus, "artifact_ref": filepath.Join(artifactDir, "validate.txt"), "summary": "Local validation gate result captured as policy input."}},
+		"secret_refs":        []anymap{},
+	}
 	if err := writeJSON(filepath.Join(".gradient/policy", policyID+".json"), policy); err != nil {
 		return err
 	}
-	evidence := anymap{"$schema": "../../schemas/evidence-packet.schema.json", "id": evidenceID, "work_item_id": id, "run_id": runID, "context_bundle_id": contextID, "policy_outcome_id": policyID, "workflow": "gradient-go", "created_at": now(), "required_artifact_kinds": []string{"work-item", "harness-resolution", "fleet-run", "context-bundle", "policy-outcome", "validation"}, "artifacts": []anymap{{"kind": "work-item", "path": workPath, "summary": asString(work["title"])}, {"kind": "harness-resolution", "path": ".gradient/harness/resolution.json", "summary": "Resolved harness contract."}, {"kind": "fleet-run", "path": filepath.Join(".gradient/runs", runID, "run.json"), "summary": "Local supervised run record."}, {"kind": "context-bundle", "path": filepath.Join(".gradient/context", contextID+".json"), "summary": "Context bundle."}, {"kind": "policy-outcome", "path": filepath.Join(".gradient/policy", policyID+".json"), "summary": "Policy outcome."}, {"kind": "validation", "path": filepath.Join(artifactDir, "validate.txt"), "summary": "Validation output."}}, "trace_refs": []anymap{}, "unverified_claims": []string{}, "reviewer_risks": []string{}}
+	evidence := anymap{"$schema": "../../schemas/evidence-packet.schema.json", "id": evidenceID, "work_item_id": id, "harness_id": defaultString(asString(res["id"]), "local"), "fleet_run_id": runID, "context_bundle_id": contextID, "policy_outcome_id": policyID, "workflow": "gradient-go", "created_at": now(), "required_artifact_kinds": []string{"work-item", "harness-resolution", "fleet-run", "context-bundle", "policy-outcome", "validation"}, "artifacts": []anymap{{"kind": "work-item", "path": workPath, "summary": asString(work["title"])}, {"kind": "harness-resolution", "path": ".gradient/harness/resolution.json", "summary": "Resolved harness contract."}, {"kind": "fleet-run", "path": filepath.Join(".gradient/runs", runID, "run.json"), "summary": "Local supervised run record."}, {"kind": "context-bundle", "path": filepath.Join(".gradient/context", contextID+".json"), "summary": "Context bundle."}, {"kind": "policy-outcome", "path": filepath.Join(".gradient/policy", policyID+".json"), "summary": "Policy outcome."}, {"kind": "validation", "path": filepath.Join(artifactDir, "validate.txt"), "summary": "Validation output."}}, "verification": []anymap{{"command": "gradient validate", "kind": "gradient-validation", "status": gateStatus, "summary": "Validation output captured during evidence capture."}}, "trace_refs": []anymap{}, "unverified_claims": []string{}, "reviewer_risks": []string{}}
 	if err := writeJSON(filepath.Join(".gradient/evidence", evidenceID+".json"), evidence); err != nil {
 		return err
 	}
@@ -1228,7 +1244,7 @@ func cmdReport(args []string) error {
 	if err := readJSON(target, &e); err != nil {
 		return err
 	}
-	fmt.Printf("# Gradient Evidence Report\n\nEvidence: %s\nWork: %s\nRun: %s\nPolicy: %s\n\nArtifacts:\n", e["id"], e["work_item_id"], e["run_id"], e["policy_outcome_id"])
+	fmt.Printf("# Gradient Evidence Report\n\nEvidence: %s\nWork: %s\nRun: %s\nPolicy: %s\n\nArtifacts:\n", e["id"], e["work_item_id"], e["fleet_run_id"], e["policy_outcome_id"])
 	for _, a := range e["artifacts"].([]any) {
 		m := obj(a)
 		fmt.Printf("- %s: %s\n", m["kind"], m["path"])

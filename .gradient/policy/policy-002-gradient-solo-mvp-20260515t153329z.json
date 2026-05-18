@@ -12,7 +12,10 @@
     {
       "id": "eval-local-validation-gate",
       "status": "pass",
-      "summary": "Local validation gate result captured as policy input."
+      "summary": "Local validation gate result captured as policy input.",
+      "runner": "gradient",
+      "suite": "local-validation"
     }
-  ]
+  ],
+  "missing_evidence": []
 }

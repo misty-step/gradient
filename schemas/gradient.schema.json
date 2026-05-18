@@ -126,6 +126,16 @@
         "autonomy": { "type": "string" },
         "approvals": { "type": "object", "additionalProperties": true },
         "audit": { "type": "object", "additionalProperties": true },
+        "adapters": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "trace": { "type": "object", "additionalProperties": true },
+            "eval": { "type": "object", "additionalProperties": true },
+            "secrets": { "type": "object", "additionalProperties": true },
+            "approvals": { "type": "object", "additionalProperties": true }
+          }
+        },
         "secrets": {
           "type": "object",
           "additionalProperties": false,
@@ -156,7 +166,7 @@
           "type": "object",
           "additionalProperties": true,
           "properties": {
-            "trace_backend": { "enum": ["local", "raindrop", "langfuse", "helicone", "otlp"] },
+            "trace_backend": { "enum": ["local", "raindrop", "langfuse", "langsmith", "helicone", "otlp", "deployment_defined"] },
             "retention": { "type": "string" },
             "tests": { "type": "string" },
             "verification_commands": { "type": "string" },

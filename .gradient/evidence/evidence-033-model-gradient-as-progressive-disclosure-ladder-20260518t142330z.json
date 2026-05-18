@@ -45,9 +45,18 @@
     "validation"
   ],
   "reviewer_risks": [],
-  "run_id": "run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
   "trace_refs": [],
   "unverified_claims": [],
   "work_item_id": "033-model-gradient-as-progressive-disclosure-ladder",
-  "workflow": "gradient-go"
+  "workflow": "gradient-go",
+  "fleet_run_id": "run-033-model-gradient-as-progressive-disclosure-ladder-20260518t142330z",
+  "harness_id": "local",
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output."
+    }
+  ]
 }

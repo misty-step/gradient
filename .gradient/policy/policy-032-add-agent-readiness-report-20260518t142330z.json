@@ -1,18 +1,21 @@
 {
   "$schema": "../../schemas/policy-outcome.schema.json",
-  "checks": [
+  "evidence_verdict": "sufficient",
+  "id": "policy-032-add-agent-readiness-report-20260518t142330z",
+  "verdict": "pass",
+  "work_item_id": "032-add-agent-readiness-report",
+  "fleet_run_id": "run-032-add-agent-readiness-report-20260518t142330z",
+  "reasons": [
+    "Go-backed validation gate."
+  ],
+  "missing_evidence": [],
+  "eval_results": [
     {
-      "name": "gradient validate",
+      "id": "eval-gradient-validate",
+      "runner": "gradient",
+      "suite": "local-validation",
       "status": "pass",
       "summary": "Go-backed validation gate."
     }
-  ],
-  "created_at": "2026-05-18T14:23:30Z",
-  "evidence_packet_id": "evidence-032-add-agent-readiness-report-20260518t142330z",
-  "evidence_verdict": "sufficient",
-  "id": "policy-032-add-agent-readiness-report-20260518t142330z",
-  "reviewer": "gradient-go",
-  "risks": [],
-  "verdict": "pass",
-  "work_item_id": "032-add-agent-readiness-report"
+  ]
 }

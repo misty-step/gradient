@@ -13,12 +13,17 @@
     {
       "id": "eval-public-safe-fixture",
       "status": "pass",
-      "summary": "No secret-like or customer-specific values are present in the golden workflow fixture."
+      "summary": "No secret-like or customer-specific values are present in the golden workflow fixture.",
+      "runner": "gradient",
+      "suite": "local-validation"
     },
     {
       "id": "eval-evidence-completeness",
       "status": "pass",
-      "summary": "Evidence references the work item, harness resolution, fleet run, context bundle, policy outcome, and feedback item."
+      "summary": "Evidence references the work item, harness resolution, fleet run, context bundle, policy outcome, and feedback item.",
+      "runner": "gradient",
+      "suite": "local-validation"
     }
-  ]
+  ],
+  "missing_evidence": []
 }

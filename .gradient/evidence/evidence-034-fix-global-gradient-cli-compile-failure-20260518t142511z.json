@@ -45,9 +45,18 @@
     "validation"
   ],
   "reviewer_risks": [],
-  "run_id": "run-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
   "trace_refs": [],
   "unverified_claims": [],
   "work_item_id": "034-fix-global-gradient-cli-compile-failure",
-  "workflow": "gradient-go"
+  "workflow": "gradient-go",
+  "fleet_run_id": "run-034-fix-global-gradient-cli-compile-failure-20260518t142511z",
+  "harness_id": "local",
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output."
+    }
+  ]
 }

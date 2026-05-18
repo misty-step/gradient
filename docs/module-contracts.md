@@ -60,6 +60,19 @@ Trace references are required only when agent behavior, replay, debugging,
 cost, retry behavior, or model/tool choice is under review. Otherwise they are
 optional linked artifacts.
 
+Trace references use the Evidence/Fleet shape:
+
+```ts
+type TraceRef = {
+  backend: string
+  trace_id: string
+  uri?: string
+  artifact_path?: string
+  redaction: "synthetic" | "redacted" | "redacted-export" | "public-safe"
+  summary: string
+}
+```
+
 Gradient validation also checks repo truth claims, because well-formed evidence
 is not useful if the harness lies about the repo. The authority order is:
 
@@ -259,6 +272,8 @@ Owns:
 - audit records;
 - feedback intake;
 - rollout and rollback gates.
+- trace sufficiency requirements and verdicts;
+- secret references and access evidence, but never secret values.
 
 Does not own:
 
@@ -269,15 +284,64 @@ Does not own:
 Minimum contract:
 
 ```ts
+type EvidenceRequirement = {
+  id: string
+  kind: "work-item" | "repo-gate" | "test" | "trace" | "review" | "approval" | "secret-access" | "rollback"
+  required_for: "close" | "merge" | "promote" | "run" | "exception"
+  description: string
+  satisfied_by?: string[]
+}
+
+type EvalResult = {
+  id: string
+  runner: string
+  suite: string
+  status: "pass" | "fail" | "unverified"
+  metric?: string
+  score?: number
+  threshold?: number
+  artifact_ref?: string
+  summary: string
+}
+
+type SecretRef = {
+  provider: string
+  ref: string
+  purpose: string
+  identity_ref?: string
+  audit_ref?: string
+  redaction: "value-never-recorded" | "synthetic"
+}
+
+type FeedbackRoute = {
+  source: "policy" | "evidence" | "eval" | "trace" | "review" | "operator"
+  classification: "bug" | "policy-gap" | "context-gap" | "harness-gap" | "workflow-gap" | "security"
+  severity: "low" | "medium" | "high" | "critical"
+  route: "backlog" | "profile" | "policy-pack" | "adapter" | "ignore"
+  linked_work_item?: string
+}
+
 type PolicyOutcome = {
-  runId: string
-  allowed: boolean
-  requiredEvidence: EvidenceRequirement[]
-  evalResults: EvalResult[]
-  feedbackRefs: FeedbackRef[]
-  rolloutDecision?: RolloutDecision
+  id: string
+  work_item_id: string
+  fleet_run_id: string
+  verdict: "pass" | "needs_review" | "blocked"
+  evidence_verdict?: "sufficient" | "sufficient_with_risks" | "insufficient"
+  required_evidence?: EvidenceRequirement[]
+  missing_evidence?: string[]
+  acceptance_verdict?: "proven" | "partially_unverified" | "failed"
+  repo_gate_verdict?: "pass" | "fail" | "unverified" | "not_required"
+  eval_results: EvalResult[]
+  secret_refs?: SecretRef[]
+  reasons: string[]
 }
 ```
+
+`schemas/policy-outcome.schema.json` is the canonical machine-readable
+`PolicyOutcome` contract. Trace references live in the evidence packet; Policy
+judges whether trace evidence is present, redacted, and sufficient. See
+[docs/policy-evidence-reference.md](policy-evidence-reference.md) for the tool
+decision matrix and default solo/enterprise policy paths.
 
 ## Context
 
