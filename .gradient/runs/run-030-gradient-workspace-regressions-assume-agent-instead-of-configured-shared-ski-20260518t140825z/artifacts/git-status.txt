@@ -1,0 +1,11 @@
+ D backlog.d/026-scope-workspace-regression-evals-to-core.md
+ M cmd/gradient/main.go
+?? .gradient/context/context-026-scope-workspace-regression-evals-to-core-20260518t140825z.json
+?? .gradient/evidence/evidence-026-scope-workspace-regression-evals-to-core-20260518t140825z.json
+?? .gradient/feedback/feedback-026-scope-workspace-regression-evals-to-core-20260518t140825z.json
+?? .gradient/policy/policy-026-scope-workspace-regression-evals-to-core-20260518t140825z.json
+?? .gradient/runs/
+?? backlog.d/_done/026-scope-workspace-regression-evals-to-core.md
+?? cmd/gradient/main_test.go
+?? scripts/test-target-eval-scope.sh
+

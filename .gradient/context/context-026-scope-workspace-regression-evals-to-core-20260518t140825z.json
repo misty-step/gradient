@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-026-scope-workspace-regression-evals-to-core-20260518t140825z",
+  "items": [
+    {
+      "body": "gradient eval passes in an initialized target workspace that uses a non-default shared skill root.; Core-only workspace adoption and upgrade regression tests run from the Gradient core checkout or an explicit source root, not from arbitrary target repos.; Target workspaces still run public-safe, evidence completeness, context provenance, trace, and policy evals.; The eval runner prints which suites were run and which core-only suites were skipped with a reason.; Add a regression fixture for a target repo whose `shared_skill_root` differs from Gradient core's default.",
+      "citation": "backlog.d/026-scope-workspace-regression-evals-to-core.md",
+      "freshness": "current-worktree",
+      "id": "context-026-scope-workspace-regression-evals-to-core-20260518t140825z-work",
+      "permission_label": "public-safe",
+      "source_uri": "backlog.d/026-scope-workspace-regression-evals-to-core.md",
+      "source_version": "git-worktree",
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citation": "docs/architecture.md",
+      "freshness": "current-worktree",
+      "id": "context-026-scope-workspace-regression-evals-to-core-20260518t140825z-architecture",
+      "permission_label": "public-safe",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 026-scope-workspace-regression-evals-to-core"
+}

@@ -1,20 +1,18 @@
 ---
-id: 030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root
-title: Gradient workspace regressions assume default shared skill root instead of
-  configured shared skill root
-status: ready
-lifecycle_stage: Intent
-owner: gradient-core
 acceptance:
-- Gradient should honor gradient.yaml harness.shared_skill_root; core-only tests
-  should not hard-code the default shared skill root.
-- Reproduce or explain the reported actual behavior.
-- Add validation or eval evidence that covers the fix.
+    - Gradient should honor gradient.yaml harness.shared_skill_root; core-only tests should not hard-code the default shared skill root.
+    - Reproduce or explain the reported actual behavior.
+    - Add validation or eval evidence that covers the fix.
 evidence_required:
-- feedback record
-- validation output
+    - feedback record
+    - validation output
+id: 030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-- .gradient/feedback/feedback-20260516t132604z-gradient-workspace-regressions-assume-agent-inst.json
+    - .gradient/feedback/feedback-20260516t132604z-gradient-workspace-regressions-assume-agent-inst.json
+status: done
+title: Gradient workspace regressions assume default shared skill root instead of configured shared skill root
 ---
 
 # Gradient workspace regressions assume default shared skill root instead of configured shared skill root

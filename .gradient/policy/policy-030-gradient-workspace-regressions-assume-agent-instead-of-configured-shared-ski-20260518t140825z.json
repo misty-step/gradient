@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/policy-outcome.schema.json",
+  "checks": [
+    {
+      "name": "gradient validate",
+      "status": "pass",
+      "summary": "Go-backed validation gate."
+    }
+  ],
+  "created_at": "2026-05-18T14:08:26Z",
+  "evidence_packet_id": "evidence-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z",
+  "evidence_verdict": "sufficient",
+  "id": "policy-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z",
+  "reviewer": "gradient-go",
+  "risks": [],
+  "verdict": "pass",
+  "work_item_id": "030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root"
+}

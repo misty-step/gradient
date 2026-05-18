@@ -1,28 +1,26 @@
 ---
-id: 026-scope-workspace-regression-evals-to-core
-title: Scope workspace regression evals to Gradient core
-status: ready
-lifecycle_stage: Policy/Eval
-owner: gradient-core
 acceptance:
-- gradient eval passes in an initialized target workspace that uses a
-  non-default shared skill root.
-- Core-only workspace adoption and upgrade regression tests run from the Gradient core checkout or an explicit source root, not from arbitrary target repos.
-- Target workspaces still run public-safe, evidence completeness, context provenance, trace, and policy evals.
-- The eval runner prints which suites were run and which core-only suites were skipped with a reason.
-- Add a regression fixture for a target repo whose `shared_skill_root` differs
-  from Gradient core's default.
+    - gradient eval passes in an initialized target workspace that uses a non-default shared skill root.
+    - Core-only workspace adoption and upgrade regression tests run from the Gradient core checkout or an explicit source root, not from arbitrary target repos.
+    - Target workspaces still run public-safe, evidence completeness, context provenance, trace, and policy evals.
+    - The eval runner prints which suites were run and which core-only suites were skipped with a reason.
+    - Add a regression fixture for a target repo whose `shared_skill_root` differs from Gradient core's default.
 evidence_required:
-- failing a dogfood workspace eval reproduction
-- fixed eval output in Gradient core
-- fixed eval output in a target workspace
-- validation output
+    - failing a dogfood workspace eval reproduction
+    - fixed eval output in Gradient core
+    - fixed eval output in a target workspace
+    - validation output
+id: 026-scope-workspace-regression-evals-to-core
+lifecycle_stage: Feedback
+owner: gradient-core
 refs:
-- scripts/eval-gradient.sh
-- scripts/test-evidence-truth.sh
-- scripts/test-workspace-adoption.sh
-- scripts/test-workspace-upgrade.sh
-- gradient.yaml
+    - scripts/eval-gradient.sh
+    - scripts/test-evidence-truth.sh
+    - scripts/test-workspace-adoption.sh
+    - scripts/test-workspace-upgrade.sh
+    - gradient.yaml
+status: done
+title: Scope workspace regression evals to Gradient core
 ---
 
 # Scope workspace regression evals to Gradient core

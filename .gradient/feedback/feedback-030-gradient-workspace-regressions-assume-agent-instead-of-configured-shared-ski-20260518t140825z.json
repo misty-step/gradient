@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T14:08:26Z",
+  "id": "feedback-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z",
+  "refs": [
+    ".gradient/evidence/evidence-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root",
+  "work_item_id": "030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root"
+}

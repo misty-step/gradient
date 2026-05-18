@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T14:08:25Z",
+  "id": "feedback-026-scope-workspace-regression-evals-to-core-20260518t140825z",
+  "refs": [
+    ".gradient/evidence/evidence-026-scope-workspace-regression-evals-to-core-20260518t140825z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 026-scope-workspace-regression-evals-to-core",
+  "work_item_id": "026-scope-workspace-regression-evals-to-core"
+}

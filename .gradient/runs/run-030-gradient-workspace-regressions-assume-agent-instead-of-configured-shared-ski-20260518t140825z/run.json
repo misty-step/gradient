@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z/artifacts/git-status.txt",
+    ".gradient/runs/run-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z",
+  "ended_at": "2026-05-18T14:08:26Z",
+  "events": [
+    {
+      "at": "2026-05-18T14:08:26Z",
+      "summary": "Captured local supervised work.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T14:08:26Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T14:08:26Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T14:08:26Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root"
+  ]
+}

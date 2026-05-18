@@ -554,20 +554,54 @@ func cmdEval() error {
 		return err
 	}
 	fmt.Println("PASS harness default contract")
+	coreRoot, coreReason := evalCoreRoot()
 	if os.Getenv("GRADIENT_SKIP_WORKSPACE_REGRESSIONS") == "1" {
-		fmt.Println("PASS workspace regressions skipped")
+		fmt.Println("SKIP core workspace regressions: GRADIENT_SKIP_WORKSPACE_REGRESSIONS=1")
+	} else if coreRoot == "" {
+		fmt.Println("SKIP core workspace regressions: " + coreReason)
 	} else {
-		for _, script := range []string{"./scripts/test-native-harness.sh", "./scripts/test-evidence-truth.sh", "./scripts/test-workspace-adoption.sh", "./scripts/test-workspace-upgrade.sh"} {
-			out, err := exec.Command(script).CombinedOutput()
+		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh"} {
+			path := filepath.Join(coreRoot, script)
+			out, err := exec.Command(path).CombinedOutput()
 			if err != nil {
 				fmt.Print(string(out))
-				return fmt.Errorf("%s failed: %w", script, err)
+				return fmt.Errorf("%s failed: %w", path, err)
 			}
-			fmt.Printf("PASS %s\n", filepath.Base(script))
+			fmt.Printf("PASS core workspace regression %s\n", filepath.Base(script))
 		}
 	}
 	fmt.Println("gradient evals passed")
 	return nil
+}
+
+func evalCoreRoot() (string, string) {
+	if configured := os.Getenv("GRADIENT_CORE_ROOT"); configured != "" {
+		clean := filepath.Clean(os.ExpandEnv(configured))
+		if isGradientCore(clean) {
+			return clean, "configured by GRADIENT_CORE_ROOT"
+		}
+		return "", "GRADIENT_CORE_ROOT is not a Gradient core checkout"
+	}
+	if isGradientCore(root) {
+		return root, "current checkout is Gradient core"
+	}
+	return "", "current repo is an initialized target workspace, not Gradient core"
+}
+
+func isGradientCore(dir string) bool {
+	required := []string{
+		"docs/architecture.md",
+		"docs/module-contracts.md",
+		"harness/default/manifest.json",
+		"cmd/gradient/main.go",
+	}
+	for _, path := range required {
+		if !exists(filepath.Join(dir, path)) {
+			return false
+		}
+	}
+	b, err := os.ReadFile(filepath.Join(dir, "README.md"))
+	return err == nil && strings.Contains(string(b), "Gradient is an opinionated operating package")
 }
 
 func in(s string, xs ...string) bool {
@@ -1225,7 +1259,7 @@ func cmdInit(args []string) error {
 	}
 	targetRoot := strings.TrimSpace(string(out))
 	fmt.Println("resolved git worktree root:", targetRoot)
-	dirs := []string{"backlog.d/_done", ".gradient/context", ".gradient/evidence", ".gradient/feedback", ".gradient/harness", ".gradient/policy", ".gradient/runs", "evals", "examples/golden-workflows", "scripts/lib"}
+	dirs := []string{"backlog.d/_done", ".gradient/context", ".gradient/evidence", ".gradient/feedback", ".gradient/harness", ".gradient/policy", ".gradient/runs", "examples/golden-workflows", "scripts/lib"}
 	for _, d := range dirs {
 		_ = os.MkdirAll(filepath.Join(targetRoot, d), 0o755)
 	}

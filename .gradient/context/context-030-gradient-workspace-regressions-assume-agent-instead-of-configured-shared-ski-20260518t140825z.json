@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "id": "context-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z",
+  "items": [
+    {
+      "body": "Gradient should honor gradient.yaml harness.shared_skill_root; core-only tests should not hard-code the default shared skill root.; Reproduce or explain the reported actual behavior.; Add validation or eval evidence that covers the fix.",
+      "citation": "backlog.d/030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root.md",
+      "freshness": "current-worktree",
+      "id": "context-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z-work",
+      "permission_label": "public-safe",
+      "source_uri": "backlog.d/030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root.md",
+      "source_version": "git-worktree",
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citation": "docs/architecture.md",
+      "freshness": "current-worktree",
+      "id": "context-030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-ski-20260518t140825z-architecture",
+      "permission_label": "public-safe",
+      "source_uri": "docs/architecture.md",
+      "source_version": "git-worktree",
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 030-gradient-workspace-regressions-assume-agent-instead-of-configured-shared-skill-root"
+}

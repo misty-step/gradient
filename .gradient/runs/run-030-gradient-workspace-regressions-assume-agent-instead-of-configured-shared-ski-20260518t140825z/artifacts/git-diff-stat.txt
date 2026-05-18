@@ -1,0 +1,4 @@
+ ...026-scope-workspace-regression-evals-to-core.md | 80 ----------------------
+ cmd/gradient/main.go                               | 46 +++++++++++--
+ 2 files changed, 40 insertions(+), 86 deletions(-)
+
