@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/046-gradient-quality-eval-system.md",
+      "summary": "Add reusable Gradient quality eval system"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-046-gradient-quality-eval-system-20260518t171257z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-046-gradient-quality-eval-system-20260518t171257z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/artifacts/validate.txt",
+      "summary": "Validation output."
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/artifacts/evidence-go-test-cmd-gradient.txt",
+      "summary": "go test ./cmd/gradient"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/artifacts/evidence-scripts-gradient-sh-eval.txt",
+      "summary": "./scripts/gradient.sh eval"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/artifacts/evidence-scripts-gradient-sh-eval---report-tmp-gradient-eval-report-json.txt",
+      "summary": "./scripts/gradient.sh eval --report /tmp/gradient-eval-report.json"
+    },
+    {
+      "kind": "required-evidence",
+      "path": ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/artifacts/evidence-scripts-gradient-sh-validate.txt",
+      "summary": "./scripts/gradient.sh validate"
+    }
+  ],
+  "context_bundle_id": "context-046-gradient-quality-eval-system-20260518t171257z",
+  "created_at": "2026-05-18T17:13:43Z",
+  "fleet_run_id": "run-046-gradient-quality-eval-system-20260518t171257z",
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "evidence-046-gradient-quality-eval-system-20260518t171257z",
+  "policy_outcome_id": "policy-046-gradient-quality-eval-system-20260518t171257z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "trace_refs": [],
+  "unverified_claims": [],
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output captured during evidence capture."
+    },
+    {
+      "command": "go test ./cmd/gradient",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "./scripts/gradient.sh eval",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "./scripts/gradient.sh eval --report /tmp/gradient-eval-report.json",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    },
+    {
+      "command": "./scripts/gradient.sh validate",
+      "kind": "repo-gate",
+      "status": "pass",
+      "summary": "Required evidence command captured from work item."
+    }
+  ],
+  "work_item_id": "046-gradient-quality-eval-system",
+  "workflow": "gradient-go"
+}

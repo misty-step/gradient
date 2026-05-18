@@ -1,0 +1,8 @@
+ M cmd/gradient/main.go
+ M cmd/gradient/main_test.go
+ M docs/policy-evidence-reference.md
+?? backlog.d/046-gradient-quality-eval-system.md
+?? docs/evals-and-benchmarks.md
+?? evals/gradient-quality-fixtures.json
+?? schemas/eval-report.schema.json
+

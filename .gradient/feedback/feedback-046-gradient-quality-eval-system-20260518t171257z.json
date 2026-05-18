@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T17:13:43Z",
+  "id": "feedback-046-gradient-quality-eval-system-20260518t171257z",
+  "refs": [
+    ".gradient/evidence/evidence-046-gradient-quality-eval-system-20260518t171257z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 046-gradient-quality-eval-system",
+  "work_item_id": "046-gradient-quality-eval-system"
+}

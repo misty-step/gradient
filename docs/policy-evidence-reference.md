@@ -146,6 +146,12 @@ Solo Gradient should work without SaaS:
 5. `gradient close <work-item>` refuses closure until evidence exists and policy
    has enough proof.
 
+`evals/gradient-quality-fixtures.json` is the first Policy-owned quality suite
+for Gradient itself. It names the module, rationale, runner, command, and
+summary for each deterministic quality gate. This keeps ad hoc regression
+scripts inside a reusable Policy/Eval contract while leaving room for later
+trace-backed, dataset-backed, or external-runner benchmarks.
+
 This is intentionally filesystem-first. It gives an individual useful evidence
 discipline before they adopt a hosted trace store, eval service, or secret
 manager.

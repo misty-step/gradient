@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/artifacts/git-status.txt",
+    ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-046-gradient-quality-eval-system-20260518t171257z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-046-gradient-quality-eval-system-20260518t171257z",
+  "ended_at": "2026-05-18T17:13:43Z",
+  "events": [
+    {
+      "at": "2026-05-18T17:13:43Z",
+      "summary": "Captured local supervised run ledger.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T17:13:43Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T17:13:43Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-046-gradient-quality-eval-system-20260518t171257z",
+  "layer": "run-ledger",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T17:13:43Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "046-gradient-quality-eval-system"
+  ]
+}

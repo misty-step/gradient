@@ -14,6 +14,27 @@ func TestEvaluateReadinessFixtures(t *testing.T) {
 	}
 }
 
+func TestEvaluateGradientQualityFixtures(t *testing.T) {
+	wd, err := os.Getwd()
+	if err != nil {
+		t.Fatalf("getwd: %v", err)
+	}
+	repo := filepath.Clean(filepath.Join(wd, "..", ".."))
+	if err := os.Chdir(repo); err != nil {
+		t.Fatalf("chdir repo: %v", err)
+	}
+	t.Cleanup(func() {
+		_ = os.Chdir(wd)
+	})
+	results, err := evaluateGradientQualityFixtures("evals/gradient-quality-fixtures.json", "")
+	if err != nil {
+		t.Fatalf("evaluate quality fixtures: %v", err)
+	}
+	if len(results) == 0 {
+		t.Fatalf("expected quality fixture results")
+	}
+}
+
 func TestAssessReadinessAndRouteRemediations(t *testing.T) {
 	repo := t.TempDir()
 	mustWriteFile(t, filepath.Join(repo, "gradient.yaml"), []byte("name: fixture\n"))

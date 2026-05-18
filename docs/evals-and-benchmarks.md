@@ -1,0 +1,108 @@
+# Evals And Benchmarks
+
+Gradient's eval system starts as deterministic local QA and should grow into
+the Policy module's reusable benchmark surface.
+
+## Design Direction
+
+Gradient should evaluate the system it actually ships:
+
+- **Structural tests** prove schemas, profiles, work records, harness
+  projections, and public-safe artifacts are coherent.
+- **Quality fixtures** encode product promises as deterministic cases with a
+  named module, rationale, runner, and pass/fail result.
+- **Evidence and policy checks** prove that work cannot close without recorded
+  proof and a passing policy outcome.
+- **Trace-backed evals** come later, when agent behavior itself is under review.
+  The trace backend is an adapter; Gradient stores redacted trace references and
+  eval results.
+- **External runners** such as promptfoo, OpenAI evals, Langfuse, LangSmith, or
+  Raindrop belong behind Policy runners or profile bindings, not in core module
+  semantics.
+
+The first durable rule is to prefer code-graded fixtures whenever the claim can
+be made deterministic. LLM-graded evals are useful for harness quality and
+semantic judgment, but they should be introduced only with explicit rubrics,
+calibration examples, and recorded grader versions.
+
+## Current Implementation
+
+`gradient eval` runs:
+
+1. public-safe scanning;
+2. existing structural fixtures for security, trace requirements, readiness,
+   context provenance, policy verdicts, and harness resolution;
+3. quality gates from `evals/gradient-quality-fixtures.json`;
+4. core workspace regression scripts when running inside the Gradient checkout.
+
+The quality fixture format is intentionally small:
+
+```json
+{
+  "suites": [
+    {
+      "id": "harness-tailoring",
+      "module": "Harness",
+      "policy_stage": "Policy/Eval",
+      "rationale": "Why this suite matters",
+      "cases": [
+        {
+          "id": "source-backed-product-gates",
+          "runner": "local-command",
+          "command": "scripts/test-tailoring-generality.sh",
+          "summary": "What this proves"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Supported first-pass runners:
+
+- `local-command`: runs a deterministic local command.
+- `internal-readiness-fixtures`: runs Gradient's readiness fixture evaluator.
+
+`gradient eval --report <path>` writes a public-safe report with the quality
+gate results. The default `gradient eval` remains side-effect free.
+
+## Initial Benchmark Themes
+
+The first suites measure the mistakes Gradient has already made:
+
+- **Harness tailoring:** repo init must be specific when target evidence is
+  specific and conservative when target evidence is weak.
+- **Agent readiness:** Gradient must distinguish low-readiness repos from repos
+  prepared for governed agent work.
+- **Evidence policy loop:** Gradient must record required evidence and block
+  closure unless policy proves acceptance.
+
+Future suites should add:
+
+- harness guidance length, specificity, and source-grounding checks;
+- generated harness comparison against golden synthetic repositories;
+- trace-backed agent-behavior evals for planning, tool use, and closure;
+- cost, latency, and run-length benchmarks for local fleet workflows;
+- policy-pack evals for secrets, approvals, trace retention, and redaction.
+
+## Research Basis
+
+- OpenAI recommends starting agent workflow evaluation with traces while
+  debugging, then moving to datasets and eval runs once "good" is repeatable.
+- OpenAI trace grading frames traces as end-to-end records of model calls, tool
+  calls, guardrails, and handoffs that can be graded for regressions.
+- Anthropic's eval guidance recommends task-specific evals, automated grading
+  when possible, and code-based grading as the fastest and most reliable method.
+- Claude Code best practices emphasize giving agents verification criteria such
+  as tests, screenshots, or expected outputs.
+- Promptfoo's coding-agent eval guidance stresses that coding agents must be
+  evaluated as systems, including intermediate steps, tool access, side effects,
+  cost, latency, and harness architecture.
+
+Sources:
+
+- https://developers.openai.com/api/docs/guides/agent-evals
+- https://developers.openai.com/api/docs/guides/trace-grading
+- https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+- https://code.claude.com/docs/en/best-practices
+- https://www.promptfoo.dev/docs/guides/evaluate-coding-agents/

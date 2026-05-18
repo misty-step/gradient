@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "description": "Policy-owned quality gates for Gradient itself. These start as deterministic local fixtures and can later grow into trace, dataset, and external-runner benchmarks.",
+  "suites": [
+    {
+      "id": "harness-tailoring",
+      "module": "Harness",
+      "policy_stage": "Policy/Eval",
+      "rationale": "Gradient's repo initialization must generate stack-specific guidance only from target evidence while keeping Gradient's own harness principles general.",
+      "cases": [
+        {
+          "id": "source-backed-product-gates",
+          "runner": "local-command",
+          "command": "scripts/test-tailoring-generality.sh",
+          "summary": "Repo init preserves documented nonstandard gates, discovers executable gates, and does not infer commands from sparse manifests or prose."
+        },
+        {
+          "id": "incident-regression-target-harness",
+          "runner": "local-command",
+          "command": "scripts/test-tailored-repo-init.sh",
+          "summary": "Repo init still handles the original mature-harness incident fixture without replacing product gates with Gradient gates."
+        }
+      ]
+    },
+    {
+      "id": "agent-readiness",
+      "module": "Policy",
+      "policy_stage": "Policy/Eval",
+      "rationale": "Gradient should measure whether a repository is ready for governed agent work before recommending higher-autonomy workflows.",
+      "cases": [
+        {
+          "id": "low-high-readiness-calibration",
+          "runner": "internal-readiness-fixtures",
+          "path": "evals/readiness-fixtures.json",
+          "summary": "Readiness scoring separates sparse repositories from high-readiness repositories using deterministic fixture calibration."
+        }
+      ]
+    },
+    {
+      "id": "evidence-policy-loop",
+      "module": "Policy",
+      "policy_stage": "Policy/Eval",
+      "rationale": "Gradient's solo loop should require evidence before closure and record required checks in policy outcomes.",
+      "cases": [
+        {
+          "id": "work-capture-close-regression",
+          "runner": "local-command",
+          "command": "scripts/test-work-v1.sh",
+          "summary": "The work adapter, capture command, policy outcome, and close gate cooperate without allowing unsupported closure."
+        }
+      ]
+    }
+  ]
+}

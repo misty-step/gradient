@@ -42,7 +42,7 @@ func main() {
 	case "resolve":
 		err = cmdResolve()
 	case "eval":
-		err = cmdEval()
+		err = cmdEval(args)
 	case "readiness":
 		err = cmdReadiness(args)
 	case "work":
@@ -104,7 +104,7 @@ commands:
   validate                    validate Gradient profiles, harness, work, and artifacts
   resolve                     derive .gradient/harness/resolution.json from gradient.yaml
   capture <backlog-item.md>    capture evidence for a backlog.d work item
-  eval                        run Gradient structural evals
+  eval [--report path]        run Gradient structural evals and quality gates
   readiness [--route backlog] generate a repo readiness report and optional backlog remediation items
   close <backlog-item.md>      close work only after evidence and policy pass
   report [--latest|evidence]   print a human-readable Gradient evidence report
@@ -245,6 +245,13 @@ func stringSlice(v any) []string {
 		return x
 	}
 	return out
+}
+
+func anySlice(v any) []any {
+	if xs, ok := v.([]any); ok {
+		return xs
+	}
+	return nil
 }
 
 func obj(v any) anymap {
@@ -872,11 +879,20 @@ func validatePublicSafe() error {
 	return nil
 }
 
-func cmdEval() error {
+func cmdEval(args []string) error {
+	reportPath := ""
+	for i := 0; i < len(args); i++ {
+		switch {
+		case args[i] == "--report" && i+1 < len(args):
+			reportPath, i = args[i+1], i+1
+		default:
+			return errors.New("usage: gradient eval [--report <path>]")
+		}
+	}
 	if err := validatePublicSafe(); err != nil {
 		return err
 	}
-	for _, path := range []string{"evals/security-fixtures.json", "evals/trace-fixtures.json", "evals/readiness-fixtures.json"} {
+	for _, path := range []string{"evals/security-fixtures.json", "evals/trace-fixtures.json", "evals/readiness-fixtures.json", "evals/gradient-quality-fixtures.json"} {
 		var v any
 		if err := readJSON(path, &v); err != nil {
 			return err
@@ -924,12 +940,25 @@ func cmdEval() error {
 		return err
 	}
 	fmt.Println("PASS harness default contract")
+	var qualityResults []qualityEvalResult
 	coreRoot, coreReason := evalCoreRoot()
 	if os.Getenv("GRADIENT_SKIP_WORKSPACE_REGRESSIONS") == "1" {
 		fmt.Println("SKIP core workspace regressions: GRADIENT_SKIP_WORKSPACE_REGRESSIONS=1")
 	} else if coreRoot == "" {
 		fmt.Println("SKIP core workspace regressions: " + coreReason)
 	} else {
+		artifactDir := ""
+		if reportPath != "" {
+			artifactDir = filepath.Join(filepath.Dir(reportPath), strings.TrimSuffix(filepath.Base(reportPath), filepath.Ext(reportPath))+"-artifacts")
+		}
+		var err error
+		qualityResults, err = evaluateGradientQualityFixtures("evals/gradient-quality-fixtures.json", artifactDir)
+		if err != nil {
+			return err
+		}
+		for _, result := range qualityResults {
+			fmt.Printf("PASS quality gate %s/%s\n", result.Suite, result.ID)
+		}
 		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-work-v1.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-tailored-repo-init.sh", "scripts/test-tailoring-generality.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
 			path := filepath.Join(coreRoot, script)
 			out, err := exec.Command(path).CombinedOutput()
@@ -940,8 +969,97 @@ func cmdEval() error {
 			fmt.Printf("PASS core workspace regression %s\n", filepath.Base(script))
 		}
 	}
+	if reportPath != "" {
+		if len(qualityResults) == 0 {
+			return errors.New("eval report requested, but Gradient quality gates only run in the core checkout")
+		}
+		if err := writeEvalReport(reportPath, qualityResults); err != nil {
+			return err
+		}
+		fmt.Println("wrote eval report " + reportPath)
+	}
 	fmt.Println("gradient evals passed")
 	return nil
+}
+
+type qualityEvalResult struct {
+	ID          string `json:"id"`
+	Suite       string `json:"suite"`
+	Module      string `json:"module"`
+	Runner      string `json:"runner"`
+	Status      string `json:"status"`
+	Summary     string `json:"summary"`
+	ArtifactRef string `json:"artifact_ref,omitempty"`
+}
+
+func evaluateGradientQualityFixtures(path, artifactDir string) ([]qualityEvalResult, error) {
+	var root anymap
+	if err := readJSON(path, &root); err != nil {
+		return nil, err
+	}
+	var results []qualityEvalResult
+	for _, suiteAny := range anySlice(root["suites"]) {
+		suite := obj(suiteAny)
+		suiteID := asString(suite["id"])
+		module := defaultString(asString(suite["module"]), "Policy")
+		if suiteID == "" {
+			return nil, fmt.Errorf("%s has suite without id", path)
+		}
+		for _, caseAny := range anySlice(suite["cases"]) {
+			c := obj(caseAny)
+			id := asString(c["id"])
+			runner := asString(c["runner"])
+			if id == "" || runner == "" {
+				return nil, fmt.Errorf("%s suite %s has case without id or runner", path, suiteID)
+			}
+			result := qualityEvalResult{ID: id, Suite: suiteID, Module: module, Runner: runner, Status: "pass", Summary: defaultString(asString(c["summary"]), id)}
+			switch runner {
+			case "local-command":
+				command := asString(c["command"])
+				if command == "" {
+					return nil, fmt.Errorf("%s/%s missing command", suiteID, id)
+				}
+				out, err := exec.Command("sh", "-c", command).CombinedOutput()
+				if artifactDir != "" {
+					result.ArtifactRef = writeQualityEvalArtifact(artifactDir, suiteID, id, out)
+				}
+				if err != nil {
+					return nil, fmt.Errorf("quality gate %s/%s failed: %w\n%s", suiteID, id, err, string(out))
+				}
+			case "internal-readiness-fixtures":
+				fixturePath := defaultString(asString(c["path"]), "evals/readiness-fixtures.json")
+				if err := evaluateReadinessFixtures(fixturePath); err != nil {
+					return nil, fmt.Errorf("quality gate %s/%s failed: %w", suiteID, id, err)
+				}
+				result.ArtifactRef = fixturePath
+			default:
+				return nil, fmt.Errorf("quality gate %s/%s has unknown runner %q", suiteID, id, runner)
+			}
+			results = append(results, result)
+		}
+	}
+	if len(results) == 0 {
+		return nil, fmt.Errorf("%s has no quality gates", path)
+	}
+	return results, nil
+}
+
+func writeQualityEvalArtifact(dir, suiteID, caseID string, out []byte) string {
+	_ = os.MkdirAll(dir, 0o755)
+	path := filepath.Join(dir, slug(suiteID+"-"+caseID)+".txt")
+	_ = os.WriteFile(path, append(out, '\n'), 0o644)
+	return path
+}
+
+func writeEvalReport(path string, results []qualityEvalResult) error {
+	report := anymap{
+		"$schema":    "../schemas/eval-report.schema.json",
+		"id":         "eval-report-" + stamp(),
+		"created_at": now(),
+		"runner":     "gradient",
+		"results":    results,
+	}
+	return writeJSON(path, report)
 }
 
 func evalCoreRoot() (string, string) {
