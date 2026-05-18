@@ -1,0 +1,10 @@
+suite: harness-tailoring
+id: source-backed-product-gates
+module: Harness
+scope: gradient-core
+command: scripts/test-tailoring-generality.sh
+exit_status: 0
+assertion: Repo init preserves documented nonstandard gates, discovers executable gates, and does not infer commands from sparse manifests or prose.
+
+--- output ---
+tailoring generality regression passed

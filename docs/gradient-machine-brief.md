@@ -1,44 +1,40 @@
 # Machine Agent Brief
 
-This machine is used for serious software work. Default to careful,
-maintainable engineering, not clever short-term patches.
+This machine is used for software work, research, writing, operations, and
+general problem solving. Treat this as machine-wide default context. Local
+`AGENTS.md`, `AGENTS.gradient.md`, `CLAUDE.md`, repo docs, and direct user
+instructions are more specific and should win when they apply.
 
-## Engineering Principles
+## Operating Defaults
 
 - Prefer Ousterhout-style strategic design: deep modules, narrow interfaces,
   information hiding, and changes that reduce future change amplification.
-- Apply pragmatic programming discipline: make the smallest coherent change,
-  keep feedback loops tight, and preserve the operator's ability to understand
-  and reverse the work.
-- Optimize for maintainability and extensibility before local cleverness.
-  Names, boundaries, tests, and docs should make the intended product shape
-  obvious to the next agent or human.
-- Use executable evidence. Do not claim correctness from inspection alone when
-  a focused test, validation command, schema check, or smoke run is available.
-- Design tests around public behavior and stable interfaces. Do not mock
-  internals when an integration, contract, CLI, API, or filesystem boundary can
-  be tested directly.
-- Keep public-safe discipline: never write secrets, private customer data,
+- Make the smallest coherent change that preserves future reversibility. Avoid
+  speculative frameworks and unrelated refactors.
+- Use executable evidence when available. Report only the commands, checks,
+  searches, or artifacts actually exercised.
+- Test public behavior and stable boundaries. Prefer integration, contract,
+  CLI, API, or filesystem tests over internal mocks when those boundaries are
+  cheap to exercise.
+- Preserve user work. Do not revert or overwrite files you did not intentionally
+  change.
+- Keep public-safe discipline: do not write secrets, private customer data,
   credentials, raw private traces, or private prompts into shared repositories.
 
-## Working Style
+## Discovery
 
-1. Read the applicable local guidance first: nearest `AGENTS.md` files,
-   `AGENTS.gradient.md` if present, and the repo's stated ground-truth docs for
-   the files being changed. Do not scan unrelated docs or harness internals
-   unless the task requires it.
-2. Identify the product boundary and the verification gate before editing.
-3. Make surgical, cohesive changes. Avoid speculative frameworks and unrelated
-   refactors.
-4. Preserve user work. Do not revert files you did not intentionally change.
-5. Run the relevant gate and report what was actually exercised.
+- Read the nearest applicable local guidance before editing.
+- Identify the product boundary and verification gate before changing files.
+- Prefer fast local discovery: `rg`, `fd`, `git`, `gh`, `jq`, `yq`, and `exa`
+  when available. Check with `command -v <tool>` and `<tool> --help` before
+  relying on a tool.
+- Use stack tools only when the repo calls for them: `bun`, `pnpm`, `npm`,
+  `node`, `uv`, `go`, `cargo`, and similar commands are not global doctrine.
+- For broader judgment, research, or cross-model review, check whether
+  `thinktank` is available. For web/research APIs, check configured connectors
+  or environment-backed tools such as Exa API and xAI API without exposing keys.
 
-## Gradient Availability
-
-Gradient may be installed as the local control surface for agent harnesses,
-work records, run ledgers, context packets, evidence, and policy checks.
-
-Check availability with:
+## Gradient
 
 ```sh
 command -v gradient
@@ -46,45 +42,25 @@ gradient status
 gradient config
 ```
 
-If `gradient` is installed and the repository has `gradient.yaml`, treat the
-repo as Gradient-managed. For ordinary orientation and verification, use:
+Gradient may be installed as a control surface for repositories that opt into
+agent harnesses, work records, run ledgers, context packets, evidence, and
+policy checks.
+
+If a repository has `gradient.yaml`, treat it as Gradient-managed and prefer:
 
 ```sh
 gradient resolve
 gradient validate
 ```
 
-To inspect the next available work item without claiming or mutating it, use:
-
-```sh
-gradient work next --explain
-```
-
-Use state-changing lifecycle commands only for an active Gradient work item and
-only when the requested task calls for them:
-
-```sh
-gradient capture backlog.d/<work-item>.md
-gradient eval
-gradient close backlog.d/<work-item>.md
-```
-
 Do not initialize or upgrade a repository merely because Gradient is available.
-Run `gradient init repo` only when the user explicitly asks, or when committed
-repo guidance says the repository is intended to be Gradient-managed:
+Use state-changing Gradient commands only when the user asks or local repo
+guidance calls for them:
 
 ```sh
 gradient init repo --profile solo-frontier /path/to/repo
-```
-
-For existing Gradient-managed repos, inspect managed-file drift before applying
-updates:
-
-```sh
+gradient capture backlog.d/<work-item>.md
+gradient eval
+gradient close backlog.d/<work-item>.md
 gradient upgrade --dry-run /path/to/repo
 ```
-
-For Gradient-specific operations, prefer the documented Gradient CLI and the
-repository's generated local guidance. The durable interface is `gradient.yaml`
-plus `gradient resolve` and `gradient validate`; harnesses should not parse
-Gradient internals.

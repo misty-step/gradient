@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-target-eval-scope
+module: Policy
+scope: gradient-core
+command: scripts/test-target-eval-scope.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-target-eval-scope.sh
+
+--- output ---
+target eval scope regression passed

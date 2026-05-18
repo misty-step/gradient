@@ -11,6 +11,36 @@ policy_packs:
   - evidence-required
   - security-defaults
   - trace-reference-boundary
+supply_chain:
+  release_delay:
+    minimum_age_seconds: 259200
+    scope:
+      - direct_dependencies
+      - transitive_dependencies
+      - new_resolutions
+      - lockfile_updates
+    enforcement: adapter_required
+    exception_policy:
+      adapter: backlog.d
+      required_fields:
+        - owner
+        - package
+        - reason
+        - expires_at
+        - approver
+        - risk
+        - compensating_control
+      expiry_required: true
+      approval_required: true
+    evidence_required:
+      - active package-manager adapter or deployment-specific enforcement mapping
+      - locked dependency graph artifact
+      - frozen install command or equivalent reproducible install proof
+      - release-delay exception log when exemptions exist
+    notes: >
+      This is a package-ecosystem-neutral supply-chain delay. Package managers
+      may implement it as version-age filtering, registry quarantine, mirror
+      promotion delay, allowlist approval, or another adapter-owned control.
 harness_packs:
   - codex-primary
   - claude-code-compatible

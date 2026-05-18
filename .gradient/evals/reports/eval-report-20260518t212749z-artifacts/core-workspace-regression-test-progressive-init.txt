@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-progressive-init
+module: Policy
+scope: gradient-core
+command: scripts/test-progressive-init.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-progressive-init.sh
+
+--- output ---
+progressive init regression passed

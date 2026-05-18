@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-evidence-truth
+module: Policy
+scope: gradient-core
+command: scripts/test-evidence-truth.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-evidence-truth.sh
+
+--- output ---
+evidence truth regression passed

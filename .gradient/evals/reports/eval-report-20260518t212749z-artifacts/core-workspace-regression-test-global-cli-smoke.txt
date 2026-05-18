@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-global-cli-smoke
+module: Policy
+scope: gradient-core
+command: scripts/test-global-cli-smoke.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-global-cli-smoke.sh
+
+--- output ---
+global cli smoke regression passed
