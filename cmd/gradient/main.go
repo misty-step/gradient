@@ -405,8 +405,12 @@ func cmdValidate() error {
 	if err := validateProfiles(); err != nil {
 		return err
 	}
-	if err := validateWork(); err != nil {
-		return err
+	if shouldValidateWorkArtifacts() {
+		if err := validateWork(); err != nil {
+			return err
+		}
+	} else {
+		fmt.Println("skip work validation for harness-only adoption")
 	}
 	if err := validateJSONArtifacts(); err != nil {
 		return err
@@ -419,6 +423,15 @@ func cmdValidate() error {
 	}
 	fmt.Println("gradient validation passed")
 	return nil
+}
+
+func shouldValidateWorkArtifacts() bool {
+	profile, err := loadProfile("gradient.yaml")
+	if err != nil {
+		return true
+	}
+	level := asString(obj(profile["harness"])["adoption_level"])
+	return level == "" || initLevelAtLeast(level, "work")
 }
 
 func validateSchemas() error {
@@ -917,7 +930,7 @@ func cmdEval() error {
 	} else if coreRoot == "" {
 		fmt.Println("SKIP core workspace regressions: " + coreReason)
 	} else {
-		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-work-v1.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
+		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-work-v1.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-tailored-repo-init.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
 			path := filepath.Join(coreRoot, script)
 			out, err := exec.Command(path).CombinedOutput()
 			if err != nil {

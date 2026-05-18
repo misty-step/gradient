@@ -72,11 +72,15 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 			return err
 		}
 	}
-	harnessDirs := []string{"schemas", "profiles", "standards", ".agents/skills", ".agents/agents", ".claude/agents", ".codex/agents", ".claude/skills", ".codex/skills", ".pi/skills", "harness"}
+	useExistingHarness := asString(scan["harness_strategy"]) == "adopt-existing"
+	harnessDirs := []string{".agents/skills", ".agents/agents", ".claude/agents", ".codex/agents", ".claude/skills", ".codex/skills", ".pi/skills", "harness"}
 	if initLevelAtLeast(level, "evidence") {
-		harnessDirs = append(harnessDirs, "evals", "cmd")
+		harnessDirs = append(harnessDirs, "schemas", "profiles", "standards", "evals", "cmd")
 	}
 	for _, d := range harnessDirs {
+		if useExistingHarness && isDefaultHarnessPayload(d) {
+			continue
+		}
 		if exists(d) {
 			if err := copyDirMergeNew(d, filepath.Join(targetRoot, d)); err != nil {
 				return err
@@ -109,6 +113,9 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 			return err
 		}
 		fmt.Println("create " + guidancePath)
+		if err := completeAdoptedSkillBridges(targetRoot, scan); err != nil {
+			return err
+		}
 		if err := writeRepoSkillAndAgent(targetRoot, scan); err != nil {
 			return err
 		}
@@ -127,8 +134,7 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 			h["adoption_level"] = level
 			h["tailor_mode"] = tailorMode
 			h["repo_scan"] = ".gradient/init/repo-scan.json"
-			h["skills"] = appendUniqueString(stringSlice(h["skills"]), "repo-workflow")
-			h["agents"] = appendUniqueString(stringSlice(h["agents"]), "repo-guide")
+			applyScannedHarness(scan, h)
 			h["local_skills"] = appendLocalSkillInventory(targetRoot, h)
 			data["harness"] = h
 			if err := writeYAML(gy, data); err != nil {
@@ -145,7 +151,7 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 			return err
 		}
 	}
-	if initLevelAtLeast(level, "work") {
+	if initLevelAtLeast(level, "work") && (level != "harness" || os.Getenv("GRADIENT_INIT_ADOPT_BACKLOG") == "1") {
 		if err := adoptBacklog(filepath.Join(targetRoot, "backlog.d")); err != nil {
 			return err
 		}
@@ -181,18 +187,38 @@ func initLevelAtLeast(level, min string) bool {
 	return ranks[level] >= ranks[min]
 }
 
+func isDefaultHarnessPayload(path string) bool {
+	return in(path, ".agents/skills", ".agents/agents", ".claude/agents", ".codex/agents", ".claude/skills", ".codex/skills", ".pi/skills", "harness")
+}
+
 func scanRepository(targetRoot string) anymap {
 	scan := anymap{
 		"schema_version":    1,
 		"generated_at":      now(),
 		"repo_name":         filepath.Base(targetRoot),
 		"docs":              existingRelative(targetRoot, []string{"README.md", "README.adoc", "AGENTS.md", "CLAUDE.md", "docs"}),
-		"package_manifests": existingRelative(targetRoot, []string{"go.mod", "package.json", "pyproject.toml", "Cargo.toml", "bun.lock", "pnpm-lock.yaml", "yarn.lock", "package-lock.json"}),
-		"harness":           existingRelative(targetRoot, []string{".agents", ".claude", ".codex", ".pi", "harness", "gradient.yaml"}),
+		"package_manifests": detectedPackageManifests(targetRoot),
+		"harness":           existingRelative(targetRoot, []string{".agent", ".agents", ".claude", ".codex", ".pi", "harness", "gradient.yaml"}),
 		"ci":                existingRelative(targetRoot, []string{".github/workflows", ".gitlab-ci.yml", "Taskfile.yml", "Makefile"}),
 	}
 	scan["languages"] = detectedLanguages(targetRoot)
 	scan["commands"] = detectedCommands(targetRoot)
+	scan["product_gates"] = detectedProductGates(targetRoot)
+	scan["existing_harness_roots"] = detectedHarnessRoots(targetRoot)
+	scan["preferred_skill_root"] = preferredSkillRoot(targetRoot)
+	scan["preferred_agent_root"] = preferredAgentRoot(targetRoot)
+	scan["existing_skills"] = detectedSkillNames(targetRoot, asString(scan["preferred_skill_root"]))
+	scan["skill_bridges"] = detectedSkillBridges(targetRoot)
+	scan["agent_bridges"] = detectedAgentBridges(targetRoot)
+	scan["guidance_extracts"] = extractGuidanceLines(targetRoot, []string{"stack", "gate", "invariant", "boundary", "test", "verify", "workflow"})
+	scan["documented_invariants"] = extractGuidanceLines(targetRoot, []string{"invariant", "must", "never", "single-writer", "rfc 9457", "scoped api", "stable webhook", "pure state"})
+	scan["module_boundaries"] = extractGuidanceLines(targetRoot, []string{"boundary", "router", "auth", "state machine", "artifact", "subprocess", "thin launcher", "module"})
+	scan["test_idioms"] = extractGuidanceLines(targetRoot, []string{"mix test", "--trace", "--max-failures", "dagger call", "bin/validate", "test idiom"})
+	if shouldAdoptExistingHarness(scan) {
+		scan["harness_strategy"] = "adopt-existing"
+	} else {
+		scan["harness_strategy"] = "gradient-native"
+	}
 	scan["readiness_hints"] = readinessHints(scan)
 	return scan
 }
@@ -209,18 +235,62 @@ func existingRelative(rootDir string, candidates []string) []string {
 
 func detectedLanguages(targetRoot string) []string {
 	var langs []string
-	checks := map[string]string{"go.mod": "go", "package.json": "javascript", "pyproject.toml": "python", "Cargo.toml": "rust", "build.zig": "zig"}
+	checks := map[string]string{"go.mod": "go", "package.json": "javascript", "pyproject.toml": "python", "Cargo.toml": "rust", "build.zig": "zig", "mix.exs": "elixir"}
 	for file, lang := range checks {
-		if exists(filepath.Join(targetRoot, file)) {
-			langs = append(langs, lang)
+		for _, manifest := range detectedPackageManifests(targetRoot) {
+			if filepath.Base(manifest) == file {
+				langs = appendUniqueString(langs, lang)
+			}
 		}
 	}
 	sort.Strings(langs)
 	return langs
 }
 
+func detectedPackageManifests(targetRoot string) []string {
+	names := map[string]bool{
+		"go.mod": true, "package.json": true, "pyproject.toml": true, "Cargo.toml": true,
+		"build.zig": true, "mix.exs": true, "mix.lock": true, "dagger.json": true,
+		"bun.lock": true, "pnpm-lock.yaml": true, "yarn.lock": true, "package-lock.json": true,
+	}
+	return walkNames(targetRoot, names, 3)
+}
+
+func walkNames(targetRoot string, names map[string]bool, maxDepth int) []string {
+	var out []string
+	filepath.WalkDir(targetRoot, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		rel, err := filepath.Rel(targetRoot, path)
+		if err != nil || rel == "." {
+			return nil
+		}
+		parts := strings.Split(rel, string(os.PathSeparator))
+		if d.IsDir() {
+			if strings.HasPrefix(d.Name(), ".git") || d.Name() == ".gradient" || d.Name() == "deps" || d.Name() == "_build" || d.Name() == "node_modules" {
+				return filepath.SkipDir
+			}
+			if len(parts) > maxDepth {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if len(parts) <= maxDepth+1 && names[d.Name()] {
+			out = append(out, filepath.ToSlash(rel))
+		}
+		return nil
+	})
+	sort.Strings(out)
+	return out
+}
+
 func detectedCommands(targetRoot string) []string {
 	var commands []string
+	commands = append(commands, detectedProductGates(targetRoot)...)
+	if exists(filepath.Join(targetRoot, "mix.exs")) {
+		commands = append(commands, "mix test")
+	}
 	if exists(filepath.Join(targetRoot, "go.mod")) {
 		commands = append(commands, "go test ./...")
 	}
@@ -233,7 +303,141 @@ func detectedCommands(targetRoot string) []string {
 	if exists(filepath.Join(targetRoot, "Makefile")) {
 		commands = append(commands, "make test")
 	}
-	return commands
+	return dedupeSorted(commands)
+}
+
+func detectedProductGates(targetRoot string) []string {
+	var gates []string
+	if exists(filepath.Join(targetRoot, "bin/validate")) {
+		gates = append(gates, "./bin/validate")
+	}
+	if exists(filepath.Join(targetRoot, "dagger.json")) {
+		gates = append(gates, "dagger call check")
+	}
+	for _, line := range extractGuidanceLines(targetRoot, []string{"bin/validate", "dagger call", "mix test", "make test", "cargo test", "go test", "npm test"}) {
+		for _, part := range strings.Split(line, "`") {
+			if looksLikeCommand(part) {
+				gates = appendUniqueString(gates, strings.TrimSpace(part))
+			}
+		}
+	}
+	return dedupeSorted(gates)
+}
+
+func looksLikeCommand(s string) bool {
+	s = strings.TrimSpace(s)
+	return strings.HasPrefix(s, "./") || strings.HasPrefix(s, "mix ") || strings.HasPrefix(s, "dagger ") || strings.HasPrefix(s, "go ") || strings.HasPrefix(s, "npm ") || strings.HasPrefix(s, "cargo ") || strings.HasPrefix(s, "make ")
+}
+
+func extractGuidanceLines(targetRoot string, keywords []string) []string {
+	var out []string
+	for _, rel := range []string{"AGENTS.md", "CLAUDE.md", "README.md"} {
+		b, err := os.ReadFile(filepath.Join(targetRoot, rel))
+		if err != nil {
+			continue
+		}
+		for _, line := range strings.Split(string(b), "\n") {
+			clean := strings.TrimSpace(strings.TrimLeft(line, "#-*0123456789. "))
+			if clean == "" || len(clean) > 220 {
+				continue
+			}
+			lower := strings.ToLower(clean)
+			for _, keyword := range keywords {
+				if strings.Contains(lower, strings.ToLower(keyword)) {
+					out = appendUniqueString(out, clean)
+					break
+				}
+			}
+			if len(out) >= 12 {
+				return out
+			}
+		}
+	}
+	return out
+}
+
+func detectedHarnessRoots(targetRoot string) []string {
+	return existingRelative(targetRoot, []string{".agent/skills", ".agents/skills", ".claude/skills", ".codex/skills", ".pi/skills", ".agent/agents", ".agents/agents", ".claude/agents", ".codex/agents"})
+}
+
+func preferredSkillRoot(targetRoot string) string {
+	for _, p := range []string{".agent/skills", ".agents/skills"} {
+		if exists(filepath.Join(targetRoot, p)) {
+			return p
+		}
+	}
+	return ".agents/skills"
+}
+
+func preferredAgentRoot(targetRoot string) string {
+	for _, p := range []string{".agent/agents", ".agents/agents"} {
+		if exists(filepath.Join(targetRoot, p)) {
+			return p
+		}
+	}
+	return ".agents/agents"
+}
+
+func detectedSkillBridges(targetRoot string) []string {
+	return existingRelative(targetRoot, []string{".claude/skills", ".codex/skills", ".pi/skills"})
+}
+
+func detectedAgentBridges(targetRoot string) []string {
+	return existingRelative(targetRoot, []string{".claude/agents", ".codex/agents"})
+}
+
+func detectedSkillNames(targetRoot, rootRel string) []string {
+	var names []string
+	for _, path := range glob(filepath.Join(targetRoot, rootRel, "*/SKILL.md")) {
+		names = append(names, filepath.Base(filepath.Dir(path)))
+	}
+	sort.Strings(names)
+	return names
+}
+
+func shouldAdoptExistingHarness(scan anymap) bool {
+	return len(stringSlice(scan["existing_skills"])) > 0
+}
+
+func dedupeSorted(xs []string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, x := range xs {
+		x = strings.TrimSpace(x)
+		if x != "" && !seen[x] {
+			seen[x] = true
+			out = append(out, x)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+func applyScannedHarness(scan, h anymap) {
+	h["skills"] = appendUniqueString(stringSlice(h["skills"]), "repo-workflow")
+	h["agents"] = appendUniqueString(stringSlice(h["agents"]), "repo-guide")
+	if asString(scan["harness_strategy"]) != "adopt-existing" {
+		return
+	}
+	delete(h, "inventory_manifest")
+	shared := defaultString(asString(scan["preferred_skill_root"]), ".agents/skills")
+	agentRoot := defaultString(asString(scan["preferred_agent_root"]), ".agents/agents")
+	skills := append([]string{}, stringSlice(scan["existing_skills"])...)
+	skills = appendUniqueString(skills, "repo-workflow")
+	h["shared_skill_root"] = shared
+	lib := obj(h["primitive_library"])
+	lib["name"] = "repo-local"
+	lib["type"] = "repo-local"
+	lib["path"] = shared
+	lib["role"] = "adopted repository-local harness primitive library"
+	h["primitive_library"] = lib
+	h["skills"] = skills
+	h["optional_skills"] = []string{}
+	h["local_skills"] = []string{}
+	h["agents"] = []string{"repo-guide"}
+	h["agent_root"] = agentRoot
+	h["bridges"] = stringSlice(scan["skill_bridges"])
+	h["agent_bridges"] = stringSlice(scan["agent_bridges"])
 }
 
 func readinessHints(scan anymap) []string {
@@ -256,7 +460,7 @@ func readinessHints(scan anymap) []string {
 func renderRepoGuidance(scan anymap, level, profile string) string {
 	commands := stringSlice(scan["commands"])
 	if len(commands) == 0 {
-		commands = []string{"gradient validate"}
+		commands = []string{"No product verification command detected. Add one as a readiness item before treating product changes as verified."}
 	}
 	return fmt.Sprintf(`# Gradient Repo Harness
 
@@ -266,14 +470,29 @@ This repository is Gradient-managed at adoption level '%s' with profile '%s'.
 
 - Repository: '%s'
 - Languages: %s
+- Package manifests: %s
 - Docs: %s
 - CI/automation: %s
+- Harness strategy: %s
 
 ## Agent Workflow
 
-1. Start by running 'gradient resolve' and 'gradient validate'.
-2. Read the repo docs listed above before changing product code.
-3. Use the detected verification commands when they apply:
+1. Read the repo docs listed above before changing product code.
+2. Use the product verification commands below when they apply:
+
+%s
+3. Run 'gradient resolve' and 'gradient validate' to verify the Gradient harness
+   projection. This is not a substitute for the product gate.
+
+## Documented Invariants
+
+%s
+
+## Module Boundaries
+
+%s
+
+## Narrow Test Idioms
 
 %s
 
@@ -282,34 +501,68 @@ This repository is Gradient-managed at adoption level '%s' with profile '%s'.
 Gradient owns the repo-local harness projection and profile. Existing product
 code is repo-owned; initialization logs improvement work instead of silently
 editing product implementation.
-`, level, profile, asString(scan["repo_name"]), joinOrDash(stringSlice(scan["languages"])), joinOrDash(stringSlice(scan["docs"])), joinOrDash(stringSlice(scan["ci"])), markdownList(commands))
+`, level, profile, asString(scan["repo_name"]), joinOrDash(stringSlice(scan["languages"])), joinOrDash(stringSlice(scan["package_manifests"])), joinOrDash(stringSlice(scan["docs"])), joinOrDash(stringSlice(scan["ci"])), asString(scan["harness_strategy"]), markdownList(commands), markdownList(defaultList(stringSlice(scan["documented_invariants"]), "No invariants detected in existing guidance.")), markdownList(defaultList(stringSlice(scan["module_boundaries"]), "No module boundaries detected in existing guidance.")), markdownList(defaultList(stringSlice(scan["test_idioms"]), "No narrow test idioms detected in existing guidance.")))
 }
 
 func writeRepoSkillAndAgent(targetRoot string, scan anymap) error {
-	skillDir := filepath.Join(targetRoot, ".agents/skills/repo-workflow")
+	shared := defaultString(asString(scan["preferred_skill_root"]), ".agents/skills")
+	agentRoot := defaultString(asString(scan["preferred_agent_root"]), ".agents/agents")
+	skillBridges := stringSlice(scan["skill_bridges"])
+	agentBridges := stringSlice(scan["agent_bridges"])
+	if asString(scan["harness_strategy"]) != "adopt-existing" {
+		skillBridges = []string{".claude/skills", ".codex/skills", ".pi/skills"}
+		agentBridges = []string{".claude/agents", ".codex/agents"}
+	}
+	skillDir := filepath.Join(targetRoot, shared, "repo-workflow")
 	if err := os.MkdirAll(skillDir, 0o755); err != nil {
 		return err
 	}
 	if err := os.WriteFile(filepath.Join(skillDir, "SKILL.md"), []byte(renderRepoWorkflowSkill(scan)), 0o644); err != nil {
 		return err
 	}
-	for _, bridge := range []string{".claude/skills", ".codex/skills", ".pi/skills"} {
-		if err := linkOrMarker(filepath.Join(targetRoot, bridge, "repo-workflow"), "../../.agents/skills/repo-workflow"); err != nil {
+	for _, bridge := range skillBridges {
+		target, _ := filepath.Rel(filepath.Join(targetRoot, bridge), filepath.Join(targetRoot, shared, "repo-workflow"))
+		if err := linkOrMarker(filepath.Join(targetRoot, bridge, "repo-workflow"), filepath.ToSlash(target)); err != nil {
 			return err
 		}
 	}
 
-	agentPath := filepath.Join(targetRoot, ".agents/agents/repo-guide.md")
+	agentPath := filepath.Join(targetRoot, agentRoot, "repo-guide.md")
 	if err := os.MkdirAll(filepath.Dir(agentPath), 0o755); err != nil {
 		return err
 	}
 	if err := os.WriteFile(agentPath, []byte(renderRepoGuideAgent(scan)), 0o644); err != nil {
 		return err
 	}
-	if err := linkOrMarker(filepath.Join(targetRoot, ".claude/agents/repo-guide.md"), "../../.agents/agents/repo-guide.md"); err != nil {
-		return err
+	for _, bridge := range agentBridges {
+		target, _ := filepath.Rel(filepath.Join(targetRoot, bridge), filepath.Join(targetRoot, agentRoot, "repo-guide.md"))
+		if strings.Contains(bridge, ".codex/agents") {
+			if err := writeCodexAgentProjection(filepath.Join(targetRoot, bridge, "repo-guide.toml"), "repo-guide", "Repository-specific guide synthesized by Gradient init.", renderRepoGuideAgent(scan)); err != nil {
+				return err
+			}
+			continue
+		}
+		if err := linkOrMarker(filepath.Join(targetRoot, bridge, "repo-guide.md"), filepath.ToSlash(target)); err != nil {
+			return err
+		}
 	}
-	return writeCodexAgentProjection(filepath.Join(targetRoot, ".codex/agents/repo-guide.toml"), "repo-guide", "Repository-specific guide synthesized by Gradient init.", renderRepoGuideAgent(scan))
+	return nil
+}
+
+func completeAdoptedSkillBridges(targetRoot string, scan anymap) error {
+	if asString(scan["harness_strategy"]) != "adopt-existing" {
+		return nil
+	}
+	shared := defaultString(asString(scan["preferred_skill_root"]), ".agents/skills")
+	for _, bridge := range stringSlice(scan["skill_bridges"]) {
+		for _, skill := range stringSlice(scan["existing_skills"]) {
+			target, _ := filepath.Rel(filepath.Join(targetRoot, bridge), filepath.Join(targetRoot, shared, skill))
+			if err := linkOrMarker(filepath.Join(targetRoot, bridge, skill), filepath.ToSlash(target)); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 func appendLocalSkillInventory(targetRoot string, h anymap) []string {
@@ -330,7 +583,8 @@ func appendLocalSkillInventory(targetRoot string, h anymap) []string {
 		}
 	}
 	local := stringSlice(h["local_skills"])
-	for _, path := range glob(filepath.Join(targetRoot, ".agents/skills/*/SKILL.md")) {
+	shared := defaultString(asString(h["shared_skill_root"]), ".agents/skills")
+	for _, path := range glob(filepath.Join(targetRoot, shared, "*/SKILL.md")) {
 		name := filepath.Base(filepath.Dir(path))
 		if !known[name] {
 			local = append(local, name)
@@ -352,7 +606,7 @@ func writeCodexAgentProjection(path, name, description, instructions string) err
 func renderRepoWorkflowSkill(scan anymap) string {
 	commands := stringSlice(scan["commands"])
 	if len(commands) == 0 {
-		commands = []string{"gradient validate"}
+		commands = []string{"No product verification command detected. Add one before treating product changes as verified."}
 	}
 	return fmt.Sprintf(`---
 name: repo-workflow
@@ -372,12 +626,25 @@ Repository: %s
 
 %s
 
+## Invariants
+
+%s
+
+## Module Boundaries
+
+%s
+
+## Test Idioms
+
+%s
+
 ## Rules
 
 - Prefer repository docs and detected commands over generic assumptions.
-- Run `+"`gradient resolve`"+` and `+"`gradient validate`"+` before closing Gradient-managed work.
+- Use product verification commands for product correctness.
+- Run 'gradient resolve' and 'gradient validate' for the Gradient harness projection.
 - Log product or readiness improvements as work items instead of silently changing product code during initialization.
-`, asString(scan["repo_name"]), markdownList(defaultList(stringSlice(scan["docs"]), "README.md")), markdownList(commands))
+`, asString(scan["repo_name"]), markdownList(defaultList(stringSlice(scan["docs"]), "README.md")), markdownList(commands), markdownList(defaultList(stringSlice(scan["documented_invariants"]), "No invariants detected in existing guidance.")), markdownList(defaultList(stringSlice(scan["module_boundaries"]), "No module boundaries detected in existing guidance.")), markdownList(defaultList(stringSlice(scan["test_idioms"]), "No narrow test idioms detected in existing guidance.")))
 }
 
 func renderRepoGuideAgent(scan anymap) string {
@@ -388,12 +655,16 @@ Use this agent when work requires repository-specific orientation before edits.
 Focus:
 - repo docs: %s
 - languages: %s
+- package manifests: %s
 - CI/automation: %s
+- harness strategy: %s
+- product gates: %s
 
 Before implementation, identify the relevant module boundaries, likely
 verification commands, and any missing readiness evidence that should become
-backlog work instead of silent product-code edits.
-`, joinOrDash(stringSlice(scan["docs"])), joinOrDash(stringSlice(scan["languages"])), joinOrDash(stringSlice(scan["ci"])))
+backlog work instead of silent product-code edits. Treat 'gradient validate' as
+the harness gate, not the product correctness gate.
+`, joinOrDash(stringSlice(scan["docs"])), joinOrDash(stringSlice(scan["languages"])), joinOrDash(stringSlice(scan["package_manifests"])), joinOrDash(stringSlice(scan["ci"])), asString(scan["harness_strategy"]), joinOrDash(stringSlice(scan["product_gates"])))
 }
 
 func defaultList(xs []string, fallback string) []string {

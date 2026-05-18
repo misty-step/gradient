@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-044-make-repo-init-actually-tailor-target-harness-20260518t163401z/artifacts/git-status.txt",
+    ".gradient/runs/run-044-make-repo-init-actually-tailor-target-harness-20260518t163401z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-044-make-repo-init-actually-tailor-target-harness-20260518t163401z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-044-make-repo-init-actually-tailor-target-harness-20260518t163401z",
+  "ended_at": "2026-05-18T16:34:01Z",
+  "events": [
+    {
+      "at": "2026-05-18T16:34:01Z",
+      "summary": "Captured local supervised run ledger.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T16:34:01Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T16:34:01Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-044-make-repo-init-actually-tailor-target-harness-20260518t163401z",
+  "layer": "run-ledger",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T16:34:01Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "044-make-repo-init-actually-tailor-target-harness"
+  ]
+}

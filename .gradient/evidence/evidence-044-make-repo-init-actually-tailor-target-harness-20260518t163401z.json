@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/evidence-packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "work-item",
+      "path": "backlog.d/_done/044-make-repo-init-actually-tailor-target-harness.md",
+      "summary": "Make repo init actually tailor the target harness"
+    },
+    {
+      "kind": "harness-resolution",
+      "path": ".gradient/harness/resolution.json",
+      "summary": "Resolved harness contract."
+    },
+    {
+      "kind": "fleet-run",
+      "path": ".gradient/runs/run-044-make-repo-init-actually-tailor-target-harness-20260518t163401z/run.json",
+      "summary": "Local supervised run record."
+    },
+    {
+      "kind": "context-bundle",
+      "path": ".gradient/context/context-044-make-repo-init-actually-tailor-target-harness-20260518t163401z.json",
+      "summary": "Context bundle."
+    },
+    {
+      "kind": "policy-outcome",
+      "path": ".gradient/policy/policy-044-make-repo-init-actually-tailor-target-harness-20260518t163401z.json",
+      "summary": "Policy outcome."
+    },
+    {
+      "kind": "validation",
+      "path": ".gradient/runs/run-044-make-repo-init-actually-tailor-target-harness-20260518t163401z/artifacts/validate.txt",
+      "summary": "Validation output."
+    }
+  ],
+  "context_bundle_id": "context-044-make-repo-init-actually-tailor-target-harness-20260518t163401z",
+  "created_at": "2026-05-18T16:34:01Z",
+  "fleet_run_id": "run-044-make-repo-init-actually-tailor-target-harness-20260518t163401z",
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "evidence-044-make-repo-init-actually-tailor-target-harness-20260518t163401z",
+  "policy_outcome_id": "policy-044-make-repo-init-actually-tailor-target-harness-20260518t163401z",
+  "required_artifact_kinds": [
+    "work-item",
+    "harness-resolution",
+    "fleet-run",
+    "context-bundle",
+    "policy-outcome",
+    "validation"
+  ],
+  "reviewer_risks": [],
+  "trace_refs": [],
+  "unverified_claims": [],
+  "verification": [
+    {
+      "command": "gradient validate",
+      "kind": "gradient-validation",
+      "status": "pass",
+      "summary": "Validation output captured during evidence capture."
+    }
+  ],
+  "work_item_id": "044-make-repo-init-actually-tailor-target-harness",
+  "workflow": "gradient-go"
+}

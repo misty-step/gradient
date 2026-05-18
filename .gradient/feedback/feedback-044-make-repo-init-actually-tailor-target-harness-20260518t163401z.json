@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T16:34:01Z",
+  "id": "feedback-044-make-repo-init-actually-tailor-target-harness-20260518t163401z",
+  "refs": [
+    ".gradient/evidence/evidence-044-make-repo-init-actually-tailor-target-harness-20260518t163401z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 044-make-repo-init-actually-tailor-target-harness",
+  "work_item_id": "044-make-repo-init-actually-tailor-target-harness"
+}

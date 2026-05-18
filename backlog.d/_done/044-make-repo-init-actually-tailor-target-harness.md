@@ -1,60 +1,42 @@
 ---
-id: 044-make-repo-init-actually-tailor-target-harness
-title: Make repo init actually tailor the target harness
-status: ready
-lifecycle_stage: Harness
-module: Harness
-labels:
-  - init
-  - tailoring
-  - harness
-  - readiness
-dependencies:
-  - 031-rebuild-repo-init-as-tailor-quality-harness-synthesis
-  - 033-model-gradient-as-progressive-disclosure-ladder
-  - 041-simplify-harness-primitive-inventory
 acceptance:
-  - "`gradient init --profile solo-frontier <repo>` detects common target-repo
-    signals including `mix.exs`, nested package manifests, `dagger.json`,
-    existing `bin/validate`, existing AGENTS/CLAUDE guidance, and repo-local
-    harness roots."
-  - Generated repo guidance names the target repository's actual stack,
-    verification gate, critical invariants, module boundaries, and narrow test
-    idioms when those are already documented in the repo.
-  - Init does not replace a target repo's documented product gate with
-    `gradient validate`; Gradient validation is layered as the Gradient harness
-    gate, not advertised as the product correctness gate.
-  - Init does not vendor Gradient implementation source, schemas, profiles,
-    eval fixtures, or Go module files into a target repo unless the selected
-    adoption level explicitly requires that payload and the operator confirms
-    it.
-  - When a target repo already has a richer harness than Gradient can synthesize,
-    init preserves it, projects only minimal Gradient discovery glue, and files
-    a remediation item instead of generating shallow duplicate guidance.
-  - Existing backlog items, especially archived/done items, are not mass-mutated
-    with frontmatter during a default harness init unless the operator explicitly
-    asks to adopt the backlog adapter.
-  - A regression fixture proves that a Phoenix/Elixir service with Dagger,
-    `bin/validate`, existing AGENTS guidance, and repo-local skills receives a
-    materially bespoke scaffold rather than a generic Gradient default.
+    - '`gradient init --profile solo-frontier <repo>` detects common target-repo signals including `mix.exs`, nested package manifests, `dagger.json`, existing `bin/validate`, existing AGENTS/CLAUDE guidance, and repo-local harness roots.'
+    - Generated repo guidance names the target repository's actual stack, verification gate, critical invariants, module boundaries, and narrow test idioms when those are already documented in the repo.
+    - Init does not replace a target repo's documented product gate with `gradient validate`; Gradient validation is layered as the Gradient harness gate, not advertised as the product correctness gate.
+    - Init does not vendor Gradient implementation source, schemas, profiles, eval fixtures, or Go module files into a target repo unless the selected adoption level explicitly requires that payload and the operator confirms it.
+    - When a target repo already has a richer harness than Gradient can synthesize, init preserves it, projects only minimal Gradient discovery glue, and files a remediation item instead of generating shallow duplicate guidance.
+    - Existing backlog items, especially archived/done items, are not mass-mutated with frontmatter during a default harness init unless the operator explicitly asks to adopt the backlog adapter.
+    - A regression fixture proves that a Phoenix/Elixir service with Dagger, `bin/validate`, existing AGENTS guidance, and repo-local skills receives a materially bespoke scaffold rather than a generic Gradient default.
+dependencies:
+    - 031-rebuild-repo-init-as-tailor-quality-harness-synthesis
+    - 033-model-gradient-as-progressive-disclosure-ladder
+    - 041-simplify-harness-primitive-inventory
 evidence_required:
-  - failing before-fix init transcript against a synthetic external repo
-  - generated `AGENTS.gradient.md` or equivalent after-fix diff
-  - generated repo-scan artifact showing detected languages, manifests, and
-    commands
-  - ThinkTank fixture or transcript showing an existing `.agent/skills` harness
-    is adopted instead of shadowed by generic `.agents/skills` content
-  - diff proving default init avoids vendoring Gradient core payloads
-  - validation output
-  - regression fixture output
+    - failing before-fix init transcript against a synthetic external repo
+    - generated `AGENTS.gradient.md` or equivalent after-fix diff
+    - generated repo-scan artifact showing detected languages, manifests, and commands
+    - ThinkTank fixture or transcript showing an existing `.agent/skills` harness is adopted instead of shadowed by generic `.agents/skills` content
+    - diff proving default init avoids vendoring Gradient core payloads
+    - validation output
+    - regression fixture output
+id: 044-make-repo-init-actually-tailor-target-harness
+labels:
+    - init
+    - tailoring
+    - harness
+    - readiness
+lifecycle_stage: Feedback
+module: Harness
 refs:
-  - cmd/gradient/init.go
-  - scripts/init-workspace.sh
-  - scripts/upgrade-workspace.sh
-  - docs/harness-engineering.md
-  - docs/onboarding-playbook.md
-  - profiles/solo-frontier.yaml
-  - schemas/harness-resolution.schema.json
+    - cmd/gradient/init.go
+    - scripts/init-workspace.sh
+    - scripts/upgrade-workspace.sh
+    - docs/harness-engineering.md
+    - docs/onboarding-playbook.md
+    - profiles/solo-frontier.yaml
+    - schemas/harness-resolution.schema.json
+status: done
+title: Make repo init actually tailor the target harness
 ---
 
 # Make repo init actually tailor the target harness

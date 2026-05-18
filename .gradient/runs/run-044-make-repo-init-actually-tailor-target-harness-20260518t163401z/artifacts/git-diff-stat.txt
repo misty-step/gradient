@@ -1,0 +1,5 @@
+ cmd/gradient/init.go             | 329 +++++++++++++++++++++++++++++++++++----
+ cmd/gradient/main.go             |  19 ++-
+ scripts/test-progressive-init.sh |   6 +-
+ 3 files changed, 319 insertions(+), 35 deletions(-)
+
