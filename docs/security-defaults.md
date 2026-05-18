@@ -35,9 +35,22 @@ artifacts.
 
 ## Dependency Safety
 
-When Gradient adds a JavaScript or Bun runtime, require a lockfile, frozen
-installs in CI, and a release-age delay such as Bun's `minimumReleaseAge`
-unless an explicit package exemption is documented.
+When Gradient governs a repository with external dependency resolution, require
+a lockfile or equivalent locked dependency graph, frozen installs in CI when CI
+exists, and a release-delay control unless an explicit package exemption is
+documented. Bun's `minimumReleaseAge` is a reference implementation, not the
+contract.
+
+The Gradient contract is package-ecosystem neutral:
+
+- **Policy** declares the minimum age, scope, exceptions, and required evidence.
+- **Harness** gives agents the repo-local instruction to use the configured
+  package-manager adapter rather than guessing from a manifest.
+- **Adapters** translate the delay into the local ecosystem: version-age
+  filtering, registry quarantine, mirror promotion delay, package allowlist
+  approval, or another deployment-owned control.
+- **Evidence** records the locked dependency graph, frozen install proof,
+  adapter/enforcement mapping, and any time-bounded exception log.
 
 Team and enterprise profiles now expose:
 
@@ -48,10 +61,16 @@ Team and enterprise profiles now expose:
 - `minimum_release_age_seconds`;
 - `release_age_exceptions`.
 
-Bun documents `minimumReleaseAge` as an install safety control that filters out
-new package versions until they are older than a configured number of seconds.
-Use at least three days (`259200`) for team profiles and one week (`604800`) for
-enterprise profiles unless a policy pack justifies a different value.
+The `security-defaults` policy pack also appears in the standards manifest as a
+release-delay policy. Use at least three days (`259200`) for team profiles and
+one week (`604800`) for enterprise profiles unless a policy pack justifies a
+different value. Exemptions must name the package or dependency set, owner,
+reason, expiry, approver, risk, and compensating control.
+
+Do not infer the enforcement command from a package manifest alone. Sparse
+repositories without a documented package-manager adapter should produce
+readiness work, not a guessed npm, Bun, pip, Cargo, Maven, Go, or container
+registry rule.
 
 ## Evidence
 

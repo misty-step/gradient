@@ -73,6 +73,16 @@ type TraceRef = {
 }
 ```
 
+Supply-chain release delay is a Policy/Eval contract, not a package-manager
+feature flag. Policy declares minimum age, scope, exception requirements, and
+required evidence. Harness may expose guidance so agents know the configured
+adapter must be used. Package-manager, registry, or mirror adapters own
+ecosystem-specific mechanics such as Bun `minimumReleaseAge`, registry
+quarantine, mirror promotion delay, allowlist approvals, or lockfile review.
+Evidence records the resolved adapter mapping, locked dependency graph, frozen
+install proof, and exception log. This keeps a useful JavaScript/Bun heuristic
+from leaking into core module semantics.
+
 Gradient validation also checks repo truth claims, because well-formed evidence
 is not useful if the harness lies about the repo. The authority order is:
 

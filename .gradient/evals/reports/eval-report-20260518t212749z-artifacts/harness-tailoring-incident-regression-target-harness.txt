@@ -1,0 +1,10 @@
+suite: harness-tailoring
+id: incident-regression-target-harness
+module: Harness
+scope: gradient-core
+command: scripts/test-tailored-repo-init.sh
+exit_status: 0
+assertion: Repo init still handles the original mature-harness incident fixture without replacing product gates with Gradient gates.
+
+--- output ---
+tailored repo init regression passed

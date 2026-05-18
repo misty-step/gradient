@@ -144,3 +144,47 @@ Rationale:
 
 Status: accepted. Default profiles should use `implementation:
 gradient-native`; Spellbook must be explicitly selected as an external library.
+
+## 2026-05-18: Supply-Chain Delay Is A Policy Contract
+
+Decision: model minimum dependency release age as a package-ecosystem-neutral
+Policy/Eval contract, not as a Bun, npm, or JavaScript-specific harness rule.
+
+Rationale:
+
+- The useful security heuristic is "avoid immediately resolving freshly
+  published dependency versions," not the syntax of one package manager.
+- Different ecosystems enforce the delay through different adapters: version-age
+  filtering, registry quarantine, mirror promotion, allowlist approval, or
+  deployment-local review gates.
+- Harness guidance should tell agents to use the configured adapter and evidence
+  contract; it should not guess install commands from package manifests.
+- Evidence needs the adapter mapping, locked dependency graph, frozen install
+  proof, and exception log so reviewers can evaluate whether the control was
+  actually in force.
+
+Status: accepted. `security-defaults` profiles and standards manifests must
+declare release-delay posture and exception requirements without hard-coding a
+single tech stack.
+
+## 2026-05-18: System Init Writes A Terse Machine Brief
+
+Decision: `gradient init system` should write a terse, machine-wide managed
+`AGENTS.md` block that makes Gradient discoverable without making Gradient the
+default workflow for every project or chat.
+
+Rationale:
+
+- Machine-level guidance applies across software work, research, writing,
+  operations, and general problem solving, so it must contain only durable
+  defaults.
+- AGENTS.md conventions work best when always-loaded instructions stay concise,
+  source-of-truth ordered, and scoped to non-obvious rules.
+- Gradient is one useful local control surface among other discovery, research,
+  and review tools. It should be easy to find when a repository opts in, but it
+  should not be initialized or invoked merely because it exists.
+- Rerunning system initialization should refresh the managed brief and active
+  `core_root` while preserving user-authored text and unrelated config keys.
+
+Status: accepted. Global init should preserve the managed-block model and keep
+repo-specific workflow, policy, and product gates in local repo guidance.

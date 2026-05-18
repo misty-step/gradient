@@ -35,6 +35,116 @@ func TestEvaluateGradientQualityFixtures(t *testing.T) {
 	}
 }
 
+func TestValidateSupplyChainReleaseDelayStandard(t *testing.T) {
+	manifest := anymap{
+		"policy_packs": []any{"security-defaults"},
+		"supply_chain": anymap{
+			"release_delay": anymap{
+				"minimum_age_seconds": 259200,
+				"scope":               []any{"direct_dependencies", "transitive_dependencies", "new_resolutions"},
+				"enforcement":         "adapter_required",
+				"exception_policy": anymap{
+					"adapter":           "backlog.d",
+					"required_fields":   []any{"owner", "reason", "expires_at", "approver", "risk"},
+					"expiry_required":   true,
+					"approval_required": true,
+				},
+				"evidence_required": []any{"locked dependency graph"},
+			},
+		},
+	}
+	if err := validateSupplyChainReleaseDelayStandard("standards/test.yaml", manifest); err != nil {
+		t.Fatalf("valid release-delay standard rejected: %v", err)
+	}
+
+	delete(obj(obj(manifest["supply_chain"])["release_delay"]), "evidence_required")
+	if err := validateSupplyChainReleaseDelayStandard("standards/test.yaml", manifest); err == nil {
+		t.Fatalf("expected missing evidence contract to fail")
+	}
+}
+
+func TestValidateSupplyChainReleaseDelayProfile(t *testing.T) {
+	profile := anymap{
+		"standards": anymap{"policy_packs": []any{"security-defaults"}},
+		"policy": anymap{
+			"supply_chain": anymap{
+				"package_manager":             "deployment_defined",
+				"lockfile":                    "required",
+				"frozen_installs":             "required",
+				"lifecycle_scripts":           "reviewed",
+				"minimum_release_age_seconds": 259200,
+				"release_age_exceptions":      []any{},
+			},
+		},
+	}
+	if err := validateSupplyChainReleaseDelayProfile("profiles/test.yaml", profile); err != nil {
+		t.Fatalf("valid release-delay profile rejected: %v", err)
+	}
+
+	obj(obj(profile["policy"])["supply_chain"])["minimum_release_age_seconds"] = 0
+	if err := validateSupplyChainReleaseDelayProfile("profiles/test.yaml", profile); err == nil {
+		t.Fatalf("expected non-positive release age to fail")
+	}
+}
+
+func TestWriteManagedBlockPreservesUserText(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "AGENTS.md")
+	original := "# User Guidance\n\nKeep this line.\n"
+	mustWriteFile(t, path, []byte(original))
+
+	first := "BEGIN GRADIENT MANAGED BLOCK\nfirst\nEND GRADIENT MANAGED BLOCK\n"
+	if err := writeManagedBlock(path, first); err != nil {
+		t.Fatalf("write first managed block: %v", err)
+	}
+	body, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read first managed block: %v", err)
+	}
+	if !strings.Contains(string(body), "Keep this line.") || !strings.Contains(string(body), "first") {
+		t.Fatalf("managed block did not preserve user text and insert block:\n%s", string(body))
+	}
+
+	second := "BEGIN GRADIENT MANAGED BLOCK\nsecond\nEND GRADIENT MANAGED BLOCK\n"
+	if err := writeManagedBlock(path, second); err != nil {
+		t.Fatalf("replace managed block: %v", err)
+	}
+	body, err = os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read replaced managed block: %v", err)
+	}
+	text := string(body)
+	if strings.Contains(text, "first") || !strings.Contains(text, "second") || !strings.Contains(text, "Keep this line.") {
+		t.Fatalf("managed block replacement failed:\n%s", text)
+	}
+}
+
+func TestWriteGlobalConfigUpdatesCoreRootAndPreservesSettings(t *testing.T) {
+	oldRoot := root
+	root = "/new/gradient"
+	t.Cleanup(func() { root = oldRoot })
+
+	path := filepath.Join(t.TempDir(), "config.yaml")
+	mustWriteFile(t, path, []byte("default_profile: enterprise\ncore_root: /old/gradient\ncustom_flag: keep\n"))
+
+	if err := writeGlobalConfig(path); err != nil {
+		t.Fatalf("write global config: %v", err)
+	}
+
+	var config anymap
+	if err := readYAML(path, &config); err != nil {
+		t.Fatalf("read global config: %v", err)
+	}
+	if got := asString(config["core_root"]); got != "/new/gradient" {
+		t.Fatalf("core_root = %q, want updated root", got)
+	}
+	if got := asString(config["default_profile"]); got != "enterprise" {
+		t.Fatalf("default_profile = %q, want preserved", got)
+	}
+	if got := asString(config["custom_flag"]); got != "keep" {
+		t.Fatalf("custom_flag = %q, want preserved", got)
+	}
+}
+
 func TestAssessReadinessAndRouteRemediations(t *testing.T) {
 	repo := t.TempDir()
 	mustWriteFile(t, filepath.Join(repo, "gradient.yaml"), []byte("name: fixture\n"))
