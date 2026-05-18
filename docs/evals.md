@@ -155,3 +155,24 @@ No meaningful harness/profile change should be promoted without:
 - rollout ring.
 
 Small solo-profile experiments can move faster, but they still need a trace.
+
+## Inspecting Local Eval Runs
+
+Use these commands in the Gradient core checkout:
+
+```sh
+gradient eval
+gradient eval list
+gradient eval show latest
+```
+
+The durable report under `.gradient/evals/reports/` is the inspectable record of
+what ran. A useful report distinguishes structural checks, Gradient-core
+quality gates, and core regression scripts. It should show the runner,
+assertion summary, command or evaluator, duration, status, and artifact path for
+each check.
+
+Initialized target repositories may run structural checks, but Gradient-core
+quality gates are scoped to the Gradient checkout. Target-repo harness evals
+should be generated or selected by profile/policy pack and grounded in the
+target repository's own evidence.

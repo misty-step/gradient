@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/feedback-item.schema.json",
+  "created_at": "2026-05-18T20:33:37Z",
+  "id": "feedback-048-make-evals-explainable-and-portable-20260518t203246z",
+  "refs": [
+    ".gradient/evidence/evidence-048-make-evals-explainable-and-portable-20260518t203246z.json"
+  ],
+  "route": "none",
+  "source": "evidence-capture",
+  "status": "captured",
+  "summary": "Evidence captured for 048-make-evals-explainable-and-portable",
+  "work_item_id": "048-make-evals-explainable-and-portable"
+}

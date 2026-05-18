@@ -106,6 +106,7 @@ commands:
   capture <backlog-item.md>    capture evidence for a backlog.d work item
   eval [--report path]        run Gradient structural evals and quality gates
   eval list                   list durable eval reports
+  eval show [latest|path]      inspect a durable eval report
   readiness [--route backlog] generate a repo readiness report and optional backlog remediation items
   close <backlog-item.md>      close work only after evidence and policy pass
   report [--latest|evidence]   print a human-readable Gradient evidence report
@@ -885,8 +886,12 @@ func cmdEval(args []string) error {
 	if len(args) > 0 && args[0] == "list" {
 		return cmdEvalList(args[1:])
 	}
+	if len(args) > 0 && args[0] == "show" {
+		return cmdEvalShow(args[1:])
+	}
 	reportPath := ""
 	noReport := false
+	var results []evalResult
 	for i := 0; i < len(args); i++ {
 		switch {
 		case args[i] == "--report" && i+1 < len(args):
@@ -900,17 +905,29 @@ func cmdEval(args []string) error {
 	if err := validatePublicSafe(); err != nil {
 		return err
 	}
+	results = append(results, passEval("public-safe-scan", "structural", "Policy", "Policy/Eval", "current-repo", "internal-public-safe", "Repository artifacts do not contain blocked private or secret patterns.", time.Time{}))
 	for _, path := range []string{"evals/security-fixtures.json", "evals/trace-fixtures.json", "evals/readiness-fixtures.json", "evals/gradient-quality-fixtures.json"} {
+		start := time.Now()
 		var v any
 		if err := readJSON(path, &v); err != nil {
 			return err
 		}
+		result := passEval(slug(strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))), "fixture-shape", "Policy", "Policy/Eval", "current-repo", "json-parse", path+" is valid JSON.", start)
+		result.Evaluator = "readJSON"
+		result.ArtifactRef = path
+		results = append(results, result)
 	}
-	fmt.Println("PASS security red fixtures")
+	fmt.Println("PASS eval fixture JSON")
+	start := time.Now()
 	if err := evaluateReadinessFixtures("evals/readiness-fixtures.json"); err != nil {
 		return err
 	}
+	result := passEval("readiness-low-high-fixtures", "readiness", "Policy", "Policy/Eval", "current-repo", "internal-readiness-fixtures", "Readiness fixture calibration separates low-readiness from high-readiness synthetic repositories.", start)
+	result.Evaluator = "evaluateReadinessFixtures"
+	result.ArtifactRef = "evals/readiness-fixtures.json"
+	results = append(results, result)
 	fmt.Println("PASS readiness low/high fixtures")
+	start = time.Now()
 	if len(glob(".gradient/evidence/*.json")) == 0 {
 		return errors.New("no evidence packets found")
 	}
@@ -929,7 +946,11 @@ func cmdEval(args []string) error {
 			}
 		}
 	}
+	result = passEval("evidence-packet-artifact-kinds", "evidence", "Policy", "Evidence", "current-repo", "internal-evidence-completeness", "Every evidence packet includes work-item, fleet-run, context-bundle, and policy-outcome artifact links.", start)
+	result.Evaluator = "cmdEval"
+	results = append(results, result)
 	fmt.Println("PASS evidence completeness")
+	start = time.Now()
 	profile, _ := loadProfile("gradient.yaml")
 	contextPolicy := contextPolicyFromProfile(profile)
 	for _, path := range glob(".gradient/context/*.json") {
@@ -941,14 +962,19 @@ func cmdEval(args []string) error {
 			return err
 		}
 	}
-	fmt.Println("PASS trace requirement fixtures")
-	fmt.Println("PASS context provenance")
-	fmt.Println("PASS policy verdicts")
+	result = passEval("context-bundle-provenance", "context", "Context", "Evidence", "current-repo", "internal-context-validation", "Context bundles satisfy provenance, freshness, permissions, citations, and redaction policy.", start)
+	result.Evaluator = "validateContextBundle"
+	results = append(results, result)
+	fmt.Println("PASS context bundle validation")
+	start = time.Now()
 	if err := validateHarness(); err != nil {
 		return err
 	}
+	result = passEval("harness-default-contract", "harness", "Harness", "Policy/Eval", "current-repo", "internal-harness-validation", "The resolved harness satisfies the default Gradient harness contract.", start)
+	result.Evaluator = "validateHarness"
+	result.ArtifactRef = ".gradient/harness/resolution.json"
+	results = append(results, result)
 	fmt.Println("PASS harness default contract")
-	var qualityResults []qualityEvalResult
 	coreRoot, coreReason := evalCoreRoot()
 	if os.Getenv("GRADIENT_SKIP_WORKSPACE_REGRESSIONS") == "1" {
 		fmt.Println("SKIP core workspace regressions: GRADIENT_SKIP_WORKSPACE_REGRESSIONS=1")
@@ -963,28 +989,36 @@ func cmdEval(args []string) error {
 			artifactDir = filepath.Join(filepath.Dir(reportPath), strings.TrimSuffix(filepath.Base(reportPath), filepath.Ext(reportPath))+"-artifacts")
 		}
 		var err error
-		qualityResults, err = evaluateGradientQualityFixtures("evals/gradient-quality-fixtures.json", artifactDir)
+		qualityResults, err := evaluateGradientQualityFixtures("evals/gradient-quality-fixtures.json", artifactDir)
 		if err != nil {
 			return err
 		}
+		results = append(results, qualityResults...)
 		for _, result := range qualityResults {
 			fmt.Printf("PASS quality gate %s/%s\n", result.Suite, result.ID)
 		}
 		for _, script := range []string{"scripts/test-native-harness.sh", "scripts/test-evidence-truth.sh", "scripts/test-work-v1.sh", "scripts/test-workspace-adoption.sh", "scripts/test-workspace-upgrade.sh", "scripts/test-target-eval-scope.sh", "scripts/test-progressive-init.sh", "scripts/test-tailored-repo-init.sh", "scripts/test-tailoring-generality.sh", "scripts/test-readiness-report.sh", "scripts/test-global-cli-smoke.sh"} {
 			path := filepath.Join(coreRoot, script)
+			start := time.Now()
 			out, err := exec.Command(path).CombinedOutput()
 			if err != nil {
 				fmt.Print(string(out))
 				return fmt.Errorf("%s failed: %w", path, err)
 			}
+			result := passEval(slug(strings.TrimSuffix(filepath.Base(script), filepath.Ext(script))), "core-workspace-regression", "Policy", "Policy/Eval", "gradient-core", "local-command", "Gradient core regression script passed: "+filepath.Base(script), start)
+			result.Command = script
+			if artifactDir != "" {
+				result.ArtifactRef = writeEvalCommandArtifact(artifactDir, result, out, 0)
+			}
+			results = append(results, result)
 			fmt.Printf("PASS core workspace regression %s\n", filepath.Base(script))
 		}
 	}
 	if reportPath != "" {
-		if len(qualityResults) == 0 {
+		if coreRoot == "" {
 			return errors.New("eval report requested, but Gradient quality gates only run in the core checkout")
 		}
-		if err := writeEvalReport(reportPath, qualityResults); err != nil {
+		if err := writeEvalReport(reportPath, results); err != nil {
 			return err
 		}
 		fmt.Println("wrote eval report " + reportPath)
@@ -1013,26 +1047,110 @@ func cmdEvalList(args []string) error {
 	return nil
 }
 
-type qualityEvalResult struct {
-	ID          string `json:"id"`
-	Suite       string `json:"suite"`
-	Module      string `json:"module"`
-	Runner      string `json:"runner"`
-	Status      string `json:"status"`
-	Summary     string `json:"summary"`
-	ArtifactRef string `json:"artifact_ref,omitempty"`
+func cmdEvalShow(args []string) error {
+	if len(args) > 1 {
+		return errors.New("usage: gradient eval show [latest|path]")
+	}
+	target := "latest"
+	if len(args) == 1 {
+		target = args[0]
+	}
+	path := target
+	if target == "" || target == "latest" {
+		paths := glob(".gradient/evals/reports/*.json")
+		if len(paths) == 0 {
+			return errors.New("no eval reports found")
+		}
+		path = paths[len(paths)-1]
+	} else if !exists(path) {
+		candidate := filepath.Join(".gradient/evals/reports", target)
+		if !strings.HasSuffix(candidate, ".json") {
+			candidate += ".json"
+		}
+		if !exists(candidate) {
+			return fmt.Errorf("eval report not found: %s", target)
+		}
+		path = candidate
+	}
+	var report anymap
+	if err := readJSON(path, &report); err != nil {
+		return err
+	}
+	fmt.Printf("report: %s\ncreated_at: %s\nrunner: %s\npath: %s\n", report["id"], report["created_at"], report["runner"], path)
+	pass, fail, unverified := 0, 0, 0
+	for _, raw := range anySlice(report["results"]) {
+		result := obj(raw)
+		switch asString(result["status"]) {
+		case "pass":
+			pass++
+		case "fail":
+			fail++
+		default:
+			unverified++
+		}
+	}
+	fmt.Printf("results: %d pass, %d fail, %d unverified\n\n", pass, fail, unverified)
+	for _, raw := range anySlice(report["results"]) {
+		result := obj(raw)
+		fmt.Printf("[%s] %s/%s (%s, %s)\n", result["status"], result["suite"], result["id"], result["module"], result["scope"])
+		if command := asString(result["command"]); command != "" {
+			fmt.Printf("  command: %s\n", command)
+		}
+		if evaluator := asString(result["evaluator"]); evaluator != "" {
+			fmt.Printf("  evaluator: %s\n", evaluator)
+		}
+		if duration, ok := result["duration_ms"].(float64); ok {
+			fmt.Printf("  duration_ms: %.0f\n", duration)
+		}
+		if artifact := asString(result["artifact_ref"]); artifact != "" {
+			fmt.Printf("  artifact: %s\n", artifact)
+		}
+		fmt.Printf("  summary: %s\n\n", result["summary"])
+	}
+	return nil
 }
 
-func evaluateGradientQualityFixtures(path, artifactDir string) ([]qualityEvalResult, error) {
+type evalResult struct {
+	ID             string   `json:"id"`
+	Suite          string   `json:"suite"`
+	Module         string   `json:"module"`
+	LifecycleStage string   `json:"lifecycle_stage,omitempty"`
+	Scope          string   `json:"scope,omitempty"`
+	Runner         string   `json:"runner"`
+	Command        string   `json:"command,omitempty"`
+	Evaluator      string   `json:"evaluator,omitempty"`
+	Status         string   `json:"status"`
+	Summary        string   `json:"summary"`
+	ArtifactRef    string   `json:"artifact_ref,omitempty"`
+	DurationMS     int64    `json:"duration_ms,omitempty"`
+	Score          *float64 `json:"score,omitempty"`
+}
+
+func passEval(id, suite, module, stage, scope, runner, summary string, start time.Time) evalResult {
+	return evalResult{
+		ID:             id,
+		Suite:          suite,
+		Module:         module,
+		LifecycleStage: stage,
+		Scope:          scope,
+		Runner:         runner,
+		Status:         "pass",
+		Summary:        summary,
+		DurationMS:     durationMS(start),
+	}
+}
+
+func evaluateGradientQualityFixtures(path, artifactDir string) ([]evalResult, error) {
 	var root anymap
 	if err := readJSON(path, &root); err != nil {
 		return nil, err
 	}
-	var results []qualityEvalResult
+	var results []evalResult
 	for _, suiteAny := range anySlice(root["suites"]) {
 		suite := obj(suiteAny)
 		suiteID := asString(suite["id"])
 		module := defaultString(asString(suite["module"]), "Policy")
+		stage := defaultString(asString(suite["policy_stage"]), "Policy/Eval")
 		if suiteID == "" {
 			return nil, fmt.Errorf("%s has suite without id", path)
 		}
@@ -1043,16 +1161,23 @@ func evaluateGradientQualityFixtures(path, artifactDir string) ([]qualityEvalRes
 			if id == "" || runner == "" {
 				return nil, fmt.Errorf("%s suite %s has case without id or runner", path, suiteID)
 			}
-			result := qualityEvalResult{ID: id, Suite: suiteID, Module: module, Runner: runner, Status: "pass", Summary: defaultString(asString(c["summary"]), id)}
+			start := time.Now()
+			result := passEval(id, suiteID, module, stage, "gradient-core", runner, defaultString(asString(c["summary"]), id), start)
 			switch runner {
 			case "local-command":
 				command := asString(c["command"])
 				if command == "" {
 					return nil, fmt.Errorf("%s/%s missing command", suiteID, id)
 				}
+				result.Command = command
 				out, err := exec.Command("sh", "-c", command).CombinedOutput()
+				result.DurationMS = durationMS(start)
 				if artifactDir != "" {
-					result.ArtifactRef = writeQualityEvalArtifact(artifactDir, suiteID, id, out)
+					status := 0
+					if err != nil {
+						status = 1
+					}
+					result.ArtifactRef = writeEvalCommandArtifact(artifactDir, result, out, status)
 				}
 				if err != nil {
 					return nil, fmt.Errorf("quality gate %s/%s failed: %w\n%s", suiteID, id, err, string(out))
@@ -1062,6 +1187,8 @@ func evaluateGradientQualityFixtures(path, artifactDir string) ([]qualityEvalRes
 				if err := evaluateReadinessFixtures(fixturePath); err != nil {
 					return nil, fmt.Errorf("quality gate %s/%s failed: %w", suiteID, id, err)
 				}
+				result.DurationMS = durationMS(start)
+				result.Evaluator = "evaluateReadinessFixtures"
 				result.ArtifactRef = fixturePath
 			default:
 				return nil, fmt.Errorf("quality gate %s/%s has unknown runner %q", suiteID, id, runner)
@@ -1075,14 +1202,29 @@ func evaluateGradientQualityFixtures(path, artifactDir string) ([]qualityEvalRes
 	return results, nil
 }
 
-func writeQualityEvalArtifact(dir, suiteID, caseID string, out []byte) string {
+func writeEvalCommandArtifact(dir string, result evalResult, out []byte, exitStatus int) string {
 	_ = os.MkdirAll(dir, 0o755)
-	path := filepath.Join(dir, slug(suiteID+"-"+caseID)+".txt")
-	_ = os.WriteFile(path, append(out, '\n'), 0o644)
+	path := filepath.Join(dir, slug(result.Suite+"-"+result.ID)+".txt")
+	body := strings.Builder{}
+	body.WriteString("suite: " + result.Suite + "\n")
+	body.WriteString("id: " + result.ID + "\n")
+	body.WriteString("module: " + result.Module + "\n")
+	body.WriteString("scope: " + result.Scope + "\n")
+	if result.Command != "" {
+		body.WriteString("command: " + result.Command + "\n")
+	}
+	body.WriteString(fmt.Sprintf("exit_status: %d\n", exitStatus))
+	body.WriteString("assertion: " + result.Summary + "\n")
+	body.WriteString("\n--- output ---\n")
+	body.Write(out)
+	if len(out) == 0 || out[len(out)-1] != '\n' {
+		body.WriteByte('\n')
+	}
+	_ = os.WriteFile(path, []byte(body.String()), 0o644)
 	return path
 }
 
-func writeEvalReport(path string, results []qualityEvalResult) error {
+func writeEvalReport(path string, results []evalResult) error {
 	id := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
 	report := anymap{
 		"$schema":    "../../../schemas/eval-report.schema.json",
@@ -1092,6 +1234,13 @@ func writeEvalReport(path string, results []qualityEvalResult) error {
 		"results":    results,
 	}
 	return writeJSON(path, report)
+}
+
+func durationMS(start time.Time) int64 {
+	if start.IsZero() {
+		return 0
+	}
+	return time.Since(start).Milliseconds()
 }
 
 func evalCoreRoot() (string, string) {

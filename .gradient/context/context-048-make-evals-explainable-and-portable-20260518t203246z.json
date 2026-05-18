@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/context-bundle.schema.json",
+  "budget": {
+    "max_bytes": 24000,
+    "max_items": 2
+  },
+  "id": "context-048-make-evals-explainable-and-portable-20260518t203246z",
+  "items": [
+    {
+      "body": "`gradient eval` writes a durable report that includes every check it runs, not only named quality gates.; Eval reports record each check's suite, id, module, runner, command or internal evaluator, status, duration, artifact path, and summary.; Eval artifacts include enough public-safe detail to understand what was asserted without opening the implementation script first.; `gradient eval list` and a new report-inspection path make it easy to see what was evaluated and how Gradient scored.; Docs explain which evals are Gradient-core evals, which are target-repo harness evals, and how profile-selected eval packs should evolve.'; At least one red/green regression fixture proves a known bad harness-tailoring behavior fails before it passes.",
+      "citations": [
+        {
+          "label": "backlog.d/_done/048-make-evals-explainable-and-portable.md",
+          "uri": "backlog.d/_done/048-make-evals-explainable-and-portable.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T20:33:37Z",
+        "status": "current"
+      },
+      "id": "context-048-make-evals-explainable-and-portable-20260518t203246z-work",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T20:33:37Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "gradient-work",
+        "kind": "work_item",
+        "uri": "backlog.d/_done/048-make-evals-explainable-and-portable.md",
+        "version": "git-worktree"
+      },
+      "type": "requirement"
+    },
+    {
+      "body": "Repository architecture or overview context.",
+      "citations": [
+        {
+          "label": "docs/architecture.md",
+          "uri": "docs/architecture.md"
+        }
+      ],
+      "freshness": {
+        "checked_at": "2026-05-18T20:33:37Z",
+        "status": "current"
+      },
+      "id": "context-048-make-evals-explainable-and-portable-20260518t203246z-architecture",
+      "permission_labels": [
+        "public-safe"
+      ],
+      "provenance": {
+        "collected_at": "2026-05-18T20:33:37Z",
+        "collected_by": "gradient",
+        "extraction_method": "synthetic-or-local-summary"
+      },
+      "redaction_status": "none",
+      "source": {
+        "adapter": "repo-docs",
+        "kind": "repo_doc",
+        "uri": "docs/architecture.md",
+        "version": "git-worktree"
+      },
+      "type": "procedure"
+    }
+  ],
+  "mode": "assist",
+  "query": "Context for 048-make-evals-explainable-and-portable",
+  "schema_version": 1,
+  "scope": "work-run"
+}

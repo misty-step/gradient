@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-readiness-report
+module: Policy
+scope: gradient-core
+command: scripts/test-readiness-report.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-readiness-report.sh
+
+--- output ---
+readiness report regression passed

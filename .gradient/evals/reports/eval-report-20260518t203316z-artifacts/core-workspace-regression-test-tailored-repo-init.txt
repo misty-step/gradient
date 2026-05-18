@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-tailored-repo-init
+module: Policy
+scope: gradient-core
+command: scripts/test-tailored-repo-init.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-tailored-repo-init.sh
+
+--- output ---
+tailored repo init regression passed

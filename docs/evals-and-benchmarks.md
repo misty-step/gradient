@@ -67,7 +67,20 @@ When run in the Gradient core checkout, `gradient eval` writes a public-safe
 durable report under `.gradient/evals/reports/` and command artifacts beside
 that report. `gradient eval --report <path>` writes to a caller-selected path.
 `gradient eval --no-report` keeps the run side-effect free. `gradient eval
-list` shows prior durable reports.
+list` shows prior durable reports. `gradient eval show latest` prints a
+human-readable view of the newest report.
+
+Eval reports should be the source of truth for what ran. Each result records
+the suite, case ID, module, lifecycle stage, scope, runner, command or internal
+evaluator, status, duration, summary, and artifact reference when one exists.
+The current scopes are:
+
+- `current-repo`: structural checks over the repository where the command runs;
+- `gradient-core`: Gradient's own quality gates and core regression scripts.
+
+Command artifacts should include the command, assertion summary, exit status,
+and captured output so a reviewer can understand the evaluated behavior without
+reading the implementation first.
 
 ## Initial Benchmark Themes
 
@@ -87,6 +100,24 @@ Future suites should add:
 - trace-backed agent-behavior evals for planning, tool use, and closure;
 - cost, latency, and run-length benchmarks for local fleet workflows;
 - policy-pack evals for secrets, approvals, trace retention, and redaction.
+
+## Target-Repo Harness Evals
+
+Generated harness evals should be profile-selected Policy packs, not a copy of
+Gradient core's own evals. A target repository harness eval should test the
+promises Gradient made while initializing that repository:
+
+- generated guidance is grounded in target repo evidence;
+- product gates come from executable scripts or explicit repo guidance;
+- Gradient does not invent commands from sparse manifests or prose;
+- `gradient resolve` and `gradient validate` pass in the target repo;
+- the repository's own selected verification command remains distinct from
+  Gradient structural validation;
+- evidence capture and close policy work for a minimal local or external work
+  reference.
+
+This keeps Gradient useful for arbitrary stacks without making every initialized
+repo inherit Gradient-specific assumptions.
 
 ## Research Basis
 

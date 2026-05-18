@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-tailoring-generality
+module: Policy
+scope: gradient-core
+command: scripts/test-tailoring-generality.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-tailoring-generality.sh
+
+--- output ---
+tailoring generality regression passed

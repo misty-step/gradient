@@ -1,0 +1,6 @@
+ cmd/gradient/main.go                 | 166 ++++++++++++++++++++++++++++++-----
+ docs/evals-and-benchmarks.md         |  33 ++++++-
+ docs/evals.md                        |  21 +++++
+ evals/gradient-quality-fixtures.json |   6 ++
+ schemas/eval-report.schema.json      |   8 +-
+ 5 files changed, 208 insertions(+), 26 deletions(-)

@@ -19,6 +19,12 @@
           "runner": "local-command",
           "command": "scripts/test-tailored-repo-init.sh",
           "summary": "Repo init still handles the original mature-harness incident fixture without replacing product gates with Gradient gates."
+        },
+        {
+          "id": "red-green-overfit-tailoring-guard",
+          "runner": "local-command",
+          "command": "scripts/test-overfit-tailoring-red-green.sh",
+          "summary": "Sparse target repositories must not inherit guessed package scripts, prose instructions, or Gradient's own validation command as product gates."
         }
       ]
     },

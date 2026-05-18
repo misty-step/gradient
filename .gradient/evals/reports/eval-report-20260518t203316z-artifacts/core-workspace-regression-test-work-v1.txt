@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-work-v1
+module: Policy
+scope: gradient-core
+command: scripts/test-work-v1.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-work-v1.sh
+
+--- output ---
+work v1 regression passed

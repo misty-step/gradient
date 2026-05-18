@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schemas/fleet-run.schema.json",
+  "artifacts": [
+    ".gradient/runs/run-048-make-evals-explainable-and-portable-20260518t203246z/artifacts/git-status.txt",
+    ".gradient/runs/run-048-make-evals-explainable-and-portable-20260518t203246z/artifacts/git-diff-stat.txt",
+    ".gradient/runs/run-048-make-evals-explainable-and-portable-20260518t203246z/artifacts/validate.txt"
+  ],
+  "backend": "codex-local",
+  "context_bundle_id": "context-048-make-evals-explainable-and-portable-20260518t203246z",
+  "ended_at": "2026-05-18T20:33:37Z",
+  "events": [
+    {
+      "at": "2026-05-18T20:33:37Z",
+      "summary": "Captured local supervised run ledger.",
+      "type": "start"
+    },
+    {
+      "at": "2026-05-18T20:33:37Z",
+      "summary": "Ran gradient validate.",
+      "type": "validation"
+    },
+    {
+      "at": "2026-05-18T20:33:37Z",
+      "summary": "Evidence capture completed.",
+      "type": "complete"
+    }
+  ],
+  "harness_id": "gradient-self-solo-frontier",
+  "id": "run-048-make-evals-explainable-and-portable-20260518t203246z",
+  "layer": "run-ledger",
+  "operator": "local-supervised",
+  "started_at": "2026-05-18T20:33:37Z",
+  "status": "succeeded",
+  "trace_refs": [],
+  "work_item_ids": [
+    "048-make-evals-explainable-and-portable"
+  ]
+}

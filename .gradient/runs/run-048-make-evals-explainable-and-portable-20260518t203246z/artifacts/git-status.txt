@@ -1,0 +1,9 @@
+ M cmd/gradient/main.go
+ M docs/evals-and-benchmarks.md
+ M docs/evals.md
+ M evals/gradient-quality-fixtures.json
+ M schemas/eval-report.schema.json
+?? .gradient/evals/reports/eval-report-20260518t203135z-artifacts/
+?? .gradient/evals/reports/eval-report-20260518t203135z.json
+?? backlog.d/048-make-evals-explainable-and-portable.md
+?? scripts/test-overfit-tailoring-red-green.sh

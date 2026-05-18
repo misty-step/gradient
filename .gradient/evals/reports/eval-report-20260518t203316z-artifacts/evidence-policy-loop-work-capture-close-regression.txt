@@ -1,0 +1,10 @@
+suite: evidence-policy-loop
+id: work-capture-close-regression
+module: Policy
+scope: gradient-core
+command: scripts/test-work-v1.sh
+exit_status: 0
+assertion: The work adapter, capture command, policy outcome, and close gate cooperate without allowing unsupported closure.
+
+--- output ---
+work v1 regression passed

@@ -1,0 +1,10 @@
+suite: core-workspace-regression
+id: test-native-harness
+module: Policy
+scope: gradient-core
+command: scripts/test-native-harness.sh
+exit_status: 0
+assertion: Gradient core regression script passed: test-native-harness.sh
+
+--- output ---
+native harness regression passed

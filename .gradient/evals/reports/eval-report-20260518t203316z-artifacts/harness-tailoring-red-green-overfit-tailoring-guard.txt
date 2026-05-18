@@ -1,0 +1,10 @@
+suite: harness-tailoring
+id: red-green-overfit-tailoring-guard
+module: Harness
+scope: gradient-core
+command: scripts/test-overfit-tailoring-red-green.sh
+exit_status: 0
+assertion: Sparse target repositories must not inherit guessed package scripts, prose instructions, or Gradient's own validation command as product gates.
+
+--- output ---
+red/green overfit tailoring guard passed
