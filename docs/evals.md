@@ -176,3 +176,11 @@ Initialized target repositories may run structural checks, but Gradient-core
 quality gates are scoped to the Gradient checkout. Target-repo harness evals
 should be generated or selected by profile/policy pack and grounded in the
 target repository's own evidence.
+
+Initialized repositories now receive `.gradient/evals/target-harness.json` as a
+draft target-repo harness eval pack. `gradient eval` runs that pack in target
+workspaces with internal deterministic checks before skipping Gradient-core
+quality gates. The pack models subagent eval work as bounded lanes for design,
+implementation, testing, and critique, but it does not let those lanes approve
+their own work. Promotion remains a Policy decision requiring reviewer approval,
+baseline/changed evidence, and explicit risk handling.

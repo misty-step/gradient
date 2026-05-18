@@ -25,6 +25,12 @@
           "runner": "local-command",
           "command": "scripts/test-overfit-tailoring-red-green.sh",
           "summary": "Sparse target repositories must not inherit guessed package scripts, prose instructions, or Gradient's own validation command as product gates."
+        },
+        {
+          "id": "target-repo-eval-pack-generation",
+          "runner": "local-command",
+          "command": "scripts/test-target-repo-eval-pack.sh",
+          "summary": "Repo init writes a draft target-repo eval pack with source anchors, failure classes, bounded subagent lanes, and deterministic target eval checks."
         }
       ]
     },

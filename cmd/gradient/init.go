@@ -60,7 +60,7 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 	targetRoot := strings.TrimSpace(string(out))
 	fmt.Println("resolved git worktree root:", targetRoot)
 	scan := scanRepository(targetRoot)
-	dirs := []string{".gradient/harness", ".gradient/init"}
+	dirs := []string{".gradient/harness", ".gradient/init", ".gradient/evals"}
 	if initLevelAtLeast(level, "work") {
 		dirs = append(dirs, "backlog.d/_done")
 	}
@@ -123,6 +123,9 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 	if err := writeJSON(filepath.Join(targetRoot, ".gradient/init/repo-scan.json"), scan); err != nil {
 		return err
 	}
+	if err := writeTargetRepoEvalPack(targetRoot, scan, level, profile); err != nil {
+		return err
+	}
 	gy := filepath.Join(targetRoot, "gradient.yaml")
 	if b, err := os.ReadFile(gy); err == nil {
 		var data anymap
@@ -176,6 +179,62 @@ func cmdInitRepo(args []string, defaultLevel string) error {
 		err = chdirErr
 	}
 	return err
+}
+
+func writeTargetRepoEvalPack(targetRoot string, scan anymap, level, profile string) error {
+	sourceAnchors := targetEvalSourceAnchors(scan)
+	pack := anymap{
+		"schema_version": 1,
+		"generated_at":   now(),
+		"scope":          "target-repo",
+		"source_scan":    ".gradient/init/repo-scan.json",
+		"source_anchors": sourceAnchors,
+		"adoption_level": level,
+		"profile":        profile,
+		"promotion": anymap{
+			"state":             "draft",
+			"approval_required": true,
+			"owner":             "repo maintainer",
+			"note":              "Subagents may propose and test evals; Policy and reviewer approval promote them.",
+		},
+		"subagent_iteration": anymap{
+			"intent":     "Design, implement, test, critique, and iterate repo-specific evals from target-repo evidence before promoting higher-autonomy agent work.",
+			"dispatch":   "fleet-adapter",
+			"max_rounds": 1,
+			"lanes": []any{
+				anymap{"id": "eval-designer", "module": "Policy", "responsibility": "Derive repo-specific eval cases from source evidence and acceptance risks."},
+				anymap{"id": "eval-implementer", "module": "Harness", "responsibility": "Materialize deterministic checks or selected external runners without inventing product gates."},
+				anymap{"id": "eval-tester", "module": "Policy", "responsibility": "Run target evals in disposable workspaces and record artifacts."},
+				anymap{"id": "eval-critic", "module": "Policy", "responsibility": "Challenge false confidence, privacy leaks, overfit checks, and missing evidence."},
+			},
+		},
+		"suites": []any{
+			anymap{
+				"id":           "repo-specific-harness",
+				"module":       "Policy",
+				"policy_stage": "Policy/Eval",
+				"rationale":    "Initialized repositories need their own harness evals grounded in local evidence instead of inheriting Gradient-core quality gates.",
+				"cases": []any{
+					anymap{"id": "guidance-grounded-in-scan", "runner": "internal-target-repo-eval", "evaluator": "repo-scan-guidance-grounding", "subagent_lane": "eval-designer", "source_anchors": sourceAnchors, "failure_classes": []string{"generic scaffold", "missing repo evidence", "uncited harness claim"}, "summary": "Generated guidance reflects detected repo evidence instead of a generic scaffold."},
+					anymap{"id": "product-gate-source", "runner": "internal-target-repo-eval", "evaluator": "repo-product-gate-source", "subagent_lane": "eval-implementer", "source_anchors": sourceAnchors, "failure_classes": []string{"guessed command", "missing product gate", "sparse evidence overclaim"}, "summary": "Product verification comes from executable scripts or explicit repo guidance, with sparse evidence handled conservatively."},
+					anymap{"id": "gradient-product-gate-separation", "runner": "internal-target-repo-eval", "evaluator": "repo-gradient-product-gate-separation", "subagent_lane": "eval-tester", "source_anchors": []string{"docs/module-contracts.md#repo-gates-distinct"}, "failure_classes": []string{"gradient validate treated as product gate", "structural validation overclaimed"}, "summary": "Gradient structural validation remains distinct from the target product gate."},
+					anymap{"id": "subagent-iteration-contract", "runner": "internal-target-repo-eval", "evaluator": "repo-subagent-iteration-contract", "subagent_lane": "eval-critic", "source_anchors": []string{"docs/architecture.md#fleet", "docs/module-contracts.md#policy-evals"}, "failure_classes": []string{"self-approval", "missing critique lane", "unbounded iteration"}, "summary": "The target eval pack declares design, implementation, test, and critique lanes for future Fleet dispatch."},
+				},
+			},
+		},
+	}
+	return writeJSON(filepath.Join(targetRoot, ".gradient/evals/target-harness.json"), pack)
+}
+
+func targetEvalSourceAnchors(scan anymap) []string {
+	var anchors []string
+	for _, field := range []string{"docs", "package_manifests", "ci", "existing_harness_roots"} {
+		anchors = append(anchors, stringSlice(scan[field])...)
+	}
+	if len(anchors) == 0 {
+		anchors = append(anchors, ".gradient/init/repo-scan.json")
+	}
+	return dedupeSorted(anchors)
 }
 
 func validInitLevel(level string) bool {
