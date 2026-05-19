@@ -119,6 +119,23 @@ promises Gradient made while initializing that repository:
 This keeps Gradient useful for arbitrary stacks without making every initialized
 repo inherit Gradient-specific assumptions.
 
+`gradient init` writes a first-pass target-repo eval pack to
+`.gradient/evals/target-harness.json`. The pack is deliberately draft-state:
+subagents may design, implement, run, critique, and iterate on repo-specific
+evals, but Policy and reviewer approval promote them. The generated pack records:
+
+- source anchors from the repo scan;
+- failure classes for each case, including generic scaffold and guessed-command
+  failures;
+- bounded subagent lanes for designer, implementer, tester, and critic roles;
+- deterministic internal checks that generated guidance is source-grounded,
+  product gates are not guessed, and `gradient validate` remains distinct from
+  the target product gate.
+
+This is a Fleet-ready contract, not a core orchestration backend. Fleet may later
+dispatch those lanes through a selected local or hosted adapter; Policy still
+owns eval requirements, sufficiency, promotion, and feedback routing.
+
 ## Research Basis
 
 - OpenAI recommends starting agent workflow evaluation with traces while

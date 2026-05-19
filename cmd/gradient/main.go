@@ -104,7 +104,8 @@ commands:
   validate                    validate Gradient profiles, harness, work, and artifacts
   resolve                     derive .gradient/harness/resolution.json from gradient.yaml
   capture <backlog-item.md>    capture evidence for a backlog.d work item
-  eval [--report path]        run Gradient structural evals and quality gates
+  eval [--report path|--no-report]
+                              run Gradient structural evals and quality gates
   eval list                   list durable eval reports
   eval show [latest|path]      inspect a durable eval report
   readiness [--route backlog] generate a repo readiness report and optional backlog remediation items
@@ -1056,6 +1057,17 @@ func cmdEval(args []string) error {
 	result.ArtifactRef = ".gradient/harness/resolution.json"
 	results = append(results, result)
 	fmt.Println("PASS harness default contract")
+	targetEvalPack := filepath.Join(".gradient", "evals", "target-harness.json")
+	if exists(targetEvalPack) {
+		targetResults, err := evaluateTargetRepoEvalPack(targetEvalPack)
+		if err != nil {
+			return err
+		}
+		results = append(results, targetResults...)
+		for _, result := range targetResults {
+			fmt.Printf("PASS target repo eval %s/%s\n", result.Suite, result.ID)
+		}
+	}
 	coreRoot, coreReason := evalCoreRoot()
 	if os.Getenv("GRADIENT_SKIP_WORKSPACE_REGRESSIONS") == "1" {
 		fmt.Println("SKIP core workspace regressions: GRADIENT_SKIP_WORKSPACE_REGRESSIONS=1")
@@ -1281,6 +1293,177 @@ func evaluateGradientQualityFixtures(path, artifactDir string) ([]evalResult, er
 		return nil, fmt.Errorf("%s has no quality gates", path)
 	}
 	return results, nil
+}
+
+func evaluateTargetRepoEvalPack(path string) ([]evalResult, error) {
+	var pack anymap
+	if err := readJSON(path, &pack); err != nil {
+		return nil, err
+	}
+	sourceScan := defaultString(asString(pack["source_scan"]), ".gradient/init/repo-scan.json")
+	var scan anymap
+	if err := readJSON(sourceScan, &scan); err != nil {
+		return nil, fmt.Errorf("%s references unreadable source scan %s: %w", path, sourceScan, err)
+	}
+	var results []evalResult
+	for _, suiteAny := range anySlice(pack["suites"]) {
+		suite := obj(suiteAny)
+		suiteID := asString(suite["id"])
+		module := defaultString(asString(suite["module"]), "Policy")
+		stage := defaultString(asString(suite["policy_stage"]), "Policy/Eval")
+		if suiteID == "" {
+			return nil, fmt.Errorf("%s has suite without id", path)
+		}
+		for _, caseAny := range anySlice(suite["cases"]) {
+			c := obj(caseAny)
+			id := asString(c["id"])
+			runner := asString(c["runner"])
+			evaluator := asString(c["evaluator"])
+			if id == "" || runner == "" || evaluator == "" {
+				return nil, fmt.Errorf("%s suite %s has case without id, runner, or evaluator", path, suiteID)
+			}
+			if runner != "internal-target-repo-eval" {
+				return nil, fmt.Errorf("target eval %s/%s has unsupported runner %q", suiteID, id, runner)
+			}
+			start := time.Now()
+			if err := runTargetRepoEvaluator(evaluator, pack, scan); err != nil {
+				return nil, fmt.Errorf("target eval %s/%s failed: %w", suiteID, id, err)
+			}
+			result := passEval(id, suiteID, module, stage, "target-repo", runner, defaultString(asString(c["summary"]), id), start)
+			result.Evaluator = evaluator
+			result.ArtifactRef = path
+			results = append(results, result)
+		}
+	}
+	if len(results) == 0 {
+		return nil, fmt.Errorf("%s has no target repo eval cases", path)
+	}
+	return results, nil
+}
+
+func runTargetRepoEvaluator(evaluator string, pack, scan anymap) error {
+	switch evaluator {
+	case "repo-scan-guidance-grounding":
+		return evalRepoScanGuidanceGrounding(scan)
+	case "repo-product-gate-source":
+		return evalRepoProductGateSource(scan)
+	case "repo-gradient-product-gate-separation":
+		return evalRepoGradientProductGateSeparation(scan)
+	case "repo-subagent-iteration-contract":
+		return evalRepoSubagentIterationContract(pack)
+	default:
+		return fmt.Errorf("unknown target repo evaluator %q", evaluator)
+	}
+}
+
+func evalRepoScanGuidanceGrounding(scan anymap) error {
+	guidance, err := repoGuidanceText()
+	if err != nil {
+		return err
+	}
+	var evidence []string
+	evidence = append(evidence, stringSlice(scan["languages"])...)
+	evidence = append(evidence, stringSlice(scan["package_manifests"])...)
+	evidence = append(evidence, stringSlice(scan["docs"])...)
+	evidence = append(evidence, stringSlice(scan["ci"])...)
+	evidence = append(evidence, asString(scan["harness_strategy"]))
+	for _, item := range evidence {
+		if item != "" && strings.Contains(guidance, item) {
+			return nil
+		}
+	}
+	return errors.New("generated guidance does not cite detected repo scan evidence")
+}
+
+func evalRepoProductGateSource(scan anymap) error {
+	guidance, err := repoGuidanceText()
+	if err != nil {
+		return err
+	}
+	gates := stringSlice(scan["product_gates"])
+	if len(gates) == 0 {
+		if strings.Contains(guidance, "No product verification command detected") {
+			return nil
+		}
+		return errors.New("sparse repo lacks conservative no-product-gate guidance")
+	}
+	for _, gate := range gates {
+		if strings.Contains(guidance, gate) {
+			return nil
+		}
+	}
+	return fmt.Errorf("generated guidance does not include any detected product gate: %s", strings.Join(gates, ", "))
+}
+
+func evalRepoGradientProductGateSeparation(scan anymap) error {
+	guidance, err := repoGuidanceText()
+	if err != nil {
+		return err
+	}
+	if !strings.Contains(guidance, "This is not a substitute for the product gate") {
+		return errors.New("guidance does not separate Gradient validation from product verification")
+	}
+	for _, gate := range stringSlice(scan["product_gates"]) {
+		if gate == "gradient validate" || gate == "./scripts/gradient.sh validate" {
+			return errors.New("Gradient validation was recorded as a target product gate")
+		}
+	}
+	return nil
+}
+
+func evalRepoSubagentIterationContract(pack anymap) error {
+	promotion := obj(pack["promotion"])
+	if asString(promotion["state"]) == "" || promotion["approval_required"] != true {
+		return errors.New("target eval pack must remain draft until Policy and reviewer approval")
+	}
+	iter := obj(pack["subagent_iteration"])
+	if asString(iter["dispatch"]) == "" {
+		return errors.New("target eval pack does not declare a dispatch mode")
+	}
+	if _, ok := iter["max_rounds"].(float64); !ok {
+		if _, ok := iter["max_rounds"].(int); !ok {
+			return errors.New("target eval pack does not bound subagent iteration rounds")
+		}
+	}
+	required := map[string]bool{"eval-designer": false, "eval-implementer": false, "eval-tester": false, "eval-critic": false}
+	for _, laneAny := range anySlice(iter["lanes"]) {
+		id := asString(obj(laneAny)["id"])
+		if _, ok := required[id]; ok {
+			required[id] = true
+		}
+	}
+	var missing []string
+	for id, ok := range required {
+		if !ok {
+			missing = append(missing, id)
+		}
+	}
+	sort.Strings(missing)
+	if len(missing) > 0 {
+		return fmt.Errorf("target eval pack missing subagent lanes: %s", strings.Join(missing, ", "))
+	}
+	for _, suiteAny := range anySlice(pack["suites"]) {
+		for _, caseAny := range anySlice(obj(suiteAny)["cases"]) {
+			c := obj(caseAny)
+			if len(stringSlice(c["source_anchors"])) == 0 {
+				return fmt.Errorf("target eval case %s lacks source anchors", asString(c["id"]))
+			}
+			if len(stringSlice(c["failure_classes"])) == 0 {
+				return fmt.Errorf("target eval case %s lacks failure classes", asString(c["id"]))
+			}
+		}
+	}
+	return nil
+}
+
+func repoGuidanceText() (string, error) {
+	for _, path := range []string{"AGENTS.gradient.md", "AGENTS.md"} {
+		b, err := os.ReadFile(path)
+		if err == nil {
+			return string(b), nil
+		}
+	}
+	return "", errors.New("no AGENTS.gradient.md or AGENTS.md guidance found")
 }
 
 func writeEvalCommandArtifact(dir string, result evalResult, out []byte, exitStatus int) string {
